@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Hub — Uniglobe IT Club</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #050507 !important;
+      color: #f5f5f7 !important;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .ambient-canvas {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(255, 255, 255, 0.08), transparent 70%),
+        radial-gradient(circle at 85% 22%, rgba(118, 185, 0, 0.05), transparent 45%),
+        radial-gradient(circle at 15% 65%, rgba(255, 255, 255, 0.03), transparent 50%);
+    }
+
+    .micro-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, black 30%, transparent 100%);
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .member-pass {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(118, 185, 0, 0.12), transparent 55%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.018) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    }
+
+    .member-pass:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Exact Scroll Reveal Choreography from index.html & login.html */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition:
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+
+    @keyframes antigravityFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .logo-float {
+      animation: antigravityFloat 5.5s ease-in-out infinite;
+    }
+
+    /* Top Scroll Completion Line */
+    #scroll-progress {
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+  </style>
+</head>
+<body class="bg-[#050507] text-[#f5f5f7] ambient-canvas min-h-screen flex flex-col selection:bg-white selection:text-black">
+
+  <!-- Subtle Grid Overlay -->
+  <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
+
+  <!-- Top Scroll Completion Line -->
+  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-zinc-400 via-white to-[#76b900] z-50"></div>
+
+  <!-- Minimal Frosted Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/80 backdrop-blur-xl">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm transition group-hover:scale-105">
+          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
+        </div>
+        <span class="font-semibold text-sm tracking-tight text-white">Uniglobe IT Club</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-[#86868b]">
+        <a href="#overview" class="hover:text-white transition">Member Pass</a>
+        <a href="#events" class="hover:text-white transition">Workshops &amp; RSVPs</a>
+        <a href="#resources" class="hover:text-white transition">Tracks &amp; Notices</a>
+        <a href="index.html" class="hover:text-white transition">Official Web ↗</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a id="leadership-shortcut" href="portal.html?edit=1#admin-panel"
+          class="hidden px-3 py-1.5 rounded-full bg-[#76b900]/15 hover:bg-[#76b900]/25 border border-[#76b900]/30 text-[11px] font-medium text-[#76b900] transition">
+          Leadership Console
+        </a>
+        <button id="logout-btn"
+          class="px-4 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-200 transition cursor-pointer">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 flex-1">
+
+    <!-- 1. HERO MEMBER STAGE & DIGITAL CREDENTIAL -->
+    <section id="overview" class="max-w-5xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Left: Greeting & Actions -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="scroll-reveal inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
+            Member Hub &middot; Verified Session
+          </div>
+
+          <h1 class="scroll-reveal delay-1 text-4xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.08]">
+            Welcome back,<br />
+            <span id="hero-user-name" class="text-transparent bg-clip-text bg-gradient-to-b from-zinc-200 to-zinc-500">
+              Member
+            </span>
+          </h1>
+
+          <p class="scroll-reveal delay-2 text-sm sm:text-base text-[#86868b] max-w-lg leading-relaxed">
+            Your dedicated workspace for Uniglobe IT Club build labs, hackathon squad registrations, and track announcements.
+          </p>
+
+          <div class="scroll-reveal delay-3 pt-1 flex flex-col sm:flex-row items-center gap-3.5">
+            <a href="#events"
+              class="w-full sm:w-auto px-7 py-3 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black text-center transition-all shadow-[0_0_30px_rgba(255,255,255,0.16)]">
+              Reserve Workshop Seats
+            </a>
+            <a href="portal.html?edit=1"
+              class="w-full sm:w-auto px-7 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-medium text-sm text-zinc-200 text-center transition">
+              Edit Profile &amp; Track
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Digital Member Pass -->
+        <div class="lg:col-span-5 scroll-reveal delay-2">
+          <div class="member-pass rounded-3xl p-7 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-7">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white p-1.5 flex items-center justify-center logo-float">
+                  <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
+                </div>
+                <div>
+                  <span class="text-xs font-semibold text-white block leading-none">UNIGLOBE IT CLUB</span>
+                  <span class="text-[10px] text-[#86868b] tracking-wider uppercase mt-1 block">Verified Member Pass</span>
+                </div>
+              </div>
+              <span id="pass-role-badge" class="px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-widest bg-white/[0.06] text-zinc-300 border border-white/10">
+                STUDENT
+              </span>
+            </div>
+
+            <div class="space-y-1 mb-7">
+              <p class="text-[11px] uppercase tracking-wider text-[#86868b]">Member Identity</p>
+              <p id="pass-name" class="text-xl font-semibold text-white tracking-tight">—</p>
+              <p id="pass-email" class="text-xs text-[#86868b] truncate">—</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/[0.08] text-xs">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-[#86868b] block">Cohort</span>
+                <span id="pass-grade" class="font-medium text-white mt-0.5 block">—</span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-[#86868b] block">Focus Track</span>
+                <span id="pass-interest" class="font-medium text-[#76b900] mt-0.5 block truncate">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. UPCOMING WORKSHOPS & ONE-CLICK RSVPS -->
+    <section id="events" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 scroll-reveal">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Live Schedule</p>
+          <h2 class="text-3xl font-semibold tracking-tight text-white">Workshops, Bootcamps &amp; Sprints</h2>
+        </div>
+        <p class="text-xs text-[#86868b] max-w-xs">
+          Reserve your seat in one click. Saved automatically to your member session.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <!-- Event 1 -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between scroll-reveal">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
+                Bootcamp
+              </span>
+              <span class="text-[11px] text-[#86868b]">Lab 02 &middot; 3:30 PM</span>
+            </div>
+            <h3 class="text-base font-semibold text-white">Full-Stack Web &amp; Git Sprint</h3>
+            <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+              Build and ship a live web project using HTML, Tailwind CSS, and GitHub workflows. Open to Grade 11 &amp; 12.
+            </p>
+          </div>
+          <button type="button" data-event="web-sprint"
+            class="rsvp-btn mt-7 w-full py-2.5 px-4 rounded-full bg-white hover:bg-zinc-200 text-black font-medium text-xs transition cursor-pointer">
+            Reserve Seat
+          </button>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between scroll-reveal delay-1">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30">
+                AI Lab
+              </span>
+              <span class="text-[11px] text-[#86868b]">CS Hall &middot; 3:30 PM</span>
+            </div>
+            <h3 class="text-base font-semibold text-white">Python &amp; Applied AI Systems</h3>
+            <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+              Practical hands-on session covering LLM APIs, automation scripts, and building real student tools.
+            </p>
+          </div>
+          <button type="button" data-event="ai-lab"
+            class="rsvp-btn mt-7 w-full py-2.5 px-4 rounded-full bg-white hover:bg-zinc-200 text-black font-medium text-xs transition cursor-pointer">
+            Reserve Seat
+          </button>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between scroll-reveal delay-2">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
+                Flagship
+              </span>
+              <span class="text-[11px] text-[#86868b]">Auditorium</span>
+            </div>
+            <h3 class="text-base font-semibold text-white">Uniglobe Hackathon Squads</h3>
+            <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+              Team formation and problem-statement briefing for the upcoming inter-college tech competition.
+            </p>
+          </div>
+          <button type="button" data-event="hackathon"
+            class="rsvp-btn mt-7 w-full py-2.5 px-4 rounded-full bg-white hover:bg-zinc-200 text-black font-medium text-xs transition cursor-pointer">
+            Reserve Seat
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NOTICEBOARD & PUBLIC WEB BRIDGE -->
+    <section id="resources" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
+      <div class="mb-12 scroll-reveal">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Club Feed</p>
+        <h2 class="text-3xl font-semibold tracking-tight text-white">Notices &amp; Campus Directory</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-3xl p-7 scroll-reveal">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm font-semibold text-white">2026 Cohort Onboarding Live</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30">
+              Active
+            </span>
+          </div>
+          <p class="text-xs text-[#86868b] leading-relaxed">
+            Welcome to all newly verified Grade 11 and Grade 12 members. Reserve your seat for this week's lab session above or update your focus track anytime.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between scroll-reveal delay-1">
+          <div>
+            <span class="text-sm font-semibold text-white block">Event Broadcasts &amp; BOD Contacts</span>
+            <p class="text-xs text-[#86868b] mt-2 leading-relaxed">
+              Watch event highlights, check aftermovies, or reach the President and Board of Directors directly on the official public page.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/[0.06] flex items-center gap-5 text-xs font-medium">
+            <a href="index.html#broadcast" class="text-white hover:underline">Event Media →</a>
+            <a href="index.html#bod" class="text-[#86868b] hover:text-white transition">Meet the BOD →</a>
+            <a href="index.html#contact" class="text-[#86868b] hover:text-white transition">Contact →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-white/[0.08] py-8">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868b]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-5 h-5 rounded bg-white p-0.5 flex items-center justify-center">
+          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
+        </div>
+        <span>Uniglobe IT Club &middot; Kamaladi, Kathmandu</span>
+      </div>
+      <a href="index.html" class="hover:text-white transition">← Return to Official Web</a>
+    </div>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    // 1. Scroll Reveal Observer (Matches index.html & login.html)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
+
+    // 2. Top Scroll Completion Line
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+      document.getElementById("scroll-progress").style.transform = `scaleX(${progress})`;
+    }, { passive: true });
+
+    // 3. Interactive RSVP Toggle
+    function initRsvps(userId) {
+      const storageKey = `uitc_rsvps_${userId}`;
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+
+      document.querySelectorAll(".rsvp-btn").forEach((btn) => {
+        const eventId = btn.dataset.event;
+        const updateBtnUI = (isReserved) => {
+          if (isReserved) {
+            btn.textContent = "✓ Seat Reserved";
+            btn.className = "rsvp-btn mt-7 w-full py-2.5 px-4 rounded-full bg-[#76b900]/20 border border-[#76b900]/40 text-[#76b900] font-medium text-xs transition cursor-pointer";
+          } else {
+            btn.textContent = "Reserve Seat";
+            btn.className = "rsvp-btn mt-7 w-full py-2.5 px-4 rounded-full bg-white hover:bg-zinc-200 text-black font-medium text-xs transition cursor-pointer";
+          }
+        };
+
+        updateBtnUI(!!saved[eventId]);
+
+        btn.addEventListener("click", () => {
+          saved[eventId] = !saved[eventId];
+          localStorage.setItem(storageKey, JSON.stringify(saved));
+          updateBtnUI(saved[eventId]);
+        });
+      });
+    }
+
+    // 4. Load Verified Member Profile
+    async function initDashboard() {
+      const auth = await getVerifiedProfile(true);
+      if (!auth) return;
+
+      const { user, profile } = auth;
+
+      if (!profile.department) {
+        window.location.href = "portal.html";
+        return;
+      }
+
+      const displayName = profile.full_name || user.email.split("@")[0];
+      const role = profile.role || "student";
+
+      document.getElementById("hero-user-name").textContent = displayName;
+      document.getElementById("pass-name").textContent = displayName;
+      document.getElementById("pass-email").textContent = user.email;
+      document.getElementById("pass-grade").textContent = profile.department;
+      document.getElementById("pass-interest").textContent = profile.interest || "General Tech";
+      document.getElementById("pass-role-badge").textContent = role.replace("_", " ");
+
+      if (hasMinRole(role, "bod")) {
+        const shortcut = document.getElementById("leadership-shortcut");
+        shortcut.classList.remove("hidden");
+      }
+
+      initRsvps(user.id);
+    }
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      window.location.href = "index.html";
+    });
+
+    initDashboard();
+  </script>
+</body>
+</html>
