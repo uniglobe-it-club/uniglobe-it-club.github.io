@@ -202,7 +202,7 @@
       <div class="mt-8 glass-card rounded-3xl p-4 sm:p-5 scroll-reveal">
         <div class="flex items-center justify-between px-2 mb-3">
           <span class="text-[11px] uppercase tracking-wider text-[#86868b]">Hover to magnify &middot; Click to play</span>
-          <span id="drive-status" class="text-[11px] text-[#76b900]">Syncing Google Drive...</span>
+          <span id="media-status" class="text-[11px] text-[#76b900]">Syncing GitHub media...</span>
         </div>
         <div id="mac-dock" class="flex items-end justify-start sm:justify-center gap-3 overflow-x-auto py-4 px-2 min-h-[116px]"></div>
       </div>
@@ -322,59 +322,62 @@
       }
     })();
 
-    // 4. Google Drive + 3D Media Sphere + macOS Proximity Zoom Dock
-    const DRIVE_FOLDER_ID = "1ImF1EnvfNf3Jo94Dg1R0PE1ZFEum8kyK";
-    const GOOGLE_API_KEY = "AIzaSyBufvI4LCEX66OnYM9ETmBIldd24aHu0TQ";
+    // 4. GitHub Repository Media Auto-Loader + 3D Media Sphere + macOS Proximity Zoom Dock
+    const GITHUB_OWNER = "uniglobe-it-club";
+    const GITHUB_REPO = "uniglobe-it-club.github.io";
+    const MEDIA_FOLDER = "media";
+
+    const IMAGE_EXTS = /\.(jpe?g|png|webp|gif|avif)$/i;
+    const VIDEO_EXTS = /\.(mp4|webm|mov)$/i;
 
     const FALLBACK_MEDIA = [
-      { name: "Tech Fest Opening", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" },
-      { name: "Web & Git Bootcamp", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" },
-      { name: "AI Lab Session", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" },
-      { name: "Cybersecurity Workshop", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" },
-      { name: "Hackathon Finals", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" },
-      { name: "BOD Orientation", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" }
+      { name: "Tech Fest Opening", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "Web & Git Bootcamp", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "AI Lab Session", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "Cybersecurity Workshop", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "Hackathon Finals", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "BOD Orientation", type: "image", thumb: "logo.png", src: "logo.png" }
     ];
 
-    async function fetchDriveMedia() {
-      const statusEl = document.getElementById("drive-status");
-      if (!GOOGLE_API_KEY || GOOGLE_API_KEY.startsWith("YOUR_")) {
-        statusEl.textContent = "Demo mode (paste GOOGLE_API_KEY)";
-        return FALLBACK_MEDIA;
+    async function scanGitHubFolder(path) {
+      const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`);
+      if (!res.ok) return [];
+      const entries = await res.json();
+      if (!Array.isArray(entries)) return [];
+
+      let collected = [];
+      for (const item of entries) {
+        if (item.type === "dir") {
+          const nested = await scanGitHubFolder(item.path);
+          collected = collected.concat(nested);
+        } else if (item.type === "file") {
+          const isImg = IMAGE_EXTS.test(item.name);
+          const isVid = VIDEO_EXTS.test(item.name);
+          if (isImg || isVid) {
+            collected.push({
+              name: item.name.replace(/\.[^/.]+$/, ""),
+              type: isVid ? "video" : "image",
+              thumb: isVid ? "logo.png" : item.path,
+              src: item.path
+            });
+          }
+        }
       }
+      return collected;
+    }
+
+    async function fetchGitHubMedia() {
+      const statusEl = document.getElementById("media-status");
       try {
-        // 1. Find all subfolders (esports, hackathon, etc.) inside the root folder
-        const folderQ = encodeURIComponent(`'${DRIVE_FOLDER_ID}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
-        const folderRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${folderQ}&fields=files(id,name)&supportsAllDrives=true&includeItemsFromAllDrives=true&key=${GOOGLE_API_KEY}`);
-        const folderData = await folderRes.json();
-        if (folderData.error) throw new Error(folderData.error.message);
-
-        const allFolderIds = [DRIVE_FOLDER_ID, ...(folderData.files || []).map(f => f.id)];
-        const parentsClause = allFolderIds.map(id => `'${id}' in parents`).join(" or ");
-
-        // 2. Fetch all images and videos from the root folder + subfolders
-        const mediaQ = encodeURIComponent(`(${parentsClause}) and trashed = false and (mimeType contains 'image/' or mimeType contains 'video/')`);
-        const mediaUrl = `https://www.googleapis.com/drive/v3/files?q=${mediaQ}&fields=files(id,name,mimeType,thumbnailLink)&pageSize=60&supportsAllDrives=true&includeItemsFromAllDrives=true&key=${GOOGLE_API_KEY}`;
-        const res = await fetch(mediaUrl);
-        const data = await res.json();
-        if (data.error) throw new Error(data.error.message);
-        if (!data.files?.length) throw new Error("No photos/videos found in folders");
-
-        statusEl.textContent = `${data.files.length} Drive items synced`;
-        return data.files.map(f => {
-          const isVideo = f.mimeType.startsWith("video/");
-          const apiThumb = f.thumbnailLink ? f.thumbnailLink.replace(/=s\d+/, "=s800") : "logo.png";
-          return {
-            name: f.name.replace(/\.[^/.]+$/, ""),
-            type: isVideo ? "video" : "image",
-            thumb: `https://lh3.googleusercontent.com/d/${f.id}=s800`,
-            fallbackThumb: apiThumb,
-            src: isVideo
-              ? `https://drive.google.com/file/d/${f.id}/preview`
-              : `https://lh3.googleusercontent.com/d/${f.id}=s1600`
-          };
-        });
-      } catch (err) {
-        statusEl.textContent = "Drive error: " + err.message;
+        const items = await scanGitHubFolder(MEDIA_FOLDER);
+        if (!items.length) {
+          statusEl.textContent = "Upload photos/videos to /media folder on GitHub";
+          return FALLBACK_MEDIA;
+        }
+        statusEl.textContent = `${items.length} media items synced from GitHub`;
+        return items;
+      } catch {
+        statusEl.textContent = "Using default club showcase";
         return FALLBACK_MEDIA;
       }
     }
@@ -384,8 +387,8 @@
       const body = document.getElementById("lightbox-body");
       document.getElementById("lightbox-title").textContent = item.name;
       body.innerHTML = item.type === "video"
-        ? `<iframe src="${item.src}" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>`
-        : `<img src="${item.src}" onerror="this.onerror=null;this.src='${item.fallbackThumb || "logo.png"}'" alt="${item.name}" class="max-h-full max-w-full object-contain" />`;
+        ? `<video src="${item.src}" class="w-full h-full object-contain" controls autoplay playsinline></video>`
+        : `<img src="${item.src}" alt="${item.name}" class="max-h-full max-w-full object-contain" />`;
       lb.classList.remove("hidden");
     }
 
@@ -395,7 +398,7 @@
     };
 
     (async () => {
-      const items = await fetchDriveMedia();
+      const items = await fetchGitHubMedia();
       const globe = document.getElementById("media-globe");
       const dock = document.getElementById("mac-dock");
       const stage = document.getElementById("globe-stage");
@@ -412,10 +415,10 @@
         const el = document.createElement("button");
         el.type = "button";
         el.className = "absolute w-24 h-16 sm:w-28 sm:h-20 rounded-2xl overflow-hidden border border-white/15 bg-zinc-900 shadow-xl transition-shadow hover:border-[#76b900] cursor-pointer group";
-        el.innerHTML = `
-          <img src="${item.thumb}" onerror="this.onerror=null;this.src='${item.fallbackThumb || "logo.png"}'" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />
-          ${item.type === "video" ? `<span class="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs">▶</span>` : ""}
-        `;
+        el.innerHTML = item.type === "video"
+          ? `<video src="${item.src}#t=0.5" muted preload="metadata" class="w-full h-full object-cover pointer-events-none"></video>
+             <span class="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs">▶</span>`
+          : `<img src="${item.thumb}" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />`;
         el.onclick = () => openMediaLightbox(item);
         globe.appendChild(el);
         return { el, x, y, z };
@@ -462,10 +465,10 @@
         const card = document.createElement("button");
         card.type = "button";
         card.className = "relative shrink-0 w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border border-white/15 bg-zinc-900 origin-bottom transition-transform duration-150 ease-out cursor-pointer";
-        card.innerHTML = `
-          <img src="${item.thumb}" onerror="this.onerror=null;this.src='${item.fallbackThumb || "logo.png"}'" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />
-          ${item.type === "video" ? `<span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] text-[#76b900]">▶ Video</span>` : ""}
-        `;
+        card.innerHTML = item.type === "video"
+          ? `<video src="${item.src}#t=0.5" muted preload="metadata" class="w-full h-full object-cover pointer-events-none"></video>
+             <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] text-[#76b900]">▶ Video</span>`
+          : `<img src="${item.thumb}" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />`;
         card.onclick = () => openMediaLightbox(item);
         dock.appendChild(card);
         return card;
