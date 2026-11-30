@@ -500,7 +500,7 @@
       document.getElementById("scroll-progress").style.transform = `scaleX(${progress})`;
     }, { passive: true });
 
-    // 3. Session Check for Login Buttons
+   // 3. Session Check for Login Buttons
     (async () => {
       if (typeof sb === "undefined") return;
       const { data: { session } } = await sb.auth.getSession();
@@ -508,8 +508,8 @@
         ["nav-auth-btn", "hero-primary-btn", "bottom-login-btn"].forEach((id) => {
           const btn = document.getElementById(id);
           if (btn) {
-            btn.textContent = "Open Member Portal →";
-            btn.href = "portal.html";
+            btn.textContent = "Open Member Hub →";
+            btn.href = "dashboard.html";
           }
         });
       }
