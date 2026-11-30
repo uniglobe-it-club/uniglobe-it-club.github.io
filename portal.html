@@ -117,6 +117,44 @@
 
   </main>
 
+  <!-- Welcome Popup Modal -->
+  <div id="welcome-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-md rounded-2xl bg-slate-900 border border-indigo-500/40 p-7 text-center shadow-2xl shadow-indigo-950/50">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600/20 border border-indigo-500/40 text-2xl font-extrabold text-indigo-400">
+        U
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+        Registration Confirmed
+      </span>
+      <h3 class="text-2xl font-extrabold text-white tracking-tight">
+        Welcome to Uniglobe IT Club!
+      </h3>
+      <p id="welcome-message" class="mt-2 text-sm text-slate-300 leading-relaxed">
+        You're officially registered. Get ready for workshops, hackathons, and tech builds with the club.
+      </p>
+
+      <div class="mt-5 rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 text-left text-xs space-y-1.5">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Member:</span>
+          <span id="modal-member-name" class="font-semibold text-slate-100">—</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Grade / Role:</span>
+          <span id="modal-member-grade" class="font-semibold text-indigo-300">—</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Focus Track:</span>
+          <span id="modal-member-interest" class="font-semibold text-slate-200">—</span>
+        </div>
+      </div>
+
+      <button id="close-welcome-btn"
+        class="mt-6 w-full py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-sm text-white transition cursor-pointer">
+        Explore Portal
+      </button>
+    </div>
+  </div>
+
   <script src="supabase-config.js"></script>
   <script>
     let currentAuth = null;
@@ -132,6 +170,25 @@
       toast.classList.remove("hidden");
       setTimeout(() => toast.classList.add("hidden"), 4000);
     }
+
+    function openWelcomeModal(name, grade, interest) {
+      document.getElementById("modal-member-name").textContent = name;
+      document.getElementById("modal-member-grade").textContent = grade;
+      document.getElementById("modal-member-interest").textContent = interest;
+      document.getElementById("welcome-modal").classList.remove("hidden");
+    }
+
+    function closeWelcomeModal() {
+      document.getElementById("welcome-modal").classList.add("hidden");
+    }
+
+    document.getElementById("close-welcome-btn").addEventListener("click", closeWelcomeModal);
+    document.getElementById("welcome-modal").addEventListener("click", (e) => {
+      if (e.target.id === "welcome-modal") closeWelcomeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeWelcomeModal();
+    });
 
     async function initPortal() {
       currentAuth = await getVerifiedProfile(true);
@@ -161,13 +218,16 @@
       e.preventDefault();
       if (!currentAuth) return;
 
+      const selectedName = document.getElementById("full_name").value.trim();
       const selectedDept = document.getElementById("department").value;
+      const selectedInterest = document.getElementById("interest").value;
+
       const updates = {
         id: currentAuth.user.id,
         email: currentAuth.user.email,
-        full_name: document.getElementById("full_name").value.trim(),
+        full_name: selectedName,
         department: selectedDept,
-        interest: document.getElementById("interest").value,
+        interest: selectedInterest,
         user_type: selectedDept === "Staff / Faculty" ? "staff" : "student",
         updated_at: new Date().toISOString()
       };
@@ -176,7 +236,7 @@
       if (error) {
         showToast("Could not save profile: " + error.message, true);
       } else {
-        showToast(`Saved! Registered under ${selectedDept}.`);
+        openWelcomeModal(selectedName, selectedDept, selectedInterest);
         if (hasMinRole(currentAuth.profile.role, "bod")) {
           await loadMembersDirectory(currentAuth.profile.role);
         }
