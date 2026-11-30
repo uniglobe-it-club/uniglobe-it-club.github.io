@@ -47,6 +47,39 @@
       border-color: rgba(255, 255, 255, 0.18);
     }
 
+    /* GPU-accelerated Zoom-on-Hover Flashcards */
+    .flashcard {
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transform: translateZ(0);
+      will-change: transform;
+      transition:
+        transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .flashcard:hover {
+      transform: translateY(-6px) scale(1.035);
+      border-color: rgba(118, 185, 0, 0.55);
+      box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.85), 0 0 24px rgba(118, 185, 0, 0.14);
+      z-index: 10;
+    }
+
+    .flashcard img,
+    .flashcard video {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .flashcard:hover img,
+    .flashcard:hover video {
+      transform: scale(1.08);
+    }
+
     .scroll-reveal {
       opacity: 0;
       transform: translateY(28px) scale(0.985);
@@ -142,7 +175,7 @@
         </a>
         <a href="#broadcast"
           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-medium text-sm text-zinc-200 transition">
-          Explore Media Sphere
+          Explore Events Gallery
         </a>
       </div>
     </section>
@@ -181,25 +214,31 @@
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE 3D MEDIA GLOBE + MACOS PROXIMITY DOCK -->
-    <section id="broadcast" class="max-w-6xl mx-auto px-6 py-24 border-t border-white/[0.06] overflow-hidden">
+    <!-- 3. ZOOM-ON-HOVER FLASHCARDS GALLERY + MACOS PROXIMITY DOCK -->
+    <section id="broadcast" class="max-w-6xl mx-auto px-6 py-24 border-t border-white/[0.06]">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 scroll-reveal">
         <div>
           <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Events Gallery</p>
-          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Interactive Media Sphere</h2>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Club Moments &amp; Highlights</h2>
         </div>
         <p class="text-xs text-[#86868b] max-w-xs">
-          Drag or hover to rotate the 3D globe. Move your cursor across the dock below for macOS-style zoom, or click any item to play.
+          Hover over any flashcard to zoom in, or click to view full-screen. Use the quick-dock strip below to jump across highlights.
         </p>
       </div>
 
-      <!-- 3D Rotating Media Globe -->
-      <div id="globe-stage" class="relative h-[430px] sm:h-[500px] w-full flex items-center justify-center select-none cursor-grab active:cursor-grabbing scroll-reveal" style="perspective: 1100px;">
-        <div id="media-globe" class="relative w-full h-full flex items-center justify-center" style="transform-style: preserve-3d;"></div>
+      <!-- High-FPS Zoom-on-Hover Flashcards Grid -->
+      <div id="flashcard-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 scroll-reveal"></div>
+
+      <!-- Load More Button (shown automatically if > 12 items) -->
+      <div id="gallery-toggle-wrap" class="hidden mt-8 text-center">
+        <button id="gallery-toggle-btn" type="button"
+          class="px-6 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-zinc-200 transition cursor-pointer">
+          Show All Media
+        </button>
       </div>
 
       <!-- macOS Dock Proximity Zoom Strip -->
-      <div class="mt-8 glass-card rounded-3xl p-4 sm:p-5 scroll-reveal">
+      <div class="mt-10 glass-card rounded-3xl p-4 sm:p-5 scroll-reveal">
         <div class="flex items-center justify-between px-2 mb-3">
           <span class="text-[11px] uppercase tracking-wider text-[#86868b]">Hover to magnify &middot; Click to play</span>
           <span id="media-status" class="text-[11px] text-[#76b900]">Syncing GitHub media...</span>
@@ -322,7 +361,7 @@
       }
     })();
 
-    // 4. GitHub Repository Media Auto-Loader + 3D Media Sphere + macOS Proximity Zoom Dock
+    // 4. GitHub Repository Media Auto-Loader + Zoom-on-Hover Flashcards + macOS Dock
     const GITHUB_OWNER = "uniglobe-it-club";
     const GITHUB_REPO = "uniglobe-it-club.github.io";
     const MEDIA_FOLDER = "media";
@@ -331,12 +370,12 @@
     const VIDEO_EXTS = /\.(mp4|webm|mov)$/i;
 
     const FALLBACK_MEDIA = [
-      { name: "Tech Fest Opening", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "Web & Git Bootcamp", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "AI Lab Session", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "Cybersecurity Workshop", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "Hackathon Finals", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "BOD Orientation", type: "image", thumb: "logo.png", src: "logo.png" }
+      { name: "Tech Fest Opening", tag: "Showcase", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "Web & Git Bootcamp", tag: "Workshop", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "AI Lab Session", tag: "Applied AI", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "Cybersecurity Workshop", tag: "Security", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "Hackathon Finals", tag: "Hackathon", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "BOD Orientation", tag: "Leadership", type: "image", thumb: "logo.png", src: "logo.png" }
     ];
 
     async function scanGitHubFolder(path) {
@@ -354,8 +393,11 @@
           const isImg = IMAGE_EXTS.test(item.name);
           const isVid = VIDEO_EXTS.test(item.name);
           if (isImg || isVid) {
+            const parts = item.path.split("/");
+            const folderTag = parts.length > 2 ? parts[parts.length - 2] : "Club Event";
             collected.push({
-              name: item.name.replace(/\.[^/.]+$/, ""),
+              name: item.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
+              tag: folderTag.charAt(0).toUpperCase() + folderTag.slice(1),
               type: isVid ? "video" : "image",
               thumb: isVid ? "logo.png" : item.path,
               src: item.path
@@ -397,78 +439,78 @@
       document.getElementById("lightbox-body").innerHTML = "";
     };
 
+    document.getElementById("media-lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "media-lightbox") {
+        document.getElementById("close-lightbox").click();
+      }
+    });
+
     (async () => {
       const items = await fetchGitHubMedia();
-      const globe = document.getElementById("media-globe");
+      const grid = document.getElementById("flashcard-grid");
       const dock = document.getElementById("mac-dock");
-      const stage = document.getElementById("globe-stage");
+      const toggleWrap = document.getElementById("gallery-toggle-wrap");
+      const toggleBtn = document.getElementById("gallery-toggle-btn");
 
-      // Build 3D Fibonacci Sphere Nodes
-      const radius = window.innerWidth < 640 ? 155 : 215;
-      const nodes = items.slice(0, 24).map((item, i, arr) => {
-        const phi = Math.acos(1 - (2 * (i + 0.5)) / arr.length);
-        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-        const x = radius * Math.sin(phi) * Math.cos(theta);
-        const y = radius * Math.cos(phi);
-        const z = radius * Math.sin(phi) * Math.sin(theta);
+      const INITIAL_LIMIT = 12;
+      let expanded = false;
 
-        const el = document.createElement("button");
-        el.type = "button";
-        el.className = "absolute w-24 h-16 sm:w-28 sm:h-20 rounded-2xl overflow-hidden border border-white/15 bg-zinc-900 shadow-xl transition-shadow hover:border-[#76b900] cursor-pointer group";
-        el.innerHTML = item.type === "video"
-          ? `<video src="${item.src}#t=0.5" muted preload="metadata" class="w-full h-full object-cover pointer-events-none"></video>
-             <span class="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs">▶</span>`
-          : `<img src="${item.thumb}" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />`;
-        el.onclick = () => openMediaLightbox(item);
-        globe.appendChild(el);
-        return { el, x, y, z };
-      });
+      function renderFlashcards() {
+        const visibleItems = expanded ? items : items.slice(0, INITIAL_LIMIT);
+        grid.innerHTML = "";
 
-      // Auto-rotation + Pointer Drag/Hover Inertia
-      let rotY = 0, rotX = 0.12, velY = 0.004, velX = 0, dragging = false, lastX = 0, lastY = 0, paused = false;
-      stage.onmouseenter = () => { paused = true; };
-      stage.onmouseleave = () => { paused = false; dragging = false; };
-      stage.onpointerdown = (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; };
-      window.onpointerup = () => { dragging = false; };
-      window.onpointermove = (e) => {
-        if (!dragging) return;
-        velY = (e.clientX - lastX) * 0.003;
-        velX = (e.clientY - lastY) * 0.003;
-        lastX = e.clientX; lastY = e.clientY;
+        visibleItems.forEach((item) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "flashcard group aspect-[4/3] text-left cursor-pointer focus:outline-none";
+          card.innerHTML = `
+            ${item.type === "video"
+              ? `<video src="${item.src}#t=0.5" muted preload="none" poster="logo.png" class="w-full h-full object-cover pointer-events-none"></video>`
+              : `<img src="${item.thumb}" loading="lazy" decoding="async" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />`
+            }
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+            <div class="absolute top-2.5 left-2.5">
+              <span class="px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-medium text-zinc-200">
+                ${item.tag}
+              </span>
+            </div>
+            ${item.type === "video"
+              ? `<span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#76b900] text-black flex items-center justify-center text-[11px] font-bold shadow-lg">▶</span>`
+              : ""
+            }
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+              <p class="text-xs font-medium text-white truncate">${item.name}</p>
+              <span class="shrink-0 text-[10px] text-[#76b900] opacity-0 group-hover:opacity-100 transition-opacity">View →</span>
+            </div>
+          `;
+          card.onclick = () => openMediaLightbox(item);
+          grid.appendChild(card);
+        });
+
+        if (items.length > INITIAL_LIMIT) {
+          toggleWrap.classList.remove("hidden");
+          toggleBtn.textContent = expanded
+            ? "Show Less"
+            : `Show All ${items.length} Items`;
+        }
+      }
+
+      toggleBtn.onclick = () => {
+        expanded = !expanded;
+        renderFlashcards();
       };
 
-      function animateGlobe() {
-        if (!paused && !dragging) velY += (0.0035 - velY) * 0.05;
-        rotY += velY;
-        rotX = Math.max(-0.6, Math.min(0.6, rotX + velX));
-        velX *= 0.92;
+      renderFlashcards();
 
-        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-
-        nodes.forEach(n => {
-          const x1 = n.x * cosY - n.z * sinY;
-          const z1 = n.z * cosY + n.x * sinY;
-          const y2 = n.y * cosX - z1 * sinX;
-          const z2 = z1 * cosX + n.y * sinX;
-          const scale = (z2 + radius * 2.2) / (radius * 2.8);
-          n.el.style.transform = `translate3d(${x1}px, ${y2}px, 0) scale(${scale.toFixed(3)})`;
-          n.el.style.opacity = Math.max(0.22, Math.min(1, scale)).toFixed(2);
-          n.el.style.zIndex = Math.round((z2 + radius) * 10);
-        });
-        requestAnimationFrame(animateGlobe);
-      }
-      animateGlobe();
-
-      // Build macOS Dock Proximity Magnifier Strip
-      const dockCards = items.map(item => {
+      // Build macOS Dock Proximity Magnifier Strip (capped at 18 items for mobile smoothness)
+      const dockCards = items.slice(0, 18).map(item => {
         const card = document.createElement("button");
         card.type = "button";
         card.className = "relative shrink-0 w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border border-white/15 bg-zinc-900 origin-bottom transition-transform duration-150 ease-out cursor-pointer";
         card.innerHTML = item.type === "video"
-          ? `<video src="${item.src}#t=0.5" muted preload="metadata" class="w-full h-full object-cover pointer-events-none"></video>
+          ? `<img src="logo.png" loading="lazy" alt="${item.name}" class="w-full h-full object-contain p-1.5 pointer-events-none" />
              <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] text-[#76b900]">▶ Video</span>`
-          : `<img src="${item.thumb}" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />`;
+          : `<img src="${item.thumb}" loading="lazy" decoding="async" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />`;
         card.onclick = () => openMediaLightbox(item);
         dock.appendChild(card);
         return card;
