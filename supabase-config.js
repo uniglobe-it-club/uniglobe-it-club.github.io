@@ -22,21 +22,39 @@ function hasMinRole(userRole, requiredRole) {
 }
 
 // Verifies session, enforces @uniglobecollege.edu.np domain, and fetches DB profile
-async function getVerifiedProfile(redirectIfMissing = false) {
-  const { data: { session }, error } = await sb.auth.getSession();
-  if (error || !session) {
-    if (redirectIfMissing) window.location.href = "login.html";
+async function getVerifiedProfile(redirectIfUnauth = true) {
+  const { data: { session } } = await sb.auth.getSession();
+
+  if (!session || !session.user) {
+    if (redirectIfUnauth) window.location.href = "login.html";
     return null;
   }
 
-  const email = (session.user.email || "").toLowerCase();
-  if (!email.endsWith(ALLOWED_DOMAIN)) {
+  if (!session.user.email || !session.user.email.endsWith("@uniglobecollege.edu.np")) {
     await sb.auth.signOut();
-    if (redirectIfMissing) {
-      window.location.href = "login.html?error=domain";
-    }
+    if (redirectIfUnauth) window.location.href = "login.html?error=domain";
     return null;
   }
+
+  let { data: profile } = await sb
+    .from("profiles")
+    .select("*")
+    .eq("id", session.user.id)
+    .maybeSingle();
+
+  if (!profile) {
+    profile = {
+      id: session.user.id,
+      email: session.user.email,
+      full_name: session.user.user_metadata?.full_name || "",
+      role: "student",
+      department: null,
+      interest: null
+    };
+  }
+
+  return { user: session.user, profile };
+}
 
   // Fetch user's role from your profiles table
   const { data: profile } = await sb
