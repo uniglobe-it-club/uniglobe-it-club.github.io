@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Member Portal — Uniglobe IT Club</title>
+  <title>Member Registration — Uniglobe IT Club</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,12 +39,6 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(20px);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-    }
-
-    .glass-card-hover:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.16);
     }
 
     .obsidian-input {
@@ -69,27 +63,13 @@
       padding-right: 2.5rem;
     }
 
-    /* Scroll Reveal Choreography (Matches index.html & login.html) */
-    .scroll-reveal {
-      opacity: 0;
-      transform: translateY(26px) scale(0.985);
-      transition:
-        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .scroll-reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .delay-1 { transition-delay: 0.08s; }
-    .delay-2 { transition-delay: 0.16s; }
-    .delay-3 { transition-delay: 0.24s; }
-
-    #scroll-progress {
-      transform-origin: left;
-      transform: scaleX(0);
+    .reveal-now {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Welcome Modal Spring Physics */
@@ -164,16 +144,11 @@
 </head>
 <body class="bg-[#050507] text-[#f5f5f7] ambient-canvas min-h-screen flex flex-col selection:bg-white selection:text-black">
 
-  <!-- Subtle Grid Overlay -->
   <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
 
-  <!-- Top Scroll Progress Line -->
-  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-zinc-400 via-white to-[#76b900] z-50"></div>
-
-  <!-- Minimal Frosted Top Navigation -->
   <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/80 backdrop-blur-xl">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3.5 group">
+      <a href="dashboard.html" class="flex items-center gap-3.5 group">
         <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm transition group-hover:scale-105">
           <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
         </div>
@@ -183,13 +158,10 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-[#86868b]">
-        <a href="#profile" class="hover:text-white transition">Registration</a>
-        <a href="#workspace-perks" class="hover:text-white transition">Member Tracks</a>
-        <a id="nav-admin-link" href="#admin-panel" class="hidden hover:text-white transition">Leadership</a>
-      </nav>
-
       <div class="flex items-center gap-3">
+        <a href="dashboard.html" class="hidden sm:inline px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-200 transition">
+          Member Hub →
+        </a>
         <span id="role-badge" class="px-2.5 py-1 rounded-md text-[11px] font-medium uppercase tracking-widest bg-white/[0.06] text-zinc-300 border border-white/10">
           ...
         </span>
@@ -202,22 +174,19 @@
 
   <main class="relative z-10 max-w-5xl mx-auto w-full px-6 py-12 space-y-12 flex-1">
 
-    <!-- Status Toast -->
     <div id="status-toast" class="hidden p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md"></div>
 
     <!-- Section 1: Member Profile & Club Registration -->
-    <section id="profile" class="glass-card rounded-3xl p-7 md:p-10 scroll-reveal">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div class="max-w-xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-zinc-300 mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
-            Membership Workspace
-          </div>
-          <h1 class="text-2xl md:text-3xl font-semibold tracking-tight text-white">College Profile &amp; Registration</h1>
-          <p class="text-xs sm:text-sm text-[#86868b] mt-2 leading-relaxed">
-            Confirm your academic cohort and primary engineering or design track for Uniglobe IT Club.
-          </p>
+    <section id="profile" class="glass-card rounded-3xl p-7 md:p-10 reveal-now">
+      <div class="max-w-xl mb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-zinc-300 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
+          Member Onboarding &amp; Profile
         </div>
+        <h1 class="text-2xl md:text-3xl font-semibold tracking-tight text-white">Complete Your Club Profile</h1>
+        <p class="text-xs sm:text-sm text-[#86868b] mt-2 leading-relaxed">
+          Confirm your Grade (11 or 12) and primary engineering or design track to unlock your Member Hub.
+        </p>
       </div>
 
       <form id="profile-form" class="grid md:grid-cols-2 gap-6">
@@ -255,7 +224,7 @@
 
         <div class="md:col-span-2 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/[0.06]">
           <span class="text-xs text-[#86868b]">Verified via <span class="text-zinc-300">@uniglobecollege.edu.np</span></span>
-          <button type="submit"
+          <button type="submit" id="save-profile-btn"
             class="w-full sm:w-auto px-7 py-2.5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black transition-all shadow-[0_0_25px_rgba(255,255,255,0.14)] cursor-pointer">
             Save &amp; Register
           </button>
@@ -263,42 +232,8 @@
       </form>
     </section>
 
-    <!-- Section 2: Member Benefits & Active Tracks -->
-    <section id="workspace-perks" class="pt-4 border-t border-white/[0.06]">
-      <div class="mb-8 scroll-reveal">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-1.5">Member Access</p>
-        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-white">What your registration unlocks</h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-5">
-        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-4">01</div>
-          <h3 class="text-sm font-semibold text-white">Weekly Build Labs</h3>
-          <p class="mt-1.5 text-xs text-[#86868b] leading-relaxed">
-            Hands-on coding sessions in Web, AI, and Cybersecurity tailored for Grade 11 and Grade 12 builders.
-          </p>
-        </div>
-
-        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal delay-1">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-[#76b900] mb-4">02</div>
-          <h3 class="text-sm font-semibold text-white">Hackathons &amp; Teams</h3>
-          <p class="mt-1.5 text-xs text-[#86868b] leading-relaxed">
-            Priority squad placement for inter-college hackathons, CTF challenges, and Uniglobe Tech Fest.
-          </p>
-        </div>
-
-        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal delay-2">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-4">03</div>
-          <h3 class="text-sm font-semibold text-white">Verified Club Credentials</h3>
-          <p class="mt-1.5 text-xs text-[#86868b] leading-relaxed">
-            Official club participation records and project portfolios tied to your verified college identity.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Leadership & Admin Console (BOD, President, Admin) -->
-    <section id="admin-panel" class="hidden glass-card rounded-3xl p-7 md:p-10 scroll-reveal">
+    <!-- Section 2: Leadership & Admin Console (BOD, President, Admin) -->
+    <section id="admin-panel" class="hidden glass-card rounded-3xl p-7 md:p-10 reveal-now">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-7">
         <div>
           <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-1.5">Leadership Console</p>
@@ -330,19 +265,6 @@
 
   </main>
 
-  <!-- Minimal Footer -->
-  <footer class="relative z-10 border-t border-white/[0.08] py-8 mt-12">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868b]">
-      <div class="flex items-center gap-2.5">
-        <div class="w-5 h-5 rounded bg-white p-0.5 flex items-center justify-center">
-          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
-        </div>
-        <span>Uniglobe IT Club &middot; Kamaladi, Kathmandu</span>
-      </div>
-      <a href="index.html" class="hover:text-white transition">← Return to Official Homepage</a>
-    </div>
-  </footer>
-
   <!-- Choreographed Welcome Popup Modal -->
   <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
     <div id="welcome-card" class="relative w-full max-w-md rounded-3xl bg-[#0b0b0f] border border-white/[0.12] p-8 text-center shadow-[0_32px_90px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.1)] overflow-hidden">
@@ -350,7 +272,6 @@
       <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-48 rounded-full bg-white/[0.07] blur-3xl"></div>
       <div id="spark-container" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
 
-      <!-- Animated Logo + Pulse Ring + Check Badge -->
       <div class="relative mx-auto mb-6 w-20 h-20 flex items-center justify-center modal-stagger stagger-1">
         <div class="logo-pulse-ring absolute inset-0 rounded-2xl border border-white/25"></div>
         <div class="relative w-16 h-16 rounded-2xl bg-white flex items-center justify-center p-2 shadow-lg">
@@ -371,7 +292,7 @@
           Welcome to Uniglobe IT Club
         </h3>
         <p class="mt-2 text-xs text-[#86868b] leading-relaxed max-w-xs mx-auto">
-          Your profile is verified. You now have access to upcoming builds, workshops, and club events.
+          Your profile is verified. Step into your Member Hub for upcoming workshops, events, and your digital member pass.
         </p>
       </div>
 
@@ -392,11 +313,17 @@
         </div>
       </div>
 
-      <div class="modal-stagger stagger-4 mt-7">
-        <button id="close-welcome-btn"
-          class="w-full py-3 px-5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black transition-all cursor-pointer">
-          Continue to Portal
-        </button>
+      <!-- Primary button goes directly to dashboard.html -->
+      <div class="modal-stagger stagger-4 mt-7 space-y-2.5">
+        <a href="dashboard.html"
+          class="w-full py-3 px-5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black flex items-center justify-center gap-2 transition-all shadow-[0_0_25px_rgba(255,255,255,0.14)]">
+          <span>Continue to Member Hub</span>
+          <span>→</span>
+        </a>
+        <a href="index.html"
+          class="block w-full py-2 px-4 rounded-full text-xs font-medium text-[#86868b] hover:text-white transition">
+          Or visit Public Homepage
+        </a>
       </div>
     </div>
   </div>
@@ -405,26 +332,6 @@
   <script>
     let currentAuth = null;
 
-    // 1. Scroll Reveal Observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
-
-    // 2. Top Scroll Progress Line
-    window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-      document.getElementById("scroll-progress").style.transform = `scaleX(${progress})`;
-    }, { passive: true });
-
-    // 3. Toast & Modal Helpers
     function showToast(msg, isError = false) {
       const toast = document.getElementById("status-toast");
       toast.textContent = msg;
@@ -470,26 +377,21 @@
       triggerSparks();
     }
 
-    function closeWelcomeModal() {
-      document.getElementById("welcome-modal").classList.remove("is-open");
-    }
-
-    document.getElementById("close-welcome-btn").addEventListener("click", closeWelcomeModal);
-    document.getElementById("welcome-modal").addEventListener("click", (e) => {
-      if (e.target.id === "welcome-modal") closeWelcomeModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeWelcomeModal();
-    });
-
-    // 4. Portal Initialization & Supabase Sync
     async function initPortal() {
       currentAuth = await getVerifiedProfile(true);
       if (!currentAuth) return;
 
       const { user, profile } = currentAuth;
-      const role = profile.role || "student";
+      const params = new URLSearchParams(window.location.search);
+      const isEditing = params.get("edit") === "1";
 
+      // Returning registered members go straight to their Member Hub unless ?edit=1
+      if (profile.department && !isEditing) {
+        window.location.href = "dashboard.html";
+        return;
+      }
+
+      const role = profile.role || "student";
       document.getElementById("user-email-display").textContent = user.email;
       document.getElementById("role-badge").textContent = role.replace("_", " ");
 
@@ -499,11 +401,7 @@
       if (profile.interest) document.getElementById("interest").value = profile.interest;
 
       if (hasMinRole(role, "bod")) {
-        const adminPanel = document.getElementById("admin-panel");
-        const navAdminLink = document.getElementById("nav-admin-link");
-        adminPanel.classList.remove("hidden");
-        if (navAdminLink) navAdminLink.classList.remove("hidden");
-        observer.observe(adminPanel);
+        document.getElementById("admin-panel").classList.remove("hidden");
         await loadMembersDirectory(role);
       }
     }
@@ -511,6 +409,10 @@
     document.getElementById("profile-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentAuth) return;
+
+      const saveBtn = document.getElementById("save-profile-btn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
 
       const selectedName = document.getElementById("full_name").value.trim();
       const selectedDept = document.getElementById("department").value;
@@ -527,6 +429,9 @@
       };
 
       const { error } = await sb.from("profiles").upsert(updates);
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save & Register";
+
       if (error) {
         showToast("Could not save profile: " + error.message, true);
       } else {
