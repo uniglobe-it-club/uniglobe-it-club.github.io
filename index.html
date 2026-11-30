@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uniglobe IT Club — Engineering &amp; Innovation</title>
+  <title>Sign In — Uniglobe IT Club</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,210 +11,149 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --bg-obsidian: #050507;
-      --border-hairline: rgba(255, 255, 255, 0.08);
-    }
-
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-obsidian);
-      color: #f5f5f7;
+      background-color: #050507 !important;
+      color: #f5f5f7 !important;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
-    .ambient-canvas {
+    .login-stage {
       background:
-        radial-gradient(ellipse 75% 50% at 50% -12%, rgba(255, 255, 255, 0.08), transparent 70%),
-        radial-gradient(circle at 80% 25%, rgba(118, 185, 0, 0.045), transparent 45%),
-        radial-gradient(circle at 20% 75%, rgba(255, 255, 255, 0.03), transparent 50%);
+        radial-gradient(ellipse 65% 50% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
+        radial-gradient(circle at 50% 100%, rgba(118, 185, 0, 0.045), transparent 55%);
     }
 
     .micro-grid {
-      background-size: 48px 48px;
+      background-size: 44px 44px;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, black 30%, transparent 100%);
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      mask-image: radial-gradient(circle at 50% 45%, black 25%, transparent 80%);
     }
 
-    .glass-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
-      border: 1px solid var(--border-hairline);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(20px);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    .auth-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(24px);
     }
 
-    .glass-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.16);
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes antigravityFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+    .card-enter {
+      animation: cardEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
-    .logo-float {
-      animation: antigravityFloat 5.5s ease-in-out infinite;
-    }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .reveal-1 { animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .reveal-2 { animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards; }
-    .reveal-3 { animation: fadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards; }
   </style>
 </head>
-<body class="ambient-canvas min-h-screen flex flex-col selection:bg-white selection:text-black">
+<body class="bg-[#050507] text-[#f5f5f7] login-stage min-h-screen flex flex-col justify-between p-6 selection:bg-white selection:text-black">
 
-  <!-- Subtle perspective grid overlay -->
   <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
 
-  <!-- Minimal Frosted Top Bar -->
-  <header class="sticky top-0 z-30 border-b border-white/[0.07] bg-[#050507]/75 backdrop-blur-xl">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center overflow-hidden transition group-hover:border-white/25">
-          <img src="logo.png" alt="Uniglobe IT Club" class="w-6 h-6 object-contain" />
-        </div>
-        <span class="font-semibold text-sm tracking-tight text-white">Uniglobe IT Club</span>
-      </a>
-
-      <nav class="flex items-center gap-6">
-        <a href="#tracks" class="hidden sm:inline text-xs font-medium text-[#86868b] hover:text-white transition">Tracks</a>
-        <a href="#access" class="hidden sm:inline text-xs font-medium text-[#86868b] hover:text-white transition">Membership</a>
-        <a id="nav-auth-btn" href="login.html"
-          class="px-4 py-1.5 rounded-full bg-white hover:bg-zinc-200 text-xs font-medium text-black transition shadow-[0_0_20px_rgba(255,255,255,0.12)]">
-          Member Login
-        </a>
-      </nav>
-    </div>
+  <header class="relative z-10 max-w-5xl w-full mx-auto flex items-center justify-between">
+    <a href="index.html" class="inline-flex items-center gap-2 text-xs font-medium text-[#86868b] hover:text-white transition">
+      <span>←</span>
+      <span>Back to Home</span>
+    </a>
+    <span class="text-[11px] text-[#86868b]">SSO Portal</span>
   </header>
 
-  <!-- Hero Section -->
-  <main class="relative z-10 flex-1">
-    <section class="max-w-4xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32 text-center">
-      <!-- Floating Emblem -->
-      <div class="reveal-1 mx-auto mb-8 w-20 h-20 rounded-3xl bg-white/[0.035] border border-white/15 flex items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.12)] logo-float">
-        <img src="logo.png" alt="Uniglobe IT Club Logo" class="w-13 h-13 object-contain p-2.5" />
+  <main class="relative z-10 flex-1 flex items-center justify-center my-8">
+    <div class="auth-card card-enter w-full max-w-sm rounded-3xl p-8 sm:p-9 text-center">
+
+      <!-- Club Logo -->
+      <div class="mx-auto mb-6 w-20 h-20 rounded-2xl bg-white flex items-center justify-center p-2.5 shadow-[0_12px_35px_rgba(255,255,255,0.12)]">
+        <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
       </div>
 
-      <div class="reveal-1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-medium text-zinc-300 mb-6">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
-        Uniglobe Secondary School &amp; College
-      </div>
-
-      <h1 class="reveal-2 text-4xl sm:text-6xl font-semibold tracking-tight text-white leading-[1.08]">
-        Build the future.<br />
-        <span class="text-transparent bg-clip-text bg-gradient-to-b from-zinc-200 to-zinc-500">
-          Engineered by students.
-        </span>
+      <h1 class="text-2xl font-semibold tracking-tight text-white">
+        Sign in to Uniglobe IT
       </h1>
-
-      <p class="reveal-2 mt-6 text-base sm:text-lg text-[#86868b] max-w-xl mx-auto leading-relaxed font-normal">
-        The official technology collective of Uniglobe. Workshops, hackathons, open-source builds, and peer mentorship for Grade 11, Grade 12, and faculty.
+      <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+        Use your official Uniglobe Google Workspace account to continue to the member portal.
       </p>
 
-      <div class="reveal-3 mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-        <a id="hero-primary-btn" href="login.html"
-          class="w-full sm:w-auto px-7 py-3 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black transition-all shadow-[0_0_30px_rgba(255,255,255,0.16)]">
-          Enter Member Portal
-        </a>
-        <a href="#tracks"
-          class="w-full sm:w-auto px-7 py-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 font-medium text-sm text-zinc-200 transition">
-          Explore Tracks
-        </a>
+      <div id="auth-error" class="hidden mt-5 p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-xs text-left leading-relaxed"></div>
+
+      <button id="google-login-btn" type="button"
+        class="mt-7 w-full py-3 px-4 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] text-black font-medium text-sm flex items-center justify-center gap-3 transition-all shadow-[0_0_25px_rgba(255,255,255,0.14)] cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+        </svg>
+        <span id="login-btn-text">Continue with College Google</span>
+      </button>
+
+      <div class="mt-6 pt-5 border-t border-white/[0.06] flex items-center justify-center gap-2 text-[11px] text-[#86868b]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
+        <span>Requires <strong class="font-medium text-zinc-300">@uniglobecollege.edu.np</strong></span>
       </div>
-    </section>
-
-    <!-- Focus Tracks Grid -->
-    <section id="tracks" class="max-w-5xl mx-auto px-6 pb-24">
-      <div class="mb-10">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#86868b] mb-2">Core Disciplines</p>
-        <h2 class="text-2xl font-semibold tracking-tight text-white">Five specialized tracks. One community.</h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-5">
-        <div class="glass-card rounded-3xl p-7">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-5">01</div>
-          <h3 class="text-base font-semibold text-white">Software &amp; Web Systems</h3>
-          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
-            Full-stack web apps, mobile development, cloud deployment, and collaborative GitHub workflows.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-3xl p-7">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-xs font-semibold text-[#76b900] mb-5">02</div>
-          <h3 class="text-base font-semibold text-white">AI, Data &amp; Security</h3>
-          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
-            Machine learning foundations, Python automation, CTF security challenges, and network architecture.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-3xl p-7">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-5">03</div>
-          <h3 class="text-base font-semibold text-white">Product Design &amp; Events</h3>
-          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
-            UI/UX prototyping, technical event operations, inter-college hackathons, and digital media.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- College Access Banner -->
-    <section id="access" class="max-w-5xl mx-auto px-6 pb-24">
-      <div class="glass-card rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Verified Campus Access</p>
-          <h2 class="text-2xl font-semibold tracking-tight text-white">Sign in with your college workspace</h2>
-          <p class="mt-2 text-xs sm:text-sm text-[#86868b] max-w-lg leading-relaxed">
-            Authentication is restricted exclusively to verified <span class="text-zinc-200">@uniglobecollege.edu.np</span> accounts for Grade 11, Grade 12, and faculty.
-          </p>
-        </div>
-        <a href="login.html"
-          class="shrink-0 px-6 py-3 rounded-full bg-white hover:bg-zinc-200 font-medium text-sm text-black transition">
-          Register Now →
-        </a>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <!-- Minimal Footer -->
-  <footer class="relative z-10 border-t border-white/[0.07] py-8">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868b]">
-      <div class="flex items-center gap-2.5">
-        <img src="logo.png" alt="Uniglobe IT Club" class="w-4 h-4 object-contain opacity-80" />
-        <span>Uniglobe IT Club &middot; Kathmandu, Nepal</span>
-      </div>
-      <span>Restricted to @uniglobecollege.edu.np</span>
-    </div>
+  <footer class="relative z-10 text-center text-[11px] text-[#86868b]">
+    Uniglobe IT Club &middot; Secured by Supabase Auth
   </footer>
 
   <script src="supabase-config.js"></script>
   <script>
-    // If the user already has an active college session, update buttons to go straight to portal.html
-    (async () => {
-      if (typeof sb === "undefined") return;
+    const errorBox = document.getElementById("auth-error");
+    const loginBtn = document.getElementById("google-login-btn");
+    const btnText = document.getElementById("login-btn-text");
+
+    function showAuthError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.remove("hidden");
+    }
+
+    async function checkSessionAndParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("error") === "domain") {
+        showAuthError("Access denied. Please sign in using your @uniglobecollege.edu.np email address.");
+      }
+
       const { data: { session } } = await sb.auth.getSession();
-      if (session?.user?.email?.endsWith("@uniglobecollege.edu.np")) {
-        const navBtn = document.getElementById("nav-auth-btn");
-        const heroBtn = document.getElementById("hero-primary-btn");
-        if (navBtn) {
-          navBtn.textContent = "Open Portal →";
-          navBtn.href = "portal.html";
-        }
-        if (heroBtn) {
-          heroBtn.textContent = "Open Member Portal →";
-          heroBtn.href = "portal.html";
+      if (session?.user) {
+        if (session.user.email && session.user.email.endsWith("@uniglobecollege.edu.np")) {
+          window.location.href = "portal.html";
+        } else {
+          await sb.auth.signOut();
+          showAuthError("Personal Gmail accounts are not permitted. Use your @uniglobecollege.edu.np account.");
         }
       }
-    })();
+    }
+
+    loginBtn.addEventListener("click", async () => {
+      errorBox.classList.add("hidden");
+      loginBtn.disabled = true;
+      btnText.textContent = "Redirecting to Google...";
+
+      const redirectUrl = new URL("portal.html", window.location.href).href;
+
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: redirectUrl,
+          queryParams: {
+            hd: "uniglobecollege.edu.np",
+            prompt: "select_account"
+          }
+        }
+      });
+
+      if (error) {
+        loginBtn.disabled = false;
+        btnText.textContent = "Continue with College Google";
+        showAuthError("Authentication error: " + error.message);
+      }
+    });
+
+    checkSessionAndParams();
   </script>
 </body>
 </html>
