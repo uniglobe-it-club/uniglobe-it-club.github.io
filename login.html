@@ -1,74 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>College Sign In | Uniglobe IT Club</title>
+  <title>Sign In — Uniglobe IT Club</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #050507;
+      color: #f5f5f7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .login-stage {
+      background:
+        radial-gradient(ellipse 65% 50% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
+        radial-gradient(circle at 50% 100%, rgba(118, 185, 0, 0.04), transparent 55%);
+    }
+
+    .micro-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      mask-image: radial-gradient(circle at 50% 45%, black 25%, transparent 80%);
+    }
+
+    .auth-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(24px);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-enter {
+      animation: cardEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center px-4 font-sans">
+<body class="login-stage min-h-screen flex flex-col justify-between p-6 selection:bg-white selection:text-black">
 
-  <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
-    <div class="text-center mb-8">
-      <div class="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-xl text-white mx-auto mb-4">
-        U
+  <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
+
+  <!-- Minimal Back Link -->
+  <header class="relative z-10 max-w-5xl w-full mx-auto flex items-center justify-between">
+    <a href="index.html" class="inline-flex items-center gap-2 text-xs font-medium text-[#86868b] hover:text-white transition">
+      <span>←</span>
+      <span>Back to Home</span>
+    </a>
+    <span class="text-[11px] text-[#86868b]">SSO Portal</span>
+  </header>
+
+  <!-- Centered Auth Card -->
+  <main class="relative z-10 flex-1 flex items-center justify-center my-8">
+    <div class="auth-card card-enter w-full max-w-sm rounded-3xl p-8 sm:p-9 text-center">
+
+      <!-- Club Logo -->
+      <div class="mx-auto mb-6 w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/12 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+        <img src="logo.png" alt="Uniglobe IT Club" class="w-11 h-11 object-contain" />
       </div>
-      <h1 class="text-2xl font-bold">Uniglobe IT Club Portal</h1>
-      <p class="text-slate-400 text-sm mt-2">
-        Sign in exclusively with your official <span class="text-slate-200 font-medium">@uniglobecollege.edu.np</span> Google account.
+
+      <h1 class="text-2xl font-semibold tracking-tight text-white">
+        Sign in to Uniglobe IT
+      </h1>
+      <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+        Use your official Uniglobe Google Workspace account to continue to the member portal.
       </p>
+
+      <!-- Domain Error Alert (if personal Gmail used) -->
+      <div id="auth-error" class="hidden mt-5 p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-xs text-left leading-relaxed"></div>
+
+      <!-- Google SSO Button -->
+      <button id="google-login-btn" type="button"
+        class="mt-7 w-full py-3 px-4 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] text-black font-medium text-sm flex items-center justify-center gap-3 transition-all shadow-[0_0_25px_rgba(255,255,255,0.14)] cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+        </svg>
+        <span id="login-btn-text">Continue with College Google</span>
+      </button>
+
+      <!-- Domain Policy Notice -->
+      <div class="mt-6 pt-5 border-t border-white/[0.06] flex items-center justify-center gap-2 text-[11px] text-[#86868b]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
+        <span>Requires <strong class="font-medium text-zinc-300">@uniglobecollege.edu.np</strong></span>
+      </div>
     </div>
+  </main>
 
-    <!-- Error / Status Alert -->
-    <div id="alert-box" class="hidden mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"></div>
-
-    <button id="google-login-btn"
-      class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold flex items-center justify-center gap-3 transition cursor-pointer">
-      <svg class="w-5 h-5" viewBox="0 0 24 24">
-        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-      </svg>
-      Continue with Uniglobe Google
-    </button>
-
-    <div class="mt-6 text-center">
-      <a href="index.html" class="text-xs text-slate-400 hover:text-slate-200 transition">
-        &larr; Back to Public Homepage
-      </a>
-    </div>
-  </div>
+  <!-- Footer -->
+  <footer class="relative z-10 text-center text-[11px] text-[#86868b]">
+    Uniglobe IT Club &middot; Secured by Supabase Auth
+  </footer>
 
   <script src="supabase-config.js"></script>
   <script>
-    const alertBox = document.getElementById("alert-box");
+    const errorBox = document.getElementById("auth-error");
+    const loginBtn = document.getElementById("google-login-btn");
+    const btnText = document.getElementById("login-btn-text");
 
-    function showError(msg) {
-      alertBox.textContent = msg;
-      alertBox.classList.remove("hidden");
+    function showAuthError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.remove("hidden");
     }
 
-    // Check if redirected back due to non-college domain
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("error") === "domain") {
-      showError("Access denied: Only @uniglobecollege.edu.np email addresses are permitted.");
-    }
-
-    // If already signed in with a valid college email, redirect to portal
-    (async () => {
-      const authData = await getVerifiedProfile(false);
-      if (authData) {
-        window.location.href = "portal.html";
+    // Check URL hash/query for domain rejection message or active session
+    async function checkSessionAndParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("error") === "domain") {
+        showAuthError("Access denied. Please sign in using your @uniglobecollege.edu.np email address.");
       }
-    })();
 
-    document.getElementById("google-login-btn").addEventListener("click", async () => {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) {
+        if (session.user.email && session.user.email.endsWith("@uniglobecollege.edu.np")) {
+          window.location.href = "portal.html";
+        } else {
+          await sb.auth.signOut();
+          showAuthError("Personal Gmail accounts are not permitted. Use your @uniglobecollege.edu.np account.");
+        }
+      }
+    }
+
+    loginBtn.addEventListener("click", async () => {
+      errorBox.classList.add("hidden");
+      loginBtn.disabled = true;
+      btnText.textContent = "Redirecting to Google...";
+
+      const redirectUrl = new URL("portal.html", window.location.href).href;
+
       const { error } = await sb.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: "https://uniglobe-it-club.github.io/portal.html",
+          redirectTo: redirectUrl,
           queryParams: {
             hd: "uniglobecollege.edu.np",
             prompt: "select_account"
@@ -77,9 +160,13 @@
       });
 
       if (error) {
-        showError("Authentication error: " + error.message);
+        loginBtn.disabled = false;
+        btnText.textContent = "Continue with College Google";
+        showAuthError("Authentication error: " + error.message);
       }
     });
+
+    checkSessionAndParams();
   </script>
 </body>
 </html>
