@@ -342,12 +342,22 @@
         return FALLBACK_MEDIA;
       }
       try {
-        const q = encodeURIComponent(`'${DRIVE_FOLDER_ID}' in parents and trashed = false and (mimeType contains 'image/' or mimeType contains 'video/')`);
-        const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,mimeType,thumbnailLink)&pageSize=50&supportsAllDrives=true&includeItemsFromAllDrives=true&key=${GOOGLE_API_KEY}`;
-        const res = await fetch(url);
+        // 1. Find all subfolders (esports, hackathon, etc.) inside the root folder
+        const folderQ = encodeURIComponent(`'${DRIVE_FOLDER_ID}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+        const folderRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${folderQ}&fields=files(id,name)&supportsAllDrives=true&includeItemsFromAllDrives=true&key=${GOOGLE_API_KEY}`);
+        const folderData = await folderRes.json();
+        if (folderData.error) throw new Error(folderData.error.message);
+
+        const allFolderIds = [DRIVE_FOLDER_ID, ...(folderData.files || []).map(f => f.id)];
+        const parentsClause = allFolderIds.map(id => `'${id}' in parents`).join(" or ");
+
+        // 2. Fetch all images and videos from the root folder + subfolders
+        const mediaQ = encodeURIComponent(`(${parentsClause}) and trashed = false and (mimeType contains 'image/' or mimeType contains 'video/')`);
+        const mediaUrl = `https://www.googleapis.com/drive/v3/files?q=${mediaQ}&fields=files(id,name,mimeType,thumbnailLink)&pageSize=60&supportsAllDrives=true&includeItemsFromAllDrives=true&key=${GOOGLE_API_KEY}`;
+        const res = await fetch(mediaUrl);
         const data = await res.json();
         if (data.error) throw new Error(data.error.message);
-        if (!data.files?.length) throw new Error("Folder is empty or not shared publicly");
+        if (!data.files?.length) throw new Error("No photos/videos found in folders");
 
         statusEl.textContent = `${data.files.length} Drive items synced`;
         return data.files.map(f => {
