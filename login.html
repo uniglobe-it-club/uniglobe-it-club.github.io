@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Sign In | Uniglobe IT Club</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center px-4 font-sans">
+
+  <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
+    <div class="text-center mb-8">
+      <div class="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-xl text-white mx-auto mb-4">
+        U
+      </div>
+      <h1 class="text-2xl font-bold">Uniglobe IT Club Portal</h1>
+      <p class="text-slate-400 text-sm mt-2">
+        Sign in exclusively with your official <span class="text-slate-200 font-medium">@uniglobecollege.edu.np</span> Google account.
+      </p>
+    </div>
+
+    <!-- Error / Status Alert -->
+    <div id="alert-box" class="hidden mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"></div>
+
+    <button id="google-login-btn"
+      class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold flex items-center justify-center gap-3 transition cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+      </svg>
+      Continue with Uniglobe Google
+    </button>
+
+    <div class="mt-6 text-center">
+      <a href="index.html" class="text-xs text-slate-400 hover:text-slate-200 transition">
+        &larr; Back to Public Homepage
+      </a>
+    </div>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    const alertBox = document.getElementById("alert-box");
+
+    function showError(msg) {
+      alertBox.textContent = msg;
+      alertBox.classList.remove("hidden");
+    }
+
+    // Check if redirected back due to non-college domain
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error") === "domain") {
+      showError("Access denied: Only @uniglobecollege.edu.np email addresses are permitted.");
+    }
+
+    // If already signed in with a valid college email, redirect to portal
+    (async () => {
+      const authData = await getVerifiedProfile(false);
+      if (authData) {
+        window.location.href = "portal.html";
+      }
+    })();
+
+    document.getElementById("google-login-btn").addEventListener("click", async () => {
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: "https://uniglobe-it-club.github.io/portal.html",
+          queryParams: {
+            hd: "uniglobecollege.edu.np",
+            prompt: "select_account"
+          }
+        }
+      });
+
+      if (error) {
+        showError("Authentication error: " + error.message);
+      }
+    });
+  </script>
+</body>
+</html>
