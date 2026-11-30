@@ -30,7 +30,7 @@ async function getVerifiedProfile(redirectIfUnauth = true) {
     return null;
   }
 
-  if (!session.user.email || !session.user.email.endsWith("@uniglobecollege.edu.np")) {
+  if (!session.user.email || !session.user.email.endsWith(ALLOWED_DOMAIN)) {
     await sb.auth.signOut();
     if (redirectIfUnauth) window.location.href = "login.html?error=domain";
     return null;
@@ -46,7 +46,7 @@ async function getVerifiedProfile(redirectIfUnauth = true) {
     profile = {
       id: session.user.id,
       email: session.user.email,
-      full_name: session.user.user_metadata?.full_name || "",
+      full_name: session.user.user_metadata?.full_name || session.user.email.split("@")[0],
       role: "student",
       department: null,
       interest: null
@@ -54,22 +54,4 @@ async function getVerifiedProfile(redirectIfUnauth = true) {
   }
 
   return { user: session.user, profile };
-}
-
-  // Fetch user's role from your profiles table
-  const { data: profile } = await sb
-    .from("profiles")
-    .select("*")
-    .eq("id", session.user.id)
-    .single();
-
-  return {
-    user: session.user,
-    profile: profile || {
-      id: session.user.id,
-      email: email,
-      full_name: session.user.user_metadata?.full_name || email.split("@")[0],
-      role: "student"
-    }
-  };
 }
