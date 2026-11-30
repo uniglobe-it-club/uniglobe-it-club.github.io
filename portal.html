@@ -224,4 +224,380 @@
         <div>
           <label class="block text-xs font-medium text-zinc-400 mb-2">Full Name</label>
           <input type="text" id="full_name" required
-            class="obsidian-input w-full px-4 py-3 rounded-xl text-sm"
+            class="obsidian-input w-full px-4 py-3 rounded-xl text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-2">College Email</label>
+          <input type="email" id="email" disabled
+            class="obsidian-input w-full px-4 py-3 rounded-xl text-sm opacity-50 cursor-not-allowed" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-2">Grade / Role</label>
+          <select id="department" required class="obsidian-input w-full px-4 py-3 rounded-xl text-sm cursor-pointer">
+            <option value="Grade 11" selected>Grade 11</option>
+            <option value="Grade 12">Grade 12</option>
+            <option value="Staff / Faculty">Staff / Faculty</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-2">Primary Focus Track</label>
+          <select id="interest" class="obsidian-input w-full px-4 py-3 rounded-xl text-sm cursor-pointer">
+            <option value="Web & App Development">Web &amp; App Development</option>
+            <option value="AI & Data Science">AI &amp; Data Science</option>
+            <option value="Cybersecurity & Networking">Cybersecurity &amp; Networking</option>
+            <option value="UI/UX & Graphic Design">UI/UX &amp; Graphic Design</option>
+            <option value="Event Management & Media">Event Management &amp; Media</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/[0.06]">
+          <span class="text-xs text-[#86868b]">Verified via <span class="text-zinc-300">@uniglobecollege.edu.np</span></span>
+          <button type="submit"
+            class="w-full sm:w-auto px-7 py-2.5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black transition-all shadow-[0_0_25px_rgba(255,255,255,0.14)] cursor-pointer">
+            Save &amp; Register
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Section 2: Member Benefits & Active Tracks -->
+    <section id="workspace-perks" class="pt-4 border-t border-white/[0.06]">
+      <div class="mb-8 scroll-reveal">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-1.5">Member Access</p>
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-white">What your registration unlocks</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-4">01</div>
+          <h3 class="text-sm font-semibold text-white">Weekly Build Labs</h3>
+          <p class="mt-1.5 text-xs text-[#86868b] leading-relaxed">
+            Hands-on coding sessions in Web, AI, and Cybersecurity tailored for Grade 11 and Grade 12 builders.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal delay-1">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-[#76b900] mb-4">02</div>
+          <h3 class="text-sm font-semibold text-white">Hackathons &amp; Teams</h3>
+          <p class="mt-1.5 text-xs text-[#86868b] leading-relaxed">
+            Priority squad placement for inter-college hackathons, CTF challenges, and Uniglobe Tech Fest.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal delay-2">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-4">03</div>
+          <h3 class="text-sm font-semibold text-white">Verified Club Credentials</h3>
+          <p class="mt-1.5 text-xs text-[#86868b] leading-relaxed">
+            Official club participation records and project portfolios tied to your verified college identity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Leadership & Admin Console (BOD, President, Admin) -->
+    <section id="admin-panel" class="hidden glass-card rounded-3xl p-7 md:p-10 scroll-reveal">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-7">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-1.5">Leadership Console</p>
+          <h2 class="text-xl font-semibold tracking-tight text-white">Member Directory &amp; Access Control</h2>
+        </div>
+        <span class="text-xs text-[#86868b]">Live database sync</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-white/[0.08] text-[#86868b] text-[11px] uppercase tracking-wider">
+            <tr>
+              <th class="py-3.5 px-4 font-medium">Member</th>
+              <th class="py-3.5 px-4 font-medium">Email</th>
+              <th class="py-3.5 px-4 font-medium">Grade / Role</th>
+              <th class="py-3.5 px-4 font-medium">Focus Track</th>
+              <th class="py-3.5 px-4 font-medium">Tier</th>
+              <th id="role-action-header" class="py-3.5 px-4 font-medium hidden">Assign Tier</th>
+            </tr>
+          </thead>
+          <tbody id="members-table-body" class="divide-y divide-white/[0.05]">
+            <tr>
+              <td colspan="6" class="py-8 text-center text-[#86868b] text-xs">Loading directory...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-white/[0.08] py-8 mt-12">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868b]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-5 h-5 rounded bg-white p-0.5 flex items-center justify-center">
+          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
+        </div>
+        <span>Uniglobe IT Club &middot; Kamaladi, Kathmandu</span>
+      </div>
+      <a href="index.html" class="hover:text-white transition">← Return to Official Homepage</a>
+    </div>
+  </footer>
+
+  <!-- Choreographed Welcome Popup Modal -->
+  <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
+    <div id="welcome-card" class="relative w-full max-w-md rounded-3xl bg-[#0b0b0f] border border-white/[0.12] p-8 text-center shadow-[0_32px_90px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.1)] overflow-hidden">
+
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-48 rounded-full bg-white/[0.07] blur-3xl"></div>
+      <div id="spark-container" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+
+      <!-- Animated Logo + Pulse Ring + Check Badge -->
+      <div class="relative mx-auto mb-6 w-20 h-20 flex items-center justify-center modal-stagger stagger-1">
+        <div class="logo-pulse-ring absolute inset-0 rounded-2xl border border-white/25"></div>
+        <div class="relative w-16 h-16 rounded-2xl bg-white flex items-center justify-center p-2 shadow-lg">
+          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
+        </div>
+        <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#76b900] text-black flex items-center justify-center shadow-lg ring-4 ring-[#0b0b0f]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path class="check-path" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="modal-stagger stagger-2">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#76b900] mb-2">
+          Membership Active
+        </p>
+        <h3 class="text-2xl font-semibold tracking-tight text-white">
+          Welcome to Uniglobe IT Club
+        </h3>
+        <p class="mt-2 text-xs text-[#86868b] leading-relaxed max-w-xs mx-auto">
+          Your profile is verified. You now have access to upcoming builds, workshops, and club events.
+        </p>
+      </div>
+
+      <div class="modal-stagger stagger-3 mt-6 rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 text-left text-xs space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[#86868b]">Member</span>
+          <span id="modal-member-name" class="font-medium text-white">—</span>
+        </div>
+        <div class="h-px bg-white/[0.06]"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-[#86868b]">Cohort</span>
+          <span id="modal-member-grade" class="font-medium text-zinc-200">—</span>
+        </div>
+        <div class="h-px bg-white/[0.06]"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-[#86868b]">Focus Track</span>
+          <span id="modal-member-interest" class="font-medium text-zinc-200">—</span>
+        </div>
+      </div>
+
+      <div class="modal-stagger stagger-4 mt-7">
+        <button id="close-welcome-btn"
+          class="w-full py-3 px-5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black transition-all cursor-pointer">
+          Continue to Portal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    let currentAuth = null;
+
+    // 1. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
+
+    // 2. Top Scroll Progress Line
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+      document.getElementById("scroll-progress").style.transform = `scaleX(${progress})`;
+    }, { passive: true });
+
+    // 3. Toast & Modal Helpers
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("status-toast");
+      toast.textContent = msg;
+      toast.className = `p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md ${
+        isError
+          ? "bg-red-500/10 border-red-500/25 text-red-300"
+          : "bg-white/[0.05] border-white/15 text-zinc-200"
+      }`;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 4000);
+    }
+
+    function triggerSparks() {
+      const container = document.getElementById("spark-container");
+      container.innerHTML = "";
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement("span");
+        spark.className = "spark";
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.3);
+        const dist1 = 38 + Math.random() * 20;
+        const dist2 = 95 + Math.random() * 45;
+        spark.style.left = "50%";
+        spark.style.top = "72px";
+        spark.style.setProperty("--tx1", `${Math.cos(angle) * dist1}px`);
+        spark.style.setProperty("--ty1", `${Math.sin(angle) * dist1}px`);
+        spark.style.setProperty("--tx2", `${Math.cos(angle) * dist2}px`);
+        spark.style.setProperty("--ty2", `${Math.sin(angle) * dist2}px`);
+        spark.style.animation = `floatParticle ${0.9 + Math.random() * 0.5}s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + Math.random() * 0.15}s forwards`;
+        container.appendChild(spark);
+      }
+    }
+
+    function openWelcomeModal(name, grade, interest) {
+      document.getElementById("modal-member-name").textContent = name;
+      document.getElementById("modal-member-grade").textContent = grade;
+      document.getElementById("modal-member-interest").textContent = interest;
+
+      const modal = document.getElementById("welcome-modal");
+      modal.classList.remove("is-open");
+      void modal.offsetWidth;
+      modal.classList.add("is-open");
+      triggerSparks();
+    }
+
+    function closeWelcomeModal() {
+      document.getElementById("welcome-modal").classList.remove("is-open");
+    }
+
+    document.getElementById("close-welcome-btn").addEventListener("click", closeWelcomeModal);
+    document.getElementById("welcome-modal").addEventListener("click", (e) => {
+      if (e.target.id === "welcome-modal") closeWelcomeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeWelcomeModal();
+    });
+
+    // 4. Portal Initialization & Supabase Sync
+    async function initPortal() {
+      currentAuth = await getVerifiedProfile(true);
+      if (!currentAuth) return;
+
+      const { user, profile } = currentAuth;
+      const role = profile.role || "student";
+
+      document.getElementById("user-email-display").textContent = user.email;
+      document.getElementById("role-badge").textContent = role.replace("_", " ");
+
+      document.getElementById("full_name").value = profile.full_name || "";
+      document.getElementById("email").value = user.email;
+      document.getElementById("department").value = profile.department || "Grade 11";
+      if (profile.interest) document.getElementById("interest").value = profile.interest;
+
+      if (hasMinRole(role, "bod")) {
+        const adminPanel = document.getElementById("admin-panel");
+        const navAdminLink = document.getElementById("nav-admin-link");
+        adminPanel.classList.remove("hidden");
+        if (navAdminLink) navAdminLink.classList.remove("hidden");
+        observer.observe(adminPanel);
+        await loadMembersDirectory(role);
+      }
+    }
+
+    document.getElementById("profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentAuth) return;
+
+      const selectedName = document.getElementById("full_name").value.trim();
+      const selectedDept = document.getElementById("department").value;
+      const selectedInterest = document.getElementById("interest").value;
+
+      const updates = {
+        id: currentAuth.user.id,
+        email: currentAuth.user.email,
+        full_name: selectedName,
+        department: selectedDept,
+        interest: selectedInterest,
+        user_type: selectedDept === "Staff / Faculty" ? "staff" : "student",
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await sb.from("profiles").upsert(updates);
+      if (error) {
+        showToast("Could not save profile: " + error.message, true);
+      } else {
+        openWelcomeModal(selectedName, selectedDept, selectedInterest);
+        if (hasMinRole(currentAuth.profile.role, "bod")) {
+          await loadMembersDirectory(currentAuth.profile.role);
+        }
+      }
+    });
+
+    async function loadMembersDirectory(viewerRole) {
+      const canEditRoles = hasMinRole(viewerRole, "president");
+      if (canEditRoles) {
+        document.getElementById("role-action-header").classList.remove("hidden");
+      }
+
+      const { data: members, error } = await sb
+        .from("profiles")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      const tbody = document.getElementById("members-table-body");
+      if (error || !members) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-red-400 text-xs">Unable to load directory (check RLS policies).</td></tr>`;
+        return;
+      }
+
+      const roles = ["student", "club_member", "staff", "bod", "president", "admin"];
+
+      tbody.innerHTML = members.map(m => `
+        <tr class="hover:bg-white/[0.02] transition-colors">
+          <td class="py-3.5 px-4 font-medium text-white">${m.full_name || "—"}</td>
+          <td class="py-3.5 px-4 text-[#86868b] text-xs">${m.email}</td>
+          <td class="py-3.5 px-4 text-zinc-300 text-xs">${m.department || "—"}</td>
+          <td class="py-3.5 px-4 text-[#86868b] text-xs">${m.interest || "—"}</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.06] text-zinc-300 border border-white/10">
+              ${m.role}
+            </span>
+          </td>
+          ${canEditRoles ? `
+            <td class="py-3.5 px-4">
+              <select onchange="updateUserRole('${m.id}', this.value)"
+                class="obsidian-input rounded-lg px-2.5 py-1 text-xs text-zinc-200 cursor-pointer">
+                ${roles.map(r => `<option value="${r}" ${m.role === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+            </td>
+          ` : ""}
+        </tr>
+      `).join("");
+    }
+
+    window.updateUserRole = async function(targetUserId, newRole) {
+      const { error } = await sb
+        .from("profiles")
+        .update({ role: newRole })
+        .eq("id", targetUserId);
+
+      if (error) {
+        showToast("Role update blocked by security policy: " + error.message, true);
+      } else {
+        showToast(`Member tier updated to ${newRole}.`);
+      }
+    };
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      window.location.href = "index.html";
+    });
+
+    initPortal();
+  </script>
+</body>
+</html>
