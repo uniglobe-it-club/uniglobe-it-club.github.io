@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uniglobe IT Club — Official Web</title>
+  <title>Uniglobe IT Club — Official Portal</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
 
     .ambient-canvas {
       background:
-        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(255, 255, 255, 0.08), transparent 70%),
+        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(255, 255, 255, 0.085), transparent 70%),
         radial-gradient(circle at 85% 22%, rgba(118, 185, 0, 0.05), transparent 45%),
         radial-gradient(circle at 15% 65%, rgba(255, 255, 255, 0.03), transparent 50%);
     }
@@ -42,12 +42,11 @@
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
     }
 
-    .glass-card:hover {
+    .glass-card-hover:hover {
       transform: translateY(-4px);
       border-color: rgba(255, 255, 255, 0.18);
     }
 
-    /* Scroll Reveal Choreography */
     .scroll-reveal {
       opacity: 0;
       transform: translateY(28px) scale(0.985);
@@ -67,14 +66,13 @@
 
     @keyframes antigravityFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
 
     .logo-float {
       animation: antigravityFloat 5.5s ease-in-out infinite;
     }
 
-    /* Scroll progress bar at top */
     #scroll-progress {
       transform-origin: left;
       transform: scaleX(0);
@@ -86,12 +84,12 @@
   <!-- Subtle Grid Overlay -->
   <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
 
-  <!-- Top Scroll Progress Line -->
+  <!-- Top Scroll Completion Line -->
   <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-zinc-400 via-white to-[#76b900] z-50"></div>
 
   <!-- Minimal Frosted Top Navigation -->
   <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/80 backdrop-blur-xl">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-3 group">
         <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm transition group-hover:scale-105">
           <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
@@ -100,367 +98,165 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-[#86868b]">
-        <a href="#about" class="hover:text-white transition">About</a>
-        <a href="#broadcast" class="hover:text-white transition">Events &amp; Media</a>
-        <a href="#bod" class="hover:text-white transition">Board of Directors</a>
+        <a href="#pillars" class="hover:text-white transition">Tracks</a>
+        <a href="#broadcast" class="hover:text-white transition">Events Gallery</a>
+        <a href="#bod" class="hover:text-white transition">Leadership</a>
         <a href="#contact" class="hover:text-white transition">Contact</a>
       </nav>
 
       <a id="nav-auth-btn" href="login.html"
-        class="px-4 py-1.5 rounded-full bg-white hover:bg-zinc-200 text-xs font-medium text-black transition shadow-[0_0_20px_rgba(255,255,255,0.12)]">
-        Member Login
+        class="px-4 py-1.5 rounded-full bg-white hover:bg-zinc-200 text-black font-medium text-xs transition shadow-[0_0_20px_rgba(255,255,255,0.14)]">
+        Member Sign In →
       </a>
     </div>
   </header>
 
   <main id="top" class="relative z-10 flex-1">
 
-    <!-- 1. HERO SECTION: Official Web & Logo -->
-    <section class="max-w-4xl mx-auto px-6 pt-24 pb-28 md:pt-32 md:pb-36 text-center">
-      <div class="scroll-reveal mx-auto mb-8 w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white flex items-center justify-center p-3.5 shadow-[0_24px_70px_rgba(255,255,255,0.14)] logo-float">
-        <img src="logo.png" alt="Uniglobe IT Club Official Logo" class="w-full h-full object-contain" />
+    <!-- 1. HERO STAGE -->
+    <section class="max-w-5xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32 text-center">
+      <div class="mx-auto mb-8 w-20 h-20 rounded-2xl bg-white flex items-center justify-center p-2.5 shadow-[0_20px_60px_rgba(255,255,255,0.14)] logo-float scroll-reveal">
+        <img src="logo.png" alt="Uniglobe IT Club Logo" class="w-full h-full object-contain" />
       </div>
 
       <div class="scroll-reveal delay-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-zinc-300 mb-6">
         <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
-        Uniglobe IT Club &middot; Official Web
+        Uniglobe Secondary School / College &middot; Kathmandu
       </div>
 
-      <h1 class="scroll-reveal delay-1 text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-white leading-[1.06]">
-        Uniglobe IT Club.<br />
-        <span class="text-transparent bg-clip-text bg-gradient-to-b from-zinc-200 to-zinc-500">
-          Where builders ship.
+      <h1 class="scroll-reveal delay-1 text-4xl sm:text-6xl font-semibold tracking-tight text-white leading-[1.06] max-w-3xl mx-auto">
+        Engineering the next wave of
+        <span class="text-transparent bg-clip-text bg-gradient-to-b from-zinc-100 to-zinc-500">
+          student builders.
         </span>
       </h1>
 
-      <p class="scroll-reveal delay-2 mt-6 text-base sm:text-lg text-[#86868b] max-w-2xl mx-auto leading-relaxed">
-        The official technology society of Uniglobe Secondary School &amp; College. Empowering Grade 11 and Grade 12 innovators through hands-on engineering, hackathons, and technical leadership.
+      <p class="scroll-reveal delay-2 mt-6 text-sm sm:text-base text-[#86868b] max-w-xl mx-auto leading-relaxed">
+        The official technology collective of Uniglobe College. Hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons.
       </p>
 
-      <div class="scroll-reveal delay-3 mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+      <div class="scroll-reveal delay-3 mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <a id="hero-primary-btn" href="login.html"
-          class="w-full sm:w-auto px-7 py-3 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black transition-all shadow-[0_0_30px_rgba(255,255,255,0.16)]">
-          Access Member Portal
+          class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black transition-all shadow-[0_0_30px_rgba(255,255,255,0.16)]">
+          Join with College SSO →
         </a>
-        <a href="#about"
-          class="w-full sm:w-auto px-7 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-medium text-sm text-zinc-200 transition">
-          Scroll to Explore ↓
+        <a href="#broadcast"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-medium text-sm text-zinc-200 transition">
+          Explore Media Sphere
         </a>
       </div>
     </section>
 
-    <!-- 2. ABOUT THE CLUB SECTION -->
-    <section id="about" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-      <div class="grid md:grid-cols-12 gap-10 items-start">
-        <div class="md:col-span-5 scroll-reveal">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">About the Club</p>
-          <h2 class="text-3xl font-semibold tracking-tight text-white leading-tight">
-            Built by students who love technology.
-          </h2>
+    <!-- 2. CORE TRACKS -->
+    <section id="pillars" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/[0.06]">
+      <div class="mb-12 scroll-reveal">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Core Divisions</p>
+        <h2 class="text-3xl font-semibold tracking-tight text-white">Built by students, for builders.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="glass-card glass-card-hover rounded-3xl p-7 scroll-reveal">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-5">01</div>
+          <h3 class="text-base font-semibold text-white">Full-Stack &amp; App Systems</h3>
+          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+            Production web architecture, modern JavaScript frameworks, Git workflows, and shipping real campus software.
+          </p>
         </div>
-        <div class="md:col-span-7 space-y-5 text-sm sm:text-base text-[#86868b] leading-relaxed scroll-reveal delay-1">
-          <p>
-            <strong class="font-medium text-white">Uniglobe IT Club</strong> is the official student-led tech community at Uniglobe Secondary School &amp; College, Kathmandu. We bridge classroom theory with real-world software engineering, artificial intelligence, cybersecurity, and digital product design.
+
+        <div class="glass-card glass-card-hover rounded-3xl p-7 scroll-reveal delay-1">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-[#76b900] mb-5">02</div>
+          <h3 class="text-base font-semibold text-white">Applied AI &amp; Cybersecurity</h3>
+          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+            Practical Python automation, LLM integrations, capture-the-flag security drills, and network defense labs.
           </p>
-          <p>
-            Throughout the academic year, we organize coding bootcamps, inter-college hackathons, tech talks, and collaborative open-source projects—giving every Grade 11 and Grade 12 student a launchpad to build, compete, and lead.
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-3xl p-7 scroll-reveal delay-2">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-5">03</div>
+          <h3 class="text-base font-semibold text-white">Hackathons &amp; Product Design</h3>
+          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+            UI/UX prototyping, inter-college tech competitions, live broadcast production, and rapid team sprints.
           </p>
-          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/[0.08]">
-            <div>
-              <span class="text-2xl font-semibold text-white block">11 &amp; 12</span>
-              <span class="text-xs text-[#86868b]">Active Student Cohorts</span>
-            </div>
-            <div>
-              <span class="text-2xl font-semibold text-white block">5 Tracks</span>
-              <span class="text-xs text-[#86868b]">Dev, AI, Sec, UI &amp; Media</span>
-            </div>
-            <div>
-              <span class="text-2xl font-semibold text-[#76b900] block">100%</span>
-              <span class="text-xs text-[#86868b]">Student-Driven Builds</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. EVENTS BROADCAST (IMAGES & VIDEOS SHOWCASE) -->
-    <section id="broadcast" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 scroll-reveal">
+    <!-- 3. INTERACTIVE 3D MEDIA GLOBE + MACOS PROXIMITY DOCK -->
+    <section id="broadcast" class="max-w-6xl mx-auto px-6 py-24 border-t border-white/[0.06] overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 scroll-reveal">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Events Broadcast</p>
-          <h2 class="text-3xl font-semibold tracking-tight text-white">Highlights, Workshops &amp; Recaps</h2>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Events Gallery</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Interactive Media Sphere</h2>
         </div>
         <p class="text-xs text-[#86868b] max-w-xs">
-          Official photos, aftermovies, and live session broadcasts from Uniglobe IT Club events.
+          Drag or hover to rotate the 3D globe. Move your cursor across the dock below for macOS-style zoom, or click any item to play.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Featured Video Broadcast Slot -->
-        <article class="md:col-span-2 glass-card rounded-3xl overflow-hidden scroll-reveal">
-          <div class="relative aspect-video bg-[#0a0a0f] border-b border-white/[0.08] flex items-center justify-center group">
-            <!--
-              TO EMBED YOUR EVENT VIDEO:
-              Option A (MP4 file in GitHub): Replace this placeholder block with:
-              <video src="event-recap.mp4" controls poster="event-thumb.jpg" class="w-full h-full object-cover"></video>
+      <!-- 3D Rotating Media Globe -->
+      <div id="globe-stage" class="relative h-[430px] sm:h-[500px] w-full flex items-center justify-center select-none cursor-grab active:cursor-grabbing scroll-reveal" style="perspective: 1100px;">
+        <div id="media-globe" class="relative w-full h-full flex items-center justify-center" style="transform-style: preserve-3d;"></div>
+      </div>
 
-              Option B (YouTube Embed): Replace this placeholder block with:
-              <iframe class="w-full h-full" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
-            -->
-            <div class="text-center px-6">
-              <div class="mx-auto mb-4 w-14 h-14 rounded-full bg-white text-black flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.2)] transition group-hover:scale-110">
-                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-              <p class="text-sm font-medium text-white">Event Video Broadcast Stage</p>
-              <p class="text-xs text-[#86868b] mt-1">Upload <code class="text-zinc-300">event-recap.mp4</code> or link YouTube to broadcast aftermovies here</p>
-            </div>
-            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-medium text-white flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span> Featured Broadcast
-            </span>
-          </div>
-          <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 class="text-lg font-semibold text-white">Uniglobe Tech Fest &amp; Hackathon</h3>
-              <p class="text-xs text-[#86868b] mt-1">Annual flagship coding sprint, hardware showcase, and inter-college tech symposium.</p>
-            </div>
-            <span class="text-xs font-medium text-zinc-400 shrink-0">2026 Season</span>
-          </div>
-        </article>
-
-        <!-- Event Photo Card 1 -->
-        <article class="glass-card rounded-3xl overflow-hidden scroll-reveal delay-1">
-          <div class="relative aspect-[16/10] bg-[#0b0b10] border-b border-white/[0.08] flex items-center justify-center">
-            <!-- TO ADD EVENT PHOTO: Replace with <img src="event1.jpg" alt="Workshop" class="w-full h-full object-cover" /> -->
-            <div class="text-center px-6">
-              <img src="logo.png" alt="Event" class="w-10 h-10 object-contain mx-auto mb-2.5 opacity-40 grayscale" />
-              <p class="text-xs font-medium text-zinc-400">Event Photo Slot 01</p>
-              <p class="text-[11px] text-[#86868b] mt-0.5">Upload <code class="text-zinc-300">event1.jpg</code> to GitHub</p>
-            </div>
-            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur border border-white/10 text-[10px] font-medium uppercase tracking-wider text-zinc-300">
-              Workshop
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="text-base font-semibold text-white">Web &amp; Git Bootcamp</h3>
-            <p class="text-xs text-[#86868b] mt-1.5 leading-relaxed">
-              Hands-on sessions introducing Grade 11 &amp; 12 members to modern web engineering, GitHub, and cloud deployment.
-            </p>
-          </div>
-        </article>
-
-        <!-- Event Photo Card 2 -->
-        <article class="glass-card rounded-3xl overflow-hidden scroll-reveal delay-2">
-          <div class="relative aspect-[16/10] bg-[#0b0b10] border-b border-white/[0.08] flex items-center justify-center">
-            <!-- TO ADD EVENT PHOTO: Replace with <img src="event2.jpg" alt="Tech Talk" class="w-full h-full object-cover" /> -->
-            <div class="text-center px-6">
-              <img src="logo.png" alt="Event" class="w-10 h-10 object-contain mx-auto mb-2.5 opacity-40 grayscale" />
-              <p class="text-xs font-medium text-zinc-400">Event Photo Slot 02</p>
-              <p class="text-[11px] text-[#86868b] mt-0.5">Upload <code class="text-zinc-300">event2.jpg</code> to GitHub</p>
-            </div>
-            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur border border-white/10 text-[10px] font-medium uppercase tracking-wider text-zinc-300">
-              Community
-            </span>
-          </div>
-          <div class="p-6">
-            <h3 class="text-base font-semibold text-white">AI &amp; Cybersecurity Seminar</h3>
-            <p class="text-xs text-[#86868b] mt-1.5 leading-relaxed">
-              Interactive demonstrations on machine learning workflows, ethical hacking fundamentals, and digital safety.
-            </p>
-          </div>
-        </article>
+      <!-- macOS Dock Proximity Zoom Strip -->
+      <div class="mt-8 glass-card rounded-3xl p-4 sm:p-5 scroll-reveal">
+        <div class="flex items-center justify-between px-2 mb-3">
+          <span class="text-[11px] uppercase tracking-wider text-[#86868b]">Hover to magnify &middot; Click to play</span>
+          <span id="drive-status" class="text-[11px] text-[#76b900]">Syncing Google Drive...</span>
+        </div>
+        <div id="mac-dock" class="flex items-end justify-start sm:justify-center gap-3 overflow-x-auto py-4 px-2 min-h-[116px]"></div>
       </div>
     </section>
 
-    <!-- 4. BOARD OF DIRECTORS (BOD) & EXECUTIVE COMMITTEE -->
-    <section id="bod" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
+    <!-- 4. BOARD OF DIRECTORS -->
+    <section id="bod" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/[0.06]">
       <div class="mb-12 scroll-reveal">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Leadership</p>
-        <h2 class="text-3xl font-semibold tracking-tight text-white">Board of Directors (BOD)</h2>
-        <p class="text-xs sm:text-sm text-[#86868b] mt-2 max-w-xl">
-          The student executive board leading technical operations, events, and club governance at Uniglobe.
-        </p>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Executive Committee</p>
+        <h2 class="text-3xl font-semibold tracking-tight text-white">Board of Directors</h2>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- President -->
-        <div class="glass-card rounded-3xl p-6 scroll-reveal">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-white text-black font-semibold text-sm flex items-center justify-center">
-              PR
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30">
-              President
-            </span>
-          </div>
-          <h3 class="text-base font-semibold text-white">Club President</h3>
-          <p class="text-xs text-[#86868b] mt-1">Executive Lead &middot; Grade 12</p>
-          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
-            Oversees club vision, inter-college partnerships, and flagship technical events.
-          </p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal">
+          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30">President</span>
+          <h3 class="mt-4 text-base font-semibold text-white">Club President</h3>
+          <p class="mt-1 text-xs text-[#86868b]">Executive Strategy &amp; Campus Partnerships</p>
         </div>
 
-        <!-- Vice President -->
-        <div class="glass-card rounded-3xl p-6 scroll-reveal delay-1">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-white/[0.08] border border-white/15 text-white font-semibold text-sm flex items-center justify-center">
-              VP
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
-              Vice President
-            </span>
-          </div>
-          <h3 class="text-base font-semibold text-white">Vice President</h3>
-          <p class="text-xs text-[#86868b] mt-1">Operations &amp; Coordination &middot; Grade 12</p>
-          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
-            Manages internal teams, workshop schedules, and student member onboarding.
-          </p>
+        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal delay-1">
+          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">Vice President</span>
+          <h3 class="mt-4 text-base font-semibold text-white">Vice President</h3>
+          <p class="mt-1 text-xs text-[#86868b]">Operations &amp; Workshop Curriculum</p>
         </div>
 
-        <!-- Technical / IT Lead (BOD) -->
-        <div class="glass-card rounded-3xl p-6 scroll-reveal delay-2">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-white/[0.08] border border-white/15 text-white font-semibold text-sm flex items-center justify-center">
-              SA
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
-              BOD &middot; Tech Lead
-            </span>
-          </div>
-          <h3 class="text-base font-semibold text-white">Sagar Aryal</h3>
-          <p class="text-xs text-[#86868b] mt-1">Systems &amp; Portal Architecture &middot; Grade 11</p>
-          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
-            Leads web infrastructure, developer workshops, and open-source club projects.
-          </p>
+        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal delay-2">
+          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">Tech Lead</span>
+          <h3 class="mt-4 text-base font-semibold text-white">Head of Engineering</h3>
+          <p class="mt-1 text-xs text-[#86868b]">Web Platform, AI Labs &amp; Hackathons</p>
         </div>
 
-        <!-- Secretary / Event Director (BOD) -->
-        <div class="glass-card rounded-3xl p-6 scroll-reveal">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-white/[0.08] border border-white/15 text-white font-semibold text-sm flex items-center justify-center">
-              BD
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
-              BOD &middot; Events
-            </span>
-          </div>
-          <h3 class="text-base font-semibold text-white">Event &amp; Program Director</h3>
-          <p class="text-xs text-[#86868b] mt-1">Hackathons &amp; Seminars</p>
-          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
-            Directs competition logistics, speaker outreach, and campus tech competitions.
-          </p>
-        </div>
-
-        <!-- Creative & Media Director (BOD) -->
-        <div class="glass-card rounded-3xl p-6 scroll-reveal delay-1">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-white/[0.08] border border-white/15 text-white font-semibold text-sm flex items-center justify-center">
-              CM
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
-              BOD &middot; Design &amp; Media
-            </span>
-          </div>
-          <h3 class="text-base font-semibold text-white">Design &amp; Media Director</h3>
-          <p class="text-xs text-[#86868b] mt-1">UI/UX &amp; Broadcast</p>
-          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
-            Curates club visual identity, event photography, and video productions.
-          </p>
-        </div>
-
-        <!-- Treasurer / Outreach (BOD) -->
-        <div class="glass-card rounded-3xl p-6 scroll-reveal delay-2">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-white/[0.08] border border-white/15 text-white font-semibold text-sm flex items-center justify-center">
-              TR
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
-              BOD &middot; Operations
-            </span>
-          </div>
-          <h3 class="text-base font-semibold text-white">Secretary &amp; Treasurer</h3>
-          <p class="text-xs text-[#86868b] mt-1">Documentation &amp; Sponsorships</p>
-          <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
-            Coordinates club records, resources, and external sponsor communications.
-          </p>
+        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal delay-3">
+          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">Creative Lead</span>
+          <h3 class="mt-4 text-base font-semibold text-white">Design &amp; Media Head</h3>
+          <p class="mt-1 text-xs text-[#86868b]">Brand Systems, UI/UX &amp; Broadcasts</p>
         </div>
       </div>
     </section>
 
-    <!-- 5. CONTACT US & FINAL LOGIN CTA -->
-    <section id="contact" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-      <div class="glass-card rounded-3xl p-8 md:p-12 scroll-reveal">
-        <div class="grid md:grid-cols-12 gap-10 items-start">
-
-          <!-- Left: Contact Details -->
-          <div class="md:col-span-7 space-y-6">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Contact Us</p>
-              <h2 class="text-3xl font-semibold tracking-tight text-white">Get in touch with the club.</h2>
-              <p class="text-xs sm:text-sm text-[#86868b] mt-2 leading-relaxed">
-                Have questions about membership, workshops, or inter-college collaborations? Reach out directly to our club desk or executive board.
-              </p>
-            </div>
-
-            <div class="space-y-4 pt-2">
-              <!-- Official Club Email -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0 text-zinc-300">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </div>
-                <div>
-                  <span class="text-[11px] uppercase tracking-wider text-[#86868b] block">Official Club Email</span>
-                  <a href="mailto:itclub@uniglobecollege.edu.np" class="text-sm font-medium text-white hover:underline">
-                    itclub@uniglobecollege.edu.np
-                  </a>
-                </div>
-              </div>
-
-              <!-- President Contact -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0 text-zinc-300">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                </div>
-                <div>
-                  <span class="text-[11px] uppercase tracking-wider text-[#86868b] block">President Desk</span>
-                  <p class="text-sm font-medium text-white">+977 98XXXXXXXX <span class="text-xs text-[#86868b] font-normal">(President)</span></p>
-                </div>
-              </div>
-
-              <!-- BOD Direct Line -->
-              <div class="flex items-start gap-3.5">
-                <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0 text-zinc-300">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                </div>
-                <div>
-                  <span class="text-[11px] uppercase tracking-wider text-[#86868b] block">Board of Directors (BOD)</span>
-                  <p class="text-sm font-medium text-white">+977 98XXXXXXXX <span class="text-xs text-[#86868b] font-normal">(BOD Coordination)</span></p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Ready to Join / Login Box -->
-          <div class="md:col-span-5 rounded-2xl bg-white/[0.03] border border-white/[0.08] p-7 flex flex-col justify-between">
-            <div>
-              <div class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center mb-5">
-                <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
-              </div>
-              <h3 class="text-lg font-semibold text-white">Ready to join the club?</h3>
-              <p class="text-xs text-[#86868b] mt-2 leading-relaxed">
-                Students of Grade 11, Grade 12, and faculty can sign in with their verified <span class="text-zinc-200">@uniglobecollege.edu.np</span> account to register.
-              </p>
-            </div>
-
-            <div class="mt-7">
-              <a id="bottom-login-btn" href="login.html"
-                class="w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black flex items-center justify-center gap-2 transition-all shadow-[0_0_25px_rgba(255,255,255,0.14)]">
-                <span>Go to Login Page</span>
-                <span>→</span>
-              </a>
-            </div>
-          </div>
-
+    <!-- 5. CONTACT & SSO CTA -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/[0.06]">
+      <div class="glass-card rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 scroll-reveal">
+        <div class="max-w-xl">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Campus Access</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Ready to build with Uniglobe IT Club?</h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-[#86868b] leading-relaxed">
+            Sign in using your <span class="text-zinc-200">@uniglobecollege.edu.np</span> Google Workspace account to claim your Digital Member Pass and reserve workshop seats.
+          </p>
         </div>
+
+        <a id="bottom-login-btn" href="login.html"
+          class="shrink-0 px-7 py-3.5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black transition shadow-[0_0_25px_rgba(255,255,255,0.14)]">
+          Sign In with College ID →
+        </a>
       </div>
     </section>
 
@@ -468,16 +264,27 @@
 
   <!-- Minimal Footer -->
   <footer class="relative z-10 border-t border-white/[0.08] py-8">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868b]">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868b]">
       <div class="flex items-center gap-2.5">
         <div class="w-5 h-5 rounded bg-white p-0.5 flex items-center justify-center">
           <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
         </div>
         <span>Uniglobe IT Club &middot; Kamaladi, Kathmandu</span>
       </div>
-      <span>Official Portal &middot; @uniglobecollege.edu.np</span>
+      <span>Exclusive to @uniglobecollege.edu.np</span>
     </div>
   </footer>
+
+  <!-- Lightbox Player Modal -->
+  <div id="media-lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xl p-4">
+    <div class="relative w-full max-w-4xl rounded-3xl bg-[#0b0b0f] border border-white/15 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.08]">
+        <span id="lightbox-title" class="text-xs font-medium text-zinc-200 truncate">Event Media</span>
+        <button id="close-lightbox" type="button" class="text-zinc-400 hover:text-white text-sm cursor-pointer">✕ Close</button>
+      </div>
+      <div id="lightbox-body" class="aspect-video bg-black flex items-center justify-center"></div>
+    </div>
+  </div>
 
   <script src="supabase-config.js"></script>
   <script>
@@ -492,7 +299,7 @@
 
     document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
 
-    // 2. Top Scroll Progress Bar
+    // 2. Top Scroll Completion Line
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -500,7 +307,7 @@
       document.getElementById("scroll-progress").style.transform = `scaleX(${progress})`;
     }, { passive: true });
 
-   // 3. Session Check for Login Buttons
+    // 3. Session Check for Login Buttons (Logged-in -> dashboard.html, Logged-out -> login.html)
     (async () => {
       if (typeof sb === "undefined") return;
       const { data: { session } } = await sb.auth.getSession();
@@ -513,6 +320,161 @@
           }
         });
       }
+    })();
+
+    // 4. Google Drive + 3D Media Sphere + macOS Proximity Zoom Dock
+    const DRIVE_FOLDER_ID = "1ImF1EnvfNf3Jo94Dg1R0PE1ZFEum8kyK";
+    const GOOGLE_API_KEY = "AIzaSyBufvI4LCEX66OnYM9ETmBIldd24aHu0TQ";
+
+    const FALLBACK_MEDIA = [
+      { name: "Tech Fest Opening", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "Web & Git Bootcamp", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "AI Lab Session", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "Cybersecurity Workshop", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "Hackathon Finals", type: "image", thumb: "logo.png", src: "logo.png" },
+      { name: "BOD Orientation", type: "image", thumb: "logo.png", src: "logo.png" }
+    ];
+
+    async function fetchDriveMedia() {
+      const statusEl = document.getElementById("drive-status");
+      if (!GOOGLE_API_KEY || GOOGLE_API_KEY.startsWith("YOUR_")) {
+        statusEl.textContent = "Demo mode (paste GOOGLE_API_KEY)";
+        return FALLBACK_MEDIA;
+      }
+      try {
+        const q = encodeURIComponent(`'${DRIVE_FOLDER_ID}' in parents and trashed = false and (mimeType contains 'image/' or mimeType contains 'video/')`);
+        const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,mimeType,thumbnailLink)&pageSize=40&key=${GOOGLE_API_KEY}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.files?.length) throw new Error("Empty folder");
+
+        statusEl.textContent = `${data.files.length} Drive items synced`;
+        return data.files.map(f => {
+          const isVideo = f.mimeType.startsWith("video/");
+          const thumb = f.thumbnailLink ? f.thumbnailLink.replace(/=s\d+/, "=s800") : `https://drive.google.com/thumbnail?id=${f.id}&sz=w800`;
+          return {
+            name: f.name.replace(/\.[^/.]+$/, ""),
+            type: isVideo ? "video" : "image",
+            thumb,
+            src: isVideo ? `https://drive.google.com/file/d/${f.id}/preview` : `https://drive.google.com/thumbnail?id=${f.id}&sz=w1600`
+          };
+        });
+      } catch {
+        statusEl.textContent = "Using fallback media (check Drive permissions)";
+        return FALLBACK_MEDIA;
+      }
+    }
+
+    function openMediaLightbox(item) {
+      const lb = document.getElementById("media-lightbox");
+      const body = document.getElementById("lightbox-body");
+      document.getElementById("lightbox-title").textContent = item.name;
+      body.innerHTML = item.type === "video"
+        ? `<iframe src="${item.src}" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+        : `<img src="${item.src}" alt="${item.name}" class="max-h-full max-w-full object-contain" />`;
+      lb.classList.remove("hidden");
+    }
+
+    document.getElementById("close-lightbox").onclick = () => {
+      document.getElementById("media-lightbox").classList.add("hidden");
+      document.getElementById("lightbox-body").innerHTML = "";
+    };
+
+    (async () => {
+      const items = await fetchDriveMedia();
+      const globe = document.getElementById("media-globe");
+      const dock = document.getElementById("mac-dock");
+      const stage = document.getElementById("globe-stage");
+
+      // Build 3D Fibonacci Sphere Nodes
+      const radius = window.innerWidth < 640 ? 155 : 215;
+      const nodes = items.slice(0, 24).map((item, i, arr) => {
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / arr.length);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        const x = radius * Math.sin(phi) * Math.cos(theta);
+        const y = radius * Math.cos(phi);
+        const z = radius * Math.sin(phi) * Math.sin(theta);
+
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "absolute w-24 h-16 sm:w-28 sm:h-20 rounded-2xl overflow-hidden border border-white/15 bg-zinc-900 shadow-xl transition-shadow hover:border-[#76b900] cursor-pointer group";
+        el.innerHTML = `
+          <img src="${item.thumb}" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />
+          ${item.type === "video" ? `<span class="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs">▶</span>` : ""}
+        `;
+        el.onclick = () => openMediaLightbox(item);
+        globe.appendChild(el);
+        return { el, x, y, z };
+      });
+
+      // Auto-rotation + Pointer Drag/Hover Inertia
+      let rotY = 0, rotX = 0.12, velY = 0.004, velX = 0, dragging = false, lastX = 0, lastY = 0, paused = false;
+      stage.onmouseenter = () => { paused = true; };
+      stage.onmouseleave = () => { paused = false; dragging = false; };
+      stage.onpointerdown = (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; };
+      window.onpointerup = () => { dragging = false; };
+      window.onpointermove = (e) => {
+        if (!dragging) return;
+        velY = (e.clientX - lastX) * 0.003;
+        velX = (e.clientY - lastY) * 0.003;
+        lastX = e.clientX; lastY = e.clientY;
+      };
+
+      function animateGlobe() {
+        if (!paused && !dragging) velY += (0.0035 - velY) * 0.05;
+        rotY += velY;
+        rotX = Math.max(-0.6, Math.min(0.6, rotX + velX));
+        velX *= 0.92;
+
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+        nodes.forEach(n => {
+          const x1 = n.x * cosY - n.z * sinY;
+          const z1 = n.z * cosY + n.x * sinY;
+          const y2 = n.y * cosX - z1 * sinX;
+          const z2 = z1 * cosX + n.y * sinX;
+          const scale = (z2 + radius * 2.2) / (radius * 2.8);
+          n.el.style.transform = `translate3d(${x1}px, ${y2}px, 0) scale(${scale.toFixed(3)})`;
+          n.el.style.opacity = Math.max(0.22, Math.min(1, scale)).toFixed(2);
+          n.el.style.zIndex = Math.round((z2 + radius) * 10);
+        });
+        requestAnimationFrame(animateGlobe);
+      }
+      animateGlobe();
+
+      // Build macOS Dock Proximity Magnifier Strip
+      const dockCards = items.map(item => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "relative shrink-0 w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border border-white/15 bg-zinc-900 origin-bottom transition-transform duration-150 ease-out cursor-pointer";
+        card.innerHTML = `
+          <img src="${item.thumb}" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />
+          ${item.type === "video" ? `<span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] text-[#76b900]">▶ Video</span>` : ""}
+        `;
+        card.onclick = () => openMediaLightbox(item);
+        dock.appendChild(card);
+        return card;
+      });
+
+      dock.addEventListener("mousemove", (e) => {
+        dockCards.forEach(card => {
+          const rect = card.getBoundingClientRect();
+          const center = rect.left + rect.width / 2;
+          const dist = Math.abs(e.clientX - center);
+          const boost = Math.max(0, 1 - dist / 180);
+          const scale = 1 + boost * 0.55;
+          card.style.transform = `scale(${scale.toFixed(3)}) translateY(${(-boost * 10).toFixed(1)}px)`;
+          card.style.zIndex = Math.round(scale * 20);
+        });
+      });
+
+      dock.addEventListener("mouseleave", () => {
+        dockCards.forEach(card => {
+          card.style.transform = "scale(1) translateY(0)";
+          card.style.zIndex = "1";
+        });
+      });
     })();
   </script>
 </body>
