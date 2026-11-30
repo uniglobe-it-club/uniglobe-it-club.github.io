@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,107 +13,246 @@
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #050507;
-      color: #f5f5f7;
+      background-color: #050507 !important;
+      color: #f5f5f7 !important;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .login-stage {
+    .ambient-canvas {
       background:
-        radial-gradient(ellipse 65% 50% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
-        radial-gradient(circle at 50% 100%, rgba(118, 185, 0, 0.04), transparent 55%);
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(255, 255, 255, 0.085), transparent 70%),
+        radial-gradient(circle at 82% 28%, rgba(118, 185, 0, 0.05), transparent 45%),
+        radial-gradient(circle at 18% 72%, rgba(255, 255, 255, 0.03), transparent 50%);
     }
 
     .micro-grid {
-      background-size: 44px 44px;
+      background-size: 48px 48px;
       background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      mask-image: radial-gradient(circle at 50% 45%, black 25%, transparent 80%);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, black 30%, transparent 100%);
     }
 
-    .auth-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.015) 100%);
       border: 1px solid rgba(255, 255, 255, 0.09);
       box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(24px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
     }
 
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.18);
     }
 
-    .card-enter {
-      animation: cardEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    /* Scroll Reveal Choreography */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+      transition:
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+
+    @keyframes antigravityFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .logo-float {
+      animation: antigravityFloat 5.5s ease-in-out infinite;
+    }
+
+    #scroll-progress {
+      transform-origin: left;
+      transform: scaleX(0);
     }
   </style>
 </head>
-<body class="login-stage min-h-screen flex flex-col justify-between p-6 selection:bg-white selection:text-black">
+<body class="bg-[#050507] text-[#f5f5f7] ambient-canvas min-h-screen flex flex-col selection:bg-white selection:text-black">
 
+  <!-- Subtle Grid Overlay -->
   <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
 
-  <!-- Minimal Back Link -->
-  <header class="relative z-10 max-w-5xl w-full mx-auto flex items-center justify-between">
-    <a href="index.html" class="inline-flex items-center gap-2 text-xs font-medium text-[#86868b] hover:text-white transition">
-      <span>←</span>
-      <span>Back to Home</span>
-    </a>
-    <span class="text-[11px] text-[#86868b]">SSO Portal</span>
+  <!-- Top Scroll Progress Line -->
+  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-zinc-400 via-white to-[#76b900] z-50"></div>
+
+  <!-- Minimal Frosted Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/80 backdrop-blur-xl">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm transition group-hover:scale-105">
+          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
+        </div>
+        <span class="font-semibold text-sm tracking-tight text-white">Uniglobe IT Club</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-xs font-medium text-[#86868b]">
+        <a href="#steps" class="hover:text-white transition">How It Works</a>
+        <a href="#security" class="hover:text-white transition">Campus Security</a>
+      </nav>
+
+      <a href="index.html"
+        class="px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-200 transition">
+        ← Back to Home
+      </a>
+    </div>
   </header>
 
-  <!-- Centered Auth Card -->
-  <main class="relative z-10 flex-1 flex items-center justify-center my-8">
-    <div class="auth-card card-enter w-full max-w-sm rounded-3xl p-8 sm:p-9 text-center">
+  <main class="relative z-10 flex-1">
 
-      <!-- Club Logo -->
-      <div class="mx-auto mb-6 w-16 h-16 rounded-2xl bg-white/[0.04] border border-white/12 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
-        <img src="logo.png" alt="Uniglobe IT Club" class="w-11 h-11 object-contain" />
+    <!-- 1. HERO SIGN-IN STAGE -->
+    <section class="max-w-4xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-28">
+      <div class="max-w-md mx-auto glass-card rounded-3xl p-8 sm:p-10 text-center scroll-reveal">
+
+        <!-- Floating Club Logo -->
+        <div class="mx-auto mb-6 w-20 h-20 rounded-2xl bg-white flex items-center justify-center p-2.5 shadow-[0_18px_50px_rgba(255,255,255,0.14)] logo-float">
+          <img src="logo.png" alt="Uniglobe IT Club Official Logo" class="w-full h-full object-contain" />
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-zinc-300 mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
+          Campus Single Sign-On
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+          Sign in to Member Portal
+        </h1>
+        <p class="mt-2.5 text-xs sm:text-sm text-[#86868b] leading-relaxed">
+          Authenticate with your official Uniglobe Google Workspace account to register for events, select your cohort, and access club tools.
+        </p>
+
+        <!-- Domain / Auth Error Alert -->
+        <div id="auth-error" class="hidden mt-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-xs text-left leading-relaxed"></div>
+
+        <!-- Google OAuth Button -->
+        <button id="google-login-btn" type="button"
+          class="mt-7 w-full py-3.5 px-5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] text-black font-medium text-sm flex items-center justify-center gap-3 transition-all shadow-[0_0_30px_rgba(255,255,255,0.16)] cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span id="login-btn-text">Continue with College Google</span>
+        </button>
+
+        <!-- Domain Policy Pill -->
+        <div class="mt-6 pt-5 border-t border-white/[0.07] flex items-center justify-center gap-2 text-[11px] text-[#86868b]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
+          <span>Exclusive to <strong class="font-medium text-zinc-200">@uniglobecollege.edu.np</strong></span>
+        </div>
       </div>
 
-      <h1 class="text-2xl font-semibold tracking-tight text-white">
-        Sign in to Uniglobe IT
-      </h1>
-      <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
-        Use your official Uniglobe Google Workspace account to continue to the member portal.
-      </p>
-
-      <!-- Domain Error Alert (if personal Gmail used) -->
-      <div id="auth-error" class="hidden mt-5 p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-xs text-left leading-relaxed"></div>
-
-      <!-- Google SSO Button -->
-      <button id="google-login-btn" type="button"
-        class="mt-7 w-full py-3 px-4 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] text-black font-medium text-sm flex items-center justify-center gap-3 transition-all shadow-[0_0_25px_rgba(255,255,255,0.14)] cursor-pointer">
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-        </svg>
-        <span id="login-btn-text">Continue with College Google</span>
-      </button>
-
-      <!-- Domain Policy Notice -->
-      <div class="mt-6 pt-5 border-t border-white/[0.06] flex items-center justify-center gap-2 text-[11px] text-[#86868b]">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
-        <span>Requires <strong class="font-medium text-zinc-300">@uniglobecollege.edu.np</strong></span>
+      <!-- Subtle Scroll Cue -->
+      <div class="mt-12 text-center scroll-reveal delay-2">
+        <a href="#steps" class="inline-flex flex-col items-center gap-1.5 text-[11px] text-[#86868b] hover:text-zinc-300 transition">
+          <span>Onboarding &amp; Security</span>
+          <span>↓</span>
+        </a>
       </div>
-    </div>
+    </section>
+
+    <!-- 2. THREE-STEP ONBOARDING FLOW -->
+    <section id="steps" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
+      <div class="mb-12 scroll-reveal">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Onboarding Flow</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Verified access in under 30 seconds.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="glass-card glass-card-hover rounded-3xl p-7 scroll-reveal">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-5">01</div>
+          <h3 class="text-base font-semibold text-white">Google Workspace SSO</h3>
+          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+            Sign in with one click using your college-issued Google account. No separate password to remember.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-3xl p-7 scroll-reveal delay-1">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-[#76b900] mb-5">02</div>
+          <h3 class="text-base font-semibold text-white">Select Cohort &amp; Track</h3>
+          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+            Choose Grade 11, Grade 12, or Faculty along with your primary focus in Software, AI, Security, Design, or Media.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-3xl p-7 scroll-reveal delay-2">
+          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-5">03</div>
+          <h3 class="text-base font-semibold text-white">Unlock Member Workspace</h3>
+          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
+            Receive instant membership confirmation and unlock event registrations, workshops, and club directories.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CAMPUS SECURITY & ACCESS ARCHITECTURE -->
+    <section id="security" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
+      <div class="glass-card rounded-3xl p-8 md:p-11 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 scroll-reveal">
+        <div class="max-w-xl">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Zero-Trust Campus Verification</p>
+          <h2 class="text-2xl font-semibold tracking-tight text-white">Protected by domain-locked authentication.</h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-[#86868b] leading-relaxed">
+            Personal Gmail accounts are automatically blocked at the database and session layers. Only verified <span class="text-zinc-200">@uniglobecollege.edu.np</span> identities can initialize a member profile.
+          </p>
+        </div>
+
+        <button type="button" onclick="document.getElementById('google-login-btn').click()"
+          class="shrink-0 px-6 py-3 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black transition cursor-pointer">
+          Sign In Now →
+        </button>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Footer -->
-  <footer class="relative z-10 text-center text-[11px] text-[#86868b]">
-    Uniglobe IT Club &middot; Secured by Supabase Auth
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-white/[0.08] py-8">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868b]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-5 h-5 rounded bg-white p-0.5 flex items-center justify-center">
+          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
+        </div>
+        <span>Uniglobe IT Club &middot; Kamaladi, Kathmandu</span>
+      </div>
+      <span>Secured by Supabase Auth &middot; @uniglobecollege.edu.np</span>
+    </div>
   </footer>
 
   <script src="supabase-config.js"></script>
   <script>
+    // 1. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
+
+    // 2. Top Scroll Progress Line
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+      document.getElementById("scroll-progress").style.transform = `scaleX(${progress})`;
+    }, { passive: true });
+
+    // 3. Google OAuth Sign-In Logic
     const errorBox = document.getElementById("auth-error");
     const loginBtn = document.getElementById("google-login-btn");
     const btnText = document.getElementById("login-btn-text");
@@ -123,20 +262,20 @@
       errorBox.classList.remove("hidden");
     }
 
-    // Check URL hash/query for domain rejection message or active session
     async function checkSessionAndParams() {
       const params = new URLSearchParams(window.location.search);
       if (params.get("error") === "domain") {
         showAuthError("Access denied. Please sign in using your @uniglobecollege.edu.np email address.");
       }
 
+      if (typeof sb === "undefined") return;
       const { data: { session } } = await sb.auth.getSession();
       if (session?.user) {
         if (session.user.email && session.user.email.endsWith("@uniglobecollege.edu.np")) {
           window.location.href = "portal.html";
         } else {
           await sb.auth.signOut();
-          showAuthError("Personal Gmail accounts are not permitted. Use your @uniglobecollege.edu.np account.");
+          showAuthError("Personal Gmail accounts are not permitted. Please use your @uniglobecollege.edu.np account.");
         }
       }
     }
