@@ -47,7 +47,7 @@
       border-color: rgba(255, 255, 255, 0.18);
     }
 
-    /* GPU-accelerated Zoom-on-Hover Flashcards */
+    /* GPU-accelerated Zoom-on-Hover Event Flashcards */
     .flashcard {
       position: relative;
       border-radius: 1.25rem;
@@ -78,6 +78,67 @@
     .flashcard:hover img,
     .flashcard:hover video {
       transform: scale(1.08);
+    }
+
+    /* Vertical Board of Directors Interactive Flashcards */
+    .bod-card {
+      position: relative;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.8);
+      transform: translateZ(0);
+      will-change: transform;
+      transition:
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.35s ease,
+        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bod-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.09) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .bod-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(118, 185, 0, 0.55);
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 28px rgba(118, 185, 0, 0.16);
+    }
+
+    .bod-card:hover::after {
+      transform: translateX(120%);
+    }
+
+    .bod-card:hover .bod-photo {
+      transform: scale(1.07);
+    }
+
+    .bod-photo {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    /* Modal Pop-in Animation */
+    @keyframes modalReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .scroll-reveal {
@@ -214,71 +275,46 @@
       </div>
     </section>
 
-    <!-- 3. ZOOM-ON-HOVER FLASHCARDS GALLERY + MACOS PROXIMITY DOCK -->
+    <!-- 3. ZOOM-ON-HOVER FLASHCARDS GALLERY -->
     <section id="broadcast" class="max-w-6xl mx-auto px-6 py-24 border-t border-white/[0.06]">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 scroll-reveal">
         <div>
           <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Events Gallery</p>
           <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Club Moments &amp; Highlights</h2>
         </div>
-        <p class="text-xs text-[#86868b] max-w-xs">
-          Hover over any flashcard to zoom in, or click to view full-screen. Use the quick-dock strip below to jump across highlights.
-        </p>
+        <div class="flex flex-col sm:items-end gap-1">
+          <p class="text-xs text-[#86868b] max-w-xs sm:text-right">
+            Hover over any flashcard to zoom in, or click to view full-screen.
+          </p>
+          <span id="media-status" class="text-[11px] text-[#76b900]">Syncing GitHub media...</span>
+        </div>
       </div>
 
       <!-- High-FPS Zoom-on-Hover Flashcards Grid -->
       <div id="flashcard-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 scroll-reveal"></div>
 
       <!-- Load More Button (shown automatically if > 12 items) -->
-      <div id="gallery-toggle-wrap" class="hidden mt-8 text-center">
+      <div id="gallery-toggle-wrap" class="hidden mt-9 text-center">
         <button id="gallery-toggle-btn" type="button"
           class="px-6 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-zinc-200 transition cursor-pointer">
           Show All Media
         </button>
       </div>
-
-      <!-- macOS Dock Proximity Zoom Strip -->
-      <div class="mt-10 glass-card rounded-3xl p-4 sm:p-5 scroll-reveal">
-        <div class="flex items-center justify-between px-2 mb-3">
-          <span class="text-[11px] uppercase tracking-wider text-[#86868b]">Hover to magnify &middot; Click to play</span>
-          <span id="media-status" class="text-[11px] text-[#76b900]">Syncing GitHub media...</span>
-        </div>
-        <div id="mac-dock" class="flex items-end justify-start sm:justify-center gap-3 overflow-x-auto py-4 px-2 min-h-[116px]"></div>
-      </div>
     </section>
 
-    <!-- 4. BOARD OF DIRECTORS -->
-    <section id="bod" class="max-w-6xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-      <div class="mb-12 scroll-reveal">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Executive Committee</p>
-        <h2 class="text-3xl font-semibold tracking-tight text-white">Board of Directors</h2>
+    <!-- 4. BOARD OF DIRECTORS (INTERACTIVE VERTICAL FLASHCARDS) -->
+    <section id="bod" class="max-w-6xl mx-auto px-6 py-24 border-t border-white/[0.06]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 scroll-reveal">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Executive Committee</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Board of Directors</h2>
+        </div>
+        <p class="text-xs text-[#86868b] max-w-xs sm:text-right">
+          Click any vertical flashcard to explore their projects, goals, skills, and experience.
+        </p>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal">
-          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30">President</span>
-          <h3 class="mt-4 text-base font-semibold text-white">Club President</h3>
-          <p class="mt-1 text-xs text-[#86868b]">Executive Strategy &amp; Campus Partnerships</p>
-        </div>
-
-        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal delay-1">
-          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">Vice President</span>
-          <h3 class="mt-4 text-base font-semibold text-white">Vice President</h3>
-          <p class="mt-1 text-xs text-[#86868b]">Operations &amp; Workshop Curriculum</p>
-        </div>
-
-        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal delay-2">
-          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">Tech Lead</span>
-          <h3 class="mt-4 text-base font-semibold text-white">Head of Engineering</h3>
-          <p class="mt-1 text-xs text-[#86868b]">Web Platform, AI Labs &amp; Hackathons</p>
-        </div>
-
-        <div class="glass-card glass-card-hover rounded-3xl p-6 scroll-reveal delay-3">
-          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">Creative Lead</span>
-          <h3 class="mt-4 text-base font-semibold text-white">Design &amp; Media Head</h3>
-          <p class="mt-1 text-xs text-[#86868b]">Brand Systems, UI/UX &amp; Broadcasts</p>
-        </div>
-      </div>
+      <div id="bod-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
     </section>
 
     <!-- 5. CONTACT & SSO CTA -->
@@ -314,14 +350,26 @@
     </div>
   </footer>
 
-  <!-- Lightbox Player Modal -->
+  <!-- Media Lightbox Modal -->
   <div id="media-lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xl p-4">
-    <div class="relative w-full max-w-4xl rounded-3xl bg-[#0b0b0f] border border-white/15 overflow-hidden shadow-2xl">
+    <div class="modal-animate relative w-full max-w-4xl rounded-3xl bg-[#0b0b0f] border border-white/15 overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.08]">
         <span id="lightbox-title" class="text-xs font-medium text-zinc-200 truncate">Event Media</span>
         <button id="close-lightbox" type="button" class="text-zinc-400 hover:text-white text-sm cursor-pointer">✕ Close</button>
       </div>
       <div id="lightbox-body" class="aspect-video bg-black flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- Board of Directors "About Me" Dossier Modal -->
+  <div id="bod-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xl p-4 overflow-y-auto">
+    <div class="modal-animate relative w-full max-w-2xl rounded-3xl bg-[#0b0b0f] border border-white/15 overflow-hidden shadow-2xl my-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.08]">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900]">Executive Profile &middot; About Me</span>
+        <button id="close-bod-modal" type="button" class="text-zinc-400 hover:text-white text-sm cursor-pointer">✕ Close</button>
+      </div>
+
+      <div id="bod-modal-body" class="p-6 sm:p-8"></div>
     </div>
   </div>
 
@@ -346,7 +394,7 @@
       document.getElementById("scroll-progress").style.transform = `scaleX(${progress})`;
     }, { passive: true });
 
-    // 3. Session Check for Login Buttons (Logged-in -> dashboard.html, Logged-out -> login.html)
+    // 3. Session Check for Login Buttons
     (async () => {
       if (typeof sb === "undefined") return;
       const { data: { session } } = await sb.auth.getSession();
@@ -361,7 +409,156 @@
       }
     })();
 
-    // 4. GitHub Repository Media Auto-Loader + Zoom-on-Hover Flashcards + macOS Dock
+    // 4. Board of Directors Data & Interactive Vertical Flashcards
+    // Upload member portraits to /bod/ in your repo (e.g. bod/president.jpg) or update photo paths below
+    const BOD_MEMBERS = [
+      {
+        role: "President",
+        accent: true,
+        name: "Aarav Sharma",
+        photo: "bod/president.jpg",
+        quote: "Great student communities don't wait for permission—they ship real tools together.",
+        projects: [
+          "Uniglobe IT Club Official Portal & SSO Member Pass System",
+          "Inter-College Hackathon Management & Live Scoring Engine"
+        ],
+        goals: "Establish Uniglobe College as Kathmandu's premier student-led software and AI innovation hub.",
+        skills: ["System Architecture", "Full-Stack Web", "Product Strategy", "Team Leadership"],
+        experience: "2+ years leading campus developer workshops, organizing 500+ attendee tech fests, and mentoring junior builders."
+      },
+      {
+        role: "Vice President",
+        accent: false,
+        name: "Sneha Adhikari",
+        photo: "bod/vp.jpg",
+        quote: "Consistency turns curious beginners into confident engineers.",
+        projects: [
+          "8-Week Student Coding Bootcamp Curriculum",
+          "Campus Tech Talks & Alumni Mentorship Network"
+        ],
+        goals: "Bridge the gap between classroom computer science and hands-on industry workflows for every +2 and bachelor student.",
+        skills: ["Operations", "Python & Data", "Workshop Facilitation", "Community Growth"],
+        experience: "Coordinated 12+ technical bootcamps, esports tournaments, and cross-college partnerships across Kathmandu."
+      },
+      {
+        role: "Tech Lead",
+        accent: false,
+        name: "Rohan Gurung",
+        photo: "bod/tech.jpg",
+        quote: "Clean code, fast execution, and zero fear of breaking things in staging.",
+        projects: [
+          "Automated GitHub-to-Web Media Sync Engine",
+          "Campus CTF Cybersecurity Challenge Infrastructure"
+        ],
+        goals: "Lead open-source student engineering squads and deploy real utility apps used daily across Uniglobe.",
+        skills: ["JavaScript / TypeScript", "Supabase & APIs", "Cybersecurity / Linux", "AI Automation"],
+        experience: "Built full-stack web apps, competed in national Capture-The-Flag finals, and led Git & cloud engineering labs."
+      },
+      {
+        role: "Creative Lead",
+        accent: false,
+        name: "Prisha Maharjan",
+        photo: "bod/creative.jpg",
+        quote: "Design is how technology earns trust at first glance.",
+        projects: [
+          "Uniglobe IT Club Obsidian Design System & Brand Identity",
+          "Esports & Hackathon Stage Visuals and Broadcast Package"
+        ],
+        goals: "Elevate student engineering projects with studio-grade UI/UX design, motion graphics, and visual storytelling.",
+        skills: ["UI/UX Design", "Figma Prototyping", "Motion & Video Editing", "Brand Systems"],
+        experience: "Directed visual identity, UI/UX sprints, and live event media production for major inter-college tech events."
+      }
+    ];
+
+    const bodGrid = document.getElementById("bod-grid");
+    const bodModal = document.getElementById("bod-modal");
+    const bodModalBody = document.getElementById("bod-modal-body");
+
+    function openBodModal(member) {
+      bodModalBody.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 pb-6 border-b border-white/[0.08]">
+          <div class="w-28 h-36 shrink-0 rounded-2xl overflow-hidden border border-white/15 bg-zinc-900">
+            <img src="${member.photo}" onerror="this.onerror=null;this.src='logo.png';this.classList.add('object-contain','p-3','bg-white');" alt="${member.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="text-center sm:text-left">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider ${member.accent ? "bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30" : "bg-white/[0.06] text-zinc-300 border border-white/10"}">
+              ${member.role}
+            </span>
+            <h3 class="mt-2.5 text-2xl font-semibold text-white tracking-tight">${member.name}</h3>
+            <p class="mt-2 text-xs sm:text-sm italic text-zinc-300 leading-relaxed">&ldquo;${member.quote}&rdquo;</p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 mt-6">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900] mb-2">Projects</p>
+            <ul class="space-y-1.5 text-xs text-zinc-300 leading-relaxed list-disc list-inside">
+              ${member.projects.map(p => `<li>${p}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900] mb-2">Goals</p>
+            <p class="text-xs text-zinc-300 leading-relaxed">${member.goals}</p>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900] mb-2">Skills</p>
+            <div class="flex flex-wrap gap-1.5 mt-1">
+              ${member.skills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] text-zinc-200">${s}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900] mb-2">Experience</p>
+            <p class="text-xs text-zinc-300 leading-relaxed">${member.experience}</p>
+          </div>
+        </div>
+      `;
+      bodModal.classList.remove("hidden");
+    }
+
+    document.getElementById("close-bod-modal").onclick = () => {
+      bodModal.classList.add("hidden");
+    };
+
+    bodModal.addEventListener("click", (e) => {
+      if (e.target.id === "bod-modal") {
+        bodModal.classList.add("hidden");
+      }
+    });
+
+    BOD_MEMBERS.forEach((member, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `bod-card group text-left flex flex-col cursor-pointer focus:outline-none scroll-reveal ${idx > 0 ? `delay-${Math.min(idx, 3)}` : ""}`;
+      card.innerHTML = `
+        <div class="relative w-full aspect-[3/4] overflow-hidden bg-zinc-900">
+          <img src="${member.photo}" onerror="this.onerror=null;this.src='logo.png';this.classList.remove('object-cover');this.classList.add('object-contain','p-8','bg-white');" alt="${member.name}" class="bod-photo w-full h-full object-cover pointer-events-none" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/35 to-transparent"></div>
+
+          <div class="absolute top-3.5 left-3.5">
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider backdrop-blur-md ${member.accent ? "bg-[#76b900]/20 text-[#76b900] border border-[#76b900]/40" : "bg-black/65 text-zinc-200 border border-white/15"}">
+              ${member.role}
+            </span>
+          </div>
+
+          <div class="absolute bottom-4 left-5 right-5">
+            <h3 class="text-lg font-semibold text-white tracking-tight">${member.name}</h3>
+            <p class="mt-1.5 text-xs italic text-zinc-300 line-clamp-3 leading-relaxed">&ldquo;${member.quote}&rdquo;</p>
+            <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-medium text-[#76b900]">
+              <span>About Me</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1">Open Dossier →</span>
+            </div>
+          </div>
+        </div>
+      `;
+      card.onclick = () => openBodModal(member);
+      bodGrid.appendChild(card);
+      observer.observe(card);
+    });
+
+    // 5. GitHub Repository Media Auto-Loader + Zoom-on-Hover Flashcards
     const GITHUB_OWNER = "uniglobe-it-club";
     const GITHUB_REPO = "uniglobe-it-club.github.io";
     const MEDIA_FOLDER = "media";
@@ -448,7 +645,6 @@
     (async () => {
       const items = await fetchGitHubMedia();
       const grid = document.getElementById("flashcard-grid");
-      const dock = document.getElementById("mac-dock");
       const toggleWrap = document.getElementById("gallery-toggle-wrap");
       const toggleBtn = document.getElementById("gallery-toggle-btn");
 
@@ -501,39 +697,6 @@
       };
 
       renderFlashcards();
-
-      // Build macOS Dock Proximity Magnifier Strip (capped at 18 items for mobile smoothness)
-      const dockCards = items.slice(0, 18).map(item => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "relative shrink-0 w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border border-white/15 bg-zinc-900 origin-bottom transition-transform duration-150 ease-out cursor-pointer";
-        card.innerHTML = item.type === "video"
-          ? `<img src="logo.png" loading="lazy" alt="${item.name}" class="w-full h-full object-contain p-1.5 pointer-events-none" />
-             <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] text-[#76b900]">▶ Video</span>`
-          : `<img src="${item.thumb}" loading="lazy" decoding="async" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />`;
-        card.onclick = () => openMediaLightbox(item);
-        dock.appendChild(card);
-        return card;
-      });
-
-      dock.addEventListener("mousemove", (e) => {
-        dockCards.forEach(card => {
-          const rect = card.getBoundingClientRect();
-          const center = rect.left + rect.width / 2;
-          const dist = Math.abs(e.clientX - center);
-          const boost = Math.max(0, 1 - dist / 180);
-          const scale = 1 + boost * 0.55;
-          card.style.transform = `scale(${scale.toFixed(3)}) translateY(${(-boost * 10).toFixed(1)}px)`;
-          card.style.zIndex = Math.round(scale * 20);
-        });
-      });
-
-      dock.addEventListener("mouseleave", () => {
-        dockCards.forEach(card => {
-          card.style.transform = "scale(1) translateY(0)";
-          card.style.zIndex = "1";
-        });
-      });
     })();
   </script>
 </body>
