@@ -127,10 +127,10 @@
         </div>
 
         <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-          Sign in to Member Portal
+          Sign in to Member Hub
         </h1>
         <p class="mt-2.5 text-xs sm:text-sm text-[#86868b] leading-relaxed">
-          Authenticate with your official Uniglobe Google Workspace account to register for events, select your cohort, and access club tools.
+          Authenticate with your official Uniglobe Google Workspace account to access your member pass, reserve workshop seats, and join club events.
         </p>
 
         <!-- Domain / Auth Error Alert -->
@@ -272,7 +272,7 @@
       const { data: { session } } = await sb.auth.getSession();
       if (session?.user) {
         if (session.user.email && session.user.email.endsWith("@uniglobecollege.edu.np")) {
-          window.location.href = "portal.html";
+          window.location.href = "dashboard.html";
         } else {
           await sb.auth.signOut();
           showAuthError("Personal Gmail accounts are not permitted. Please use your @uniglobecollege.edu.np account.");
@@ -285,7 +285,7 @@
       loginBtn.disabled = true;
       btnText.textContent = "Redirecting to Google...";
 
-      const redirectUrl = new URL("portal.html", window.location.href).href;
+      const redirectUrl = new URL("dashboard.html", window.location.href).href;
 
       const { error } = await sb.auth.signInWithOAuth({
         provider: "google",
