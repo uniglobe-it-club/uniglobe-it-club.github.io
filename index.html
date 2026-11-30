@@ -327,12 +327,12 @@
     const GOOGLE_API_KEY = "AIzaSyBufvI4LCEX66OnYM9ETmBIldd24aHu0TQ";
 
     const FALLBACK_MEDIA = [
-      { name: "Tech Fest Opening", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "Web & Git Bootcamp", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "AI Lab Session", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "Cybersecurity Workshop", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "Hackathon Finals", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "BOD Orientation", type: "image", thumb: "logo.png", src: "logo.png" }
+      { name: "Tech Fest Opening", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" },
+      { name: "Web & Git Bootcamp", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" },
+      { name: "AI Lab Session", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" },
+      { name: "Cybersecurity Workshop", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" },
+      { name: "Hackathon Finals", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" },
+      { name: "BOD Orientation", type: "image", thumb: "logo.png", fallbackThumb: "logo.png", src: "logo.png" }
     ];
 
     async function fetchDriveMedia() {
@@ -343,24 +343,28 @@
       }
       try {
         const q = encodeURIComponent(`'${DRIVE_FOLDER_ID}' in parents and trashed = false and (mimeType contains 'image/' or mimeType contains 'video/')`);
-        const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,mimeType,thumbnailLink)&pageSize=40&key=${GOOGLE_API_KEY}`;
+        const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,mimeType,thumbnailLink)&pageSize=50&supportsAllDrives=true&includeItemsFromAllDrives=true&key=${GOOGLE_API_KEY}`;
         const res = await fetch(url);
         const data = await res.json();
-        if (!data.files?.length) throw new Error("Empty folder");
+        if (data.error) throw new Error(data.error.message);
+        if (!data.files?.length) throw new Error("Folder is empty or not shared publicly");
 
         statusEl.textContent = `${data.files.length} Drive items synced`;
         return data.files.map(f => {
           const isVideo = f.mimeType.startsWith("video/");
-          const thumb = f.thumbnailLink ? f.thumbnailLink.replace(/=s\d+/, "=s800") : `https://drive.google.com/thumbnail?id=${f.id}&sz=w800`;
+          const apiThumb = f.thumbnailLink ? f.thumbnailLink.replace(/=s\d+/, "=s800") : "logo.png";
           return {
             name: f.name.replace(/\.[^/.]+$/, ""),
             type: isVideo ? "video" : "image",
-            thumb,
-            src: isVideo ? `https://drive.google.com/file/d/${f.id}/preview` : `https://drive.google.com/thumbnail?id=${f.id}&sz=w1600`
+            thumb: `https://lh3.googleusercontent.com/d/${f.id}=s800`,
+            fallbackThumb: apiThumb,
+            src: isVideo
+              ? `https://drive.google.com/file/d/${f.id}/preview`
+              : `https://lh3.googleusercontent.com/d/${f.id}=s1600`
           };
         });
-      } catch {
-        statusEl.textContent = "Using fallback media (check Drive permissions)";
+      } catch (err) {
+        statusEl.textContent = "Drive error: " + err.message;
         return FALLBACK_MEDIA;
       }
     }
@@ -371,7 +375,7 @@
       document.getElementById("lightbox-title").textContent = item.name;
       body.innerHTML = item.type === "video"
         ? `<iframe src="${item.src}" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>`
-        : `<img src="${item.src}" alt="${item.name}" class="max-h-full max-w-full object-contain" />`;
+        : `<img src="${item.src}" onerror="this.onerror=null;this.src='${item.fallbackThumb || "logo.png"}'" alt="${item.name}" class="max-h-full max-w-full object-contain" />`;
       lb.classList.remove("hidden");
     }
 
@@ -399,7 +403,7 @@
         el.type = "button";
         el.className = "absolute w-24 h-16 sm:w-28 sm:h-20 rounded-2xl overflow-hidden border border-white/15 bg-zinc-900 shadow-xl transition-shadow hover:border-[#76b900] cursor-pointer group";
         el.innerHTML = `
-          <img src="${item.thumb}" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />
+          <img src="${item.thumb}" onerror="this.onerror=null;this.src='${item.fallbackThumb || "logo.png"}'" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />
           ${item.type === "video" ? `<span class="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs">▶</span>` : ""}
         `;
         el.onclick = () => openMediaLightbox(item);
@@ -449,7 +453,7 @@
         card.type = "button";
         card.className = "relative shrink-0 w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border border-white/15 bg-zinc-900 origin-bottom transition-transform duration-150 ease-out cursor-pointer";
         card.innerHTML = `
-          <img src="${item.thumb}" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />
+          <img src="${item.thumb}" onerror="this.onerror=null;this.src='${item.fallbackThumb || "logo.png"}'" alt="${item.name}" class="w-full h-full object-cover pointer-events-none" />
           ${item.type === "video" ? `<span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] text-[#76b900]">▶ Video</span>` : ""}
         `;
         card.onclick = () => openMediaLightbox(item);
