@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Member Registration — Uniglobe IT Club</title>
+  <title>Complete Registration — Uniglobe IT Club</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -148,44 +148,36 @@
 
   <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/80 backdrop-blur-xl">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="dashboard.html" class="flex items-center gap-3.5 group">
-        <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm transition group-hover:scale-105">
+      <div class="flex items-center gap-3.5">
+        <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm">
           <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
         </div>
         <div>
           <span class="font-semibold text-sm tracking-tight text-white block leading-none">Uniglobe IT Club</span>
           <span id="user-email-display" class="text-[11px] text-[#86868b] mt-1 block">Verifying session...</span>
         </div>
-      </a>
-
-      <div class="flex items-center gap-3">
-        <a href="dashboard.html" class="hidden sm:inline px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-200 transition">
-          Member Hub →
-        </a>
-        <span id="role-badge" class="px-2.5 py-1 rounded-md text-[11px] font-medium uppercase tracking-widest bg-white/[0.06] text-zinc-300 border border-white/10">
-          ...
-        </span>
-        <button id="logout-btn" class="px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-200 transition cursor-pointer">
-          Sign Out
-        </button>
       </div>
+
+      <button id="logout-btn" class="px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-200 transition cursor-pointer">
+        Sign Out
+      </button>
     </div>
   </header>
 
-  <main class="relative z-10 max-w-5xl mx-auto w-full px-6 py-12 space-y-12 flex-1">
+  <main class="relative z-10 max-w-3xl mx-auto w-full px-6 py-16 flex-1 flex flex-col justify-center">
 
-    <div id="status-toast" class="hidden p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md"></div>
+    <div id="status-toast" class="hidden mb-6 p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md"></div>
 
-    <!-- Section 1: Member Profile & Club Registration -->
+    <!-- First-Time Member Registration Card -->
     <section id="profile" class="glass-card rounded-3xl p-7 md:p-10 reveal-now">
       <div class="max-w-xl mb-8">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-zinc-300 mb-3">
           <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
-          Member Onboarding &amp; Profile
+          One-Time Onboarding
         </div>
         <h1 class="text-2xl md:text-3xl font-semibold tracking-tight text-white">Complete Your Club Profile</h1>
         <p class="text-xs sm:text-sm text-[#86868b] mt-2 leading-relaxed">
-          Confirm your Grade (11 or 12) and primary engineering or design track to unlock your Member Hub.
+          Confirm your Grade (11 or 12) and primary focus track once to unlock your Member Hub.
         </p>
       </div>
 
@@ -232,37 +224,6 @@
       </form>
     </section>
 
-    <!-- Section 2: Leadership & Admin Console (BOD, President, Admin) -->
-    <section id="admin-panel" class="hidden glass-card rounded-3xl p-7 md:p-10 reveal-now">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-7">
-        <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-1.5">Leadership Console</p>
-          <h2 class="text-xl font-semibold tracking-tight text-white">Member Directory &amp; Access Control</h2>
-        </div>
-        <span class="text-xs text-[#86868b]">Live database sync</span>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead class="border-b border-white/[0.08] text-[#86868b] text-[11px] uppercase tracking-wider">
-            <tr>
-              <th class="py-3.5 px-4 font-medium">Member</th>
-              <th class="py-3.5 px-4 font-medium">Email</th>
-              <th class="py-3.5 px-4 font-medium">Grade / Role</th>
-              <th class="py-3.5 px-4 font-medium">Focus Track</th>
-              <th class="py-3.5 px-4 font-medium">Tier</th>
-              <th id="role-action-header" class="py-3.5 px-4 font-medium hidden">Assign Tier</th>
-            </tr>
-          </thead>
-          <tbody id="members-table-body" class="divide-y divide-white/[0.05]">
-            <tr>
-              <td colspan="6" class="py-8 text-center text-[#86868b] text-xs">Loading directory...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
   </main>
 
   <!-- Choreographed Welcome Popup Modal -->
@@ -292,7 +253,7 @@
           Welcome to Uniglobe IT Club
         </h3>
         <p class="mt-2 text-xs text-[#86868b] leading-relaxed max-w-xs mx-auto">
-          Your profile is verified. Step into your Member Hub for upcoming workshops, events, and your digital member pass.
+          Registration complete. Continue into your Member Hub to access events, workshops, and club tools.
         </p>
       </div>
 
@@ -313,16 +274,11 @@
         </div>
       </div>
 
-      <!-- Primary button goes directly to dashboard.html -->
-      <div class="modal-stagger stagger-4 mt-7 space-y-2.5">
+      <div class="modal-stagger stagger-4 mt-7">
         <a href="dashboard.html"
           class="w-full py-3 px-5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black flex items-center justify-center gap-2 transition-all shadow-[0_0_25px_rgba(255,255,255,0.14)]">
-          <span>Continue to Member Hub</span>
+          <span>Continue to Dashboard</span>
           <span>→</span>
-        </a>
-        <a href="index.html"
-          class="block w-full py-2 px-4 rounded-full text-xs font-medium text-[#86868b] hover:text-white transition">
-          Or visit Public Homepage
         </a>
       </div>
     </div>
@@ -335,13 +291,12 @@
     function showToast(msg, isError = false) {
       const toast = document.getElementById("status-toast");
       toast.textContent = msg;
-      toast.className = `p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md ${
+      toast.className = `mb-6 p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md ${
         isError
           ? "bg-red-500/10 border-red-500/25 text-red-300"
           : "bg-white/[0.05] border-white/15 text-zinc-200"
       }`;
       toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), 4000);
     }
 
     function triggerSparks() {
@@ -382,28 +337,16 @@
       if (!currentAuth) return;
 
       const { user, profile } = currentAuth;
-      const params = new URLSearchParams(window.location.search);
-      const isEditing = params.get("edit") === "1";
 
-      // Returning registered members go straight to their Member Hub unless ?edit=1
-      if (profile.department && !isEditing) {
+      // Anyone already registered (including BOD, President, Admin) skips straight to dashboard.html
+      if (profile.department) {
         window.location.href = "dashboard.html";
         return;
       }
 
-      const role = profile.role || "student";
       document.getElementById("user-email-display").textContent = user.email;
-      document.getElementById("role-badge").textContent = role.replace("_", " ");
-
       document.getElementById("full_name").value = profile.full_name || "";
       document.getElementById("email").value = user.email;
-      document.getElementById("department").value = profile.department || "Grade 11";
-      if (profile.interest) document.getElementById("interest").value = profile.interest;
-
-      if (hasMinRole(role, "bod")) {
-        document.getElementById("admin-panel").classList.remove("hidden");
-        await loadMembersDirectory(role);
-      }
     }
 
     document.getElementById("profile-form").addEventListener("submit", async (e) => {
@@ -436,66 +379,8 @@
         showToast("Could not save profile: " + error.message, true);
       } else {
         openWelcomeModal(selectedName, selectedDept, selectedInterest);
-        if (hasMinRole(currentAuth.profile.role, "bod")) {
-          await loadMembersDirectory(currentAuth.profile.role);
-        }
       }
     });
-
-    async function loadMembersDirectory(viewerRole) {
-      const canEditRoles = hasMinRole(viewerRole, "president");
-      if (canEditRoles) {
-        document.getElementById("role-action-header").classList.remove("hidden");
-      }
-
-      const { data: members, error } = await sb
-        .from("profiles")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      const tbody = document.getElementById("members-table-body");
-      if (error || !members) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-red-400 text-xs">Unable to load directory (check RLS policies).</td></tr>`;
-        return;
-      }
-
-      const roles = ["student", "club_member", "staff", "bod", "president", "admin"];
-
-      tbody.innerHTML = members.map(m => `
-        <tr class="hover:bg-white/[0.02] transition-colors">
-          <td class="py-3.5 px-4 font-medium text-white">${m.full_name || "—"}</td>
-          <td class="py-3.5 px-4 text-[#86868b] text-xs">${m.email}</td>
-          <td class="py-3.5 px-4 text-zinc-300 text-xs">${m.department || "—"}</td>
-          <td class="py-3.5 px-4 text-[#86868b] text-xs">${m.interest || "—"}</td>
-          <td class="py-3.5 px-4">
-            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.06] text-zinc-300 border border-white/10">
-              ${m.role}
-            </span>
-          </td>
-          ${canEditRoles ? `
-            <td class="py-3.5 px-4">
-              <select onchange="updateUserRole('${m.id}', this.value)"
-                class="obsidian-input rounded-lg px-2.5 py-1 text-xs text-zinc-200 cursor-pointer">
-                ${roles.map(r => `<option value="${r}" ${m.role === r ? "selected" : ""}>${r}</option>`).join("")}
-              </select>
-            </td>
-          ` : ""}
-        </tr>
-      `).join("");
-    }
-
-    window.updateUserRole = async function(targetUserId, newRole) {
-      const { error } = await sb
-        .from("profiles")
-        .update({ role: newRole })
-        .eq("id", targetUserId);
-
-      if (error) {
-        showToast("Role update blocked by security policy: " + error.message, true);
-      } else {
-        showToast(`Member tier updated to ${newRole}.`);
-      }
-    };
 
     document.getElementById("logout-btn").addEventListener("click", async () => {
       await sb.auth.signOut();
