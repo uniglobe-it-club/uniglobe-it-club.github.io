@@ -39,7 +39,7 @@
     <!-- Section 1: Member Profile & Club Registration -->
     <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8">
       <h2 class="text-xl font-bold mb-1">Your College Profile &amp; Club Registration</h2>
-      <p class="text-slate-400 text-sm mb-6">Complete your details below to register for club activities and track your membership tier.</p>
+      <p class="text-slate-400 text-sm mb-6">Select your grade and primary tech interest to register for Uniglobe IT Club activities.</p>
 
       <form id="profile-form" class="grid md:grid-cols-2 gap-5">
         <div>
@@ -55,9 +55,13 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Grade / Faculty / Department</label>
-          <input type="text" id="department" placeholder="e.g., Grade 12 Science / BBA / Staff"
-            class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-indigo-500" />
+          <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Grade / Role</label>
+          <select id="department" required
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-indigo-500">
+            <option value="Grade 11" selected>Grade 11</option>
+            <option value="Grade 12">Grade 12</option>
+            <option value="Staff / Faculty">Staff / Faculty</option>
+          </select>
         </div>
 
         <div>
@@ -96,14 +100,15 @@
             <tr>
               <th class="py-3 px-4">Name</th>
               <th class="py-3 px-4">Email</th>
-              <th class="py-3 px-4">Department</th>
-              <th class="py-3 px-4">Current Role</th>
+              <th class="py-3 px-4">Grade / Role</th>
+              <th class="py-3 px-4">Interest</th>
+              <th class="py-3 px-4">Club Role</th>
               <th id="role-action-header" class="py-3 px-4 hidden">Update Role</th>
             </tr>
           </thead>
           <tbody id="members-table-body" class="divide-y divide-slate-800/60">
             <tr>
-              <td colspan="5" class="py-6 text-center text-slate-400">Loading directory...</td>
+              <td colspan="6" class="py-6 text-center text-slate-400">Loading directory...</td>
             </tr>
           </tbody>
         </table>
@@ -138,10 +143,10 @@
       document.getElementById("user-email-display").textContent = user.email;
       document.getElementById("role-badge").textContent = role.replace("_", " ");
 
-      // Populate form
+      // Populate form (defaults to Grade 11 if not yet set)
       document.getElementById("full_name").value = profile.full_name || "";
       document.getElementById("email").value = user.email;
-      if (profile.department) document.getElementById("department").value = profile.department;
+      document.getElementById("department").value = profile.department || "Grade 11";
       if (profile.interest) document.getElementById("interest").value = profile.interest;
 
       // Unlock Leadership Console for BOD, President, and Admin
@@ -156,12 +161,14 @@
       e.preventDefault();
       if (!currentAuth) return;
 
+      const selectedDept = document.getElementById("department").value;
       const updates = {
         id: currentAuth.user.id,
         email: currentAuth.user.email,
         full_name: document.getElementById("full_name").value.trim(),
-        department: document.getElementById("department").value.trim(),
+        department: selectedDept,
         interest: document.getElementById("interest").value,
+        user_type: selectedDept === "Staff / Faculty" ? "staff" : "student",
         updated_at: new Date().toISOString()
       };
 
@@ -169,7 +176,10 @@
       if (error) {
         showToast("Could not save profile: " + error.message, true);
       } else {
-        showToast("Profile saved and registered successfully!");
+        showToast(`Saved! Registered under ${selectedDept}.`);
+        if (hasMinRole(currentAuth.profile.role, "bod")) {
+          await loadMembersDirectory(currentAuth.profile.role);
+        }
       }
     });
 
@@ -187,7 +197,7 @@
 
       const tbody = document.getElementById("members-table-body");
       if (error || !members) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-rose-400">Unable to load directory (check RLS policies).</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-rose-400">Unable to load directory (check RLS policies).</td></tr>`;
         return;
       }
 
@@ -197,7 +207,8 @@
         <tr>
           <td class="py-3 px-4 font-medium">${m.full_name || "—"}</td>
           <td class="py-3 px-4 text-slate-400">${m.email}</td>
-          <td class="py-3 px-4 text-slate-400">${m.department || "—"}</td>
+          <td class="py-3 px-4 text-slate-300">${m.department || "—"}</td>
+          <td class="py-3 px-4 text-slate-400">${m.interest || "—"}</td>
           <td class="py-3 px-4">
             <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-indigo-300">
               ${m.role}
