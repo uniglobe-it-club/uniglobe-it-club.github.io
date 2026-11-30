@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uniglobe College IT Club</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+  <!-- Navbar -->
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white">U</div>
+        <div>
+          <span class="font-bold text-lg tracking-tight block leading-none">Uniglobe IT Club</span>
+          <span class="text-xs text-slate-400">Uniglobe Secondary School / College</span>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-6 text-sm">
+        <a href="#about" class="text-slate-300 hover:text-white transition">About</a>
+        <a href="#events" class="text-slate-300 hover:text-white transition">Events</a>
+        <a href="#privacy" class="text-slate-300 hover:text-white transition">Privacy</a>
+        <div id="nav-auth">
+          <a href="login.html" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-medium text-white transition">
+            College Sign In
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="flex-1">
+    <section class="max-w-6xl mx-auto px-6 py-20 text-center">
+      <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-6">
+        Official Student Tech Community
+      </span>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+        Build, Innovate &amp; Lead at <span class="text-indigo-400">Uniglobe</span>
+      </h1>
+      <p class="max-w-2xl mx-auto text-slate-400 text-lg mb-10">
+        The official portal for Uniglobe College IT Club members, students, faculty, and leadership. Sign in with your <code class="text-slate-200 bg-slate-900 px-2 py-0.5 rounded">@uniglobecollege.edu.np</code> account to register for workshops, hackathons, and club membership.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="login.html" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-white transition">
+          Access Member Portal
+        </a>
+        <a href="#events" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 font-semibold text-slate-200 transition">
+          Explore Events
+        </a>
+      </div>
+    </section>
+
+    <!-- Live Events Preview (Loaded from Supabase) -->
+    <section id="events" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-900">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="text-2xl font-bold">Upcoming Events &amp; Programs</h2>
+          <p class="text-slate-400 text-sm">Log in with your college Google account to register.</p>
+        </div>
+      </div>
+      <div id="public-events-grid" class="grid md:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-10 bg-slate-900/50 border border-slate-800 rounded-xl text-slate-400 text-sm">
+          Loading club events...
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Role Structure -->
+    <section id="about" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-900">
+      <h2 class="text-2xl font-bold mb-6">Role-Based Access Architecture</h2>
+      <div class="grid md:grid-cols-3 gap-6 text-sm">
+        <div class="p-6 rounded-xl bg-slate-900 border border-slate-800">
+          <h3 class="font-semibold text-indigo-400 mb-2">Students &amp; Staff</h3>
+          <p class="text-slate-400">Verified <code class="text-slate-300">@uniglobecollege.edu.np</code> users can browse internal announcements, RSVP to events, and apply for club membership.</p>
+        </div>
+        <div class="p-6 rounded-xl bg-slate-900 border border-slate-800">
+          <h3 class="font-semibold text-indigo-400 mb-2">Club Members &amp; BOD</h3>
+          <p class="text-slate-400">Active members and Board of Directors collaborate on project teams, event logistics, and resource repositories.</p>
+        </div>
+        <div class="p-6 rounded-xl bg-slate-900 border border-slate-800">
+          <h3 class="font-semibold text-indigo-400 mb-2">President &amp; Admins</h3>
+          <p class="text-slate-400">Executive leadership manages member role promotions, approves event registrations, and publishes official announcements.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Policy & Terms (Required for OAuth Verification) -->
+    <section id="privacy" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-900 text-sm text-slate-400 space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-200 mb-2">Privacy Policy</h2>
+        <p>Uniglobe College IT Club collects only your college-issued Google name, email address (<code class="text-slate-300">@uniglobecollege.edu.np</code>), and profile picture solely to verify college affiliation and manage club event registrations. Your data is never sold or shared outside Uniglobe College.</p>
+      </div>
+      <div id="terms">
+        <h2 class="text-xl font-bold text-slate-200 mb-2">Terms of Use</h2>
+        <p>Portal access is restricted to authorized students, faculty, and staff of Uniglobe College. Misuse of club resources or unauthorized access attempts may result in account suspension.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-900 py-8 text-center text-xs text-slate-500">
+    &copy; 2026 Uniglobe College IT Club. Hosted on GitHub Pages &bull; Secured by Supabase.
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    async function initHome() {
+      // Update navbar if user is already logged in
+      const authData = await getVerifiedProfile(false);
+      if (authData) {
+        document.getElementById("nav-auth").innerHTML = `
+          <a href="portal.html" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-medium text-white transition">
+            Open Portal (${authData.profile.role})
+          </a>
+        `;
+      }
+
+      // Fetch public events if an 'events' table exists
+      const grid = document.getElementById("public-events-grid");
+      const { data: events, error } = await sb
+        .from("events")
+        .select("*")
+        .order("event_date", { ascending: true })
+        .limit(6);
+
+      if (error || !events || events.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 bg-slate-900/50 border border-slate-800 rounded-xl text-slate-400 text-sm">
+            No upcoming events published yet. Sign in to the portal to check internal announcements.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = events.map(ev => `
+        <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
+          <div>
+            <span class="text-xs text-indigo-400 font-medium">${ev.event_date || "Date TBA"}</span>
+            <h3 class="text-lg font-bold mt-1 mb-2">${ev.title}</h3>
+            <p class="text-sm text-slate-400 mb-4">${ev.description || ""}</p>
+          </div>
+          <a href="portal.html" class="text-sm font-semibold text-indigo-400 hover:text-indigo-300">
+            Register in Portal &rarr;
+          </a>
+        </div>
+      `).join("");
+    }
+
+    initHome();
+  </script>
+</body>
+</html>
