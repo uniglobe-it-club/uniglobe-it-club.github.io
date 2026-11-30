@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Portal | Uniglobe IT Club</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+  <!-- Top Bar -->
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white">U</a>
+        <div>
+          <span class="font-bold text-base block leading-none">Uniglobe IT Club Portal</span>
+          <span id="user-email-display" class="text-xs text-slate-400">Verifying session...</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span id="role-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+          ...
+        </span>
+        <button id="logout-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition cursor-pointer">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-6 py-10 space-y-10 flex-1">
+
+    <!-- Status Banner -->
+    <div id="status-toast" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm"></div>
+
+    <!-- Section 1: Member Profile & Club Registration -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8">
+      <h2 class="text-xl font-bold mb-1">Your College Profile &amp; Club Registration</h2>
+      <p class="text-slate-400 text-sm mb-6">Complete your details below to register for club activities and track your membership tier.</p>
+
+      <form id="profile-form" class="grid md:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Full Name</label>
+          <input type="text" id="full_name" required
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">College Email (Verified)</label>
+          <input type="email" id="email" disabled
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-950/50 border border-slate-800 text-slate-400 cursor-not-allowed" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Grade / Faculty / Department</label>
+          <input type="text" id="department" placeholder="e.g., Grade 12 Science / BBA / Staff"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Primary Tech Interest</label>
+          <select id="interest"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 focus:outline-none focus:border-indigo-500">
+            <option value="Web & App Development">Web &amp; App Development</option>
+            <option value="AI & Data Science">AI &amp; Data Science</option>
+            <option value="Cybersecurity & Networking">Cybersecurity &amp; Networking</option>
+            <option value="UI/UX & Graphic Design">UI/UX &amp; Graphic Design</option>
+            <option value="Event Management & Media">Event Management &amp; Media</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2 flex justify-end">
+          <button type="submit"
+            class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-sm text-white transition cursor-pointer">
+            Save Profile &amp; Register
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Section 2: Leadership & Admin Panel (Only rendered for BOD, President, Admin) -->
+    <section id="admin-panel" class="hidden bg-slate-900 border border-indigo-500/30 rounded-2xl p-6 md:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Leadership Console</span>
+          <h2 class="text-xl font-bold mt-1">Member Directory &amp; Role Management</h2>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-slate-800 text-slate-400 text-xs uppercase">
+            <tr>
+              <th class="py-3 px-4">Name</th>
+              <th class="py-3 px-4">Email</th>
+              <th class="py-3 px-4">Department</th>
+              <th class="py-3 px-4">Current Role</th>
+              <th id="role-action-header" class="py-3 px-4 hidden">Update Role</th>
+            </tr>
+          </thead>
+          <tbody id="members-table-body" class="divide-y divide-slate-800/60">
+            <tr>
+              <td colspan="5" class="py-6 text-center text-slate-400">Loading directory...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    let currentAuth = null;
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("status-toast");
+      toast.textContent = msg;
+      toast.className = `p-4 rounded-xl text-sm border ${
+        isError
+          ? "bg-rose-500/10 border-rose-500/30 text-rose-300"
+          : "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+      }`;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 4000);
+    }
+
+    async function initPortal() {
+      currentAuth = await getVerifiedProfile(true);
+      if (!currentAuth) return;
+
+      const { user, profile } = currentAuth;
+      const role = profile.role || "student";
+
+      document.getElementById("user-email-display").textContent = user.email;
+      document.getElementById("role-badge").textContent = role.replace("_", " ");
+
+      // Populate form
+      document.getElementById("full_name").value = profile.full_name || "";
+      document.getElementById("email").value = user.email;
+      if (profile.department) document.getElementById("department").value = profile.department;
+      if (profile.interest) document.getElementById("interest").value = profile.interest;
+
+      // Unlock Leadership Console for BOD, President, and Admin
+      if (hasMinRole(role, "bod")) {
+        document.getElementById("admin-panel").classList.remove("hidden");
+        await loadMembersDirectory(role);
+      }
+    }
+
+    // Save Profile Updates
+    document.getElementById("profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentAuth) return;
+
+      const updates = {
+        id: currentAuth.user.id,
+        email: currentAuth.user.email,
+        full_name: document.getElementById("full_name").value.trim(),
+        department: document.getElementById("department").value.trim(),
+        interest: document.getElementById("interest").value,
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await sb.from("profiles").upsert(updates);
+      if (error) {
+        showToast("Could not save profile: " + error.message, true);
+      } else {
+        showToast("Profile saved and registered successfully!");
+      }
+    });
+
+    // Load Member Directory for Leadership
+    async function loadMembersDirectory(viewerRole) {
+      const canEditRoles = hasMinRole(viewerRole, "president");
+      if (canEditRoles) {
+        document.getElementById("role-action-header").classList.remove("hidden");
+      }
+
+      const { data: members, error } = await sb
+        .from("profiles")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      const tbody = document.getElementById("members-table-body");
+      if (error || !members) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-rose-400">Unable to load directory (check RLS policies).</td></tr>`;
+        return;
+      }
+
+      const roles = ["student", "club_member", "staff", "bod", "president", "admin"];
+
+      tbody.innerHTML = members.map(m => `
+        <tr>
+          <td class="py-3 px-4 font-medium">${m.full_name || "—"}</td>
+          <td class="py-3 px-4 text-slate-400">${m.email}</td>
+          <td class="py-3 px-4 text-slate-400">${m.department || "—"}</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-indigo-300">
+              ${m.role}
+            </span>
+          </td>
+          ${canEditRoles ? `
+            <td class="py-3 px-4">
+              <select onchange="updateUserRole('${m.id}', this.value)"
+                class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200">
+                ${roles.map(r => `<option value="${r}" ${m.role === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+            </td>
+          ` : ""}
+        </tr>
+      `).join("");
+    }
+
+    // Update another member's role (President & Admin only, enforced by DB RLS)
+    window.updateUserRole = async function(targetUserId, newRole) {
+      const { error } = await sb
+        .from("profiles")
+        .update({ role: newRole })
+        .eq("id", targetUserId);
+
+      if (error) {
+        showToast("Role update blocked by security policy: " + error.message, true);
+      } else {
+        showToast(`Role updated to ${newRole}.`);
+      }
+    };
+
+    // Sign out
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      window.location.href = "index.html";
+    });
+
+    initPortal();
+  </script>
+</body>
+</html>
