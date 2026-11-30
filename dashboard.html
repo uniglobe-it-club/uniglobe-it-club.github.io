@@ -42,7 +42,7 @@
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
     }
 
-    .glass-card:hover {
+    .glass-card-hover:hover {
       transform: translateY(-4px);
       border-color: rgba(255, 255, 255, 0.18);
     }
@@ -62,7 +62,28 @@
       border-color: rgba(255, 255, 255, 0.22);
     }
 
-    /* Exact Scroll Reveal Choreography from index.html & login.html */
+    .obsidian-input {
+      background: rgba(10, 10, 13, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #f5f5f7;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .obsidian-input:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+    }
+
+    select.obsidian-input {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2386868b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2.1rem;
+    }
+
+    /* Exact Scroll Reveal Choreography */
     .scroll-reveal {
       opacity: 0;
       transform: translateY(28px) scale(0.985);
@@ -89,7 +110,6 @@
       animation: antigravityFloat 5.5s ease-in-out infinite;
     }
 
-    /* Top Scroll Completion Line */
     #scroll-progress {
       transform-origin: left;
       transform: scaleX(0);
@@ -117,15 +137,15 @@
       <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-[#86868b]">
         <a href="#overview" class="hover:text-white transition">Member Pass</a>
         <a href="#events" class="hover:text-white transition">Workshops &amp; RSVPs</a>
-        <a href="#resources" class="hover:text-white transition">Tracks &amp; Notices</a>
+        <a href="#resources" class="hover:text-white transition">Notices</a>
+        <a id="nav-leadership-link" href="#leadership-console" class="hidden text-[#76b900] hover:text-white transition">Leadership Console</a>
         <a href="index.html" class="hover:text-white transition">Official Web ↗</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <a id="leadership-shortcut" href="portal.html?edit=1#admin-panel"
-          class="hidden px-3 py-1.5 rounded-full bg-[#76b900]/15 hover:bg-[#76b900]/25 border border-[#76b900]/30 text-[11px] font-medium text-[#76b900] transition">
-          Leadership Console
-        </a>
+        <span id="header-role-badge" class="px-2.5 py-1 rounded-md text-[11px] font-medium uppercase tracking-widest bg-white/[0.06] text-zinc-300 border border-white/10">
+          ...
+        </span>
         <button id="logout-btn"
           class="px-4 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-200 transition cursor-pointer">
           Sign Out
@@ -136,8 +156,13 @@
 
   <main id="top" class="relative z-10 flex-1">
 
+    <!-- Status Toast -->
+    <div class="max-w-5xl mx-auto px-6 pt-6">
+      <div id="status-toast" class="hidden p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md"></div>
+    </div>
+
     <!-- 1. HERO MEMBER STAGE & DIGITAL CREDENTIAL -->
-    <section id="overview" class="max-w-5xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+    <section id="overview" class="max-w-5xl mx-auto px-6 pt-12 pb-20 md:pt-20 md:pb-28">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
 
         <!-- Left: Greeting & Actions -->
@@ -155,18 +180,22 @@
           </h1>
 
           <p class="scroll-reveal delay-2 text-sm sm:text-base text-[#86868b] max-w-lg leading-relaxed">
-            Your dedicated workspace for Uniglobe IT Club build labs, hackathon squad registrations, and track announcements.
+            Your dedicated workspace for Uniglobe IT Club build labs, hackathon squad registrations, and club governance.
           </p>
 
-          <div class="scroll-reveal delay-3 pt-1 flex flex-col sm:flex-row items-center gap-3.5">
+          <div class="scroll-reveal delay-3 pt-1 flex flex-wrap items-center gap-3.5">
             <a href="#events"
-              class="w-full sm:w-auto px-7 py-3 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black text-center transition-all shadow-[0_0_30px_rgba(255,255,255,0.16)]">
+              class="px-7 py-3 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black text-center transition-all shadow-[0_0_30px_rgba(255,255,255,0.16)]">
               Reserve Workshop Seats
             </a>
-            <a href="portal.html?edit=1"
-              class="w-full sm:w-auto px-7 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-medium text-sm text-zinc-200 text-center transition">
-              Edit Profile &amp; Track
+            <a id="hero-leadership-btn" href="#leadership-console"
+              class="hidden px-7 py-3 rounded-full bg-[#76b900]/15 hover:bg-[#76b900]/25 border border-[#76b900]/35 font-medium text-sm text-[#76b900] text-center transition">
+              Leadership Console ↓
             </a>
+            <button id="open-edit-modal-btn" type="button"
+              class="px-6 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-medium text-sm text-zinc-200 transition cursor-pointer">
+              Update Track
+            </button>
           </div>
         </div>
 
@@ -223,8 +252,7 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-5">
-        <!-- Event 1 -->
-        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between scroll-reveal">
+        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between scroll-reveal">
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
@@ -243,8 +271,7 @@
           </button>
         </div>
 
-        <!-- Event 2 -->
-        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between scroll-reveal delay-1">
+        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between scroll-reveal delay-1">
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30">
@@ -263,8 +290,7 @@
           </button>
         </div>
 
-        <!-- Event 3 -->
-        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between scroll-reveal delay-2">
+        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between scroll-reveal delay-2">
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
@@ -321,6 +347,44 @@
       </div>
     </section>
 
+    <!-- 4. LEADERSHIP CONSOLE (Visible ONLY to logged-in BOD, President & Admin) -->
+    <section id="leadership-console" class="hidden max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
+      <div class="glass-card rounded-3xl p-7 md:p-10 scroll-reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Leadership Console</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Member Directory &amp; Access Control</h2>
+            <p class="text-xs text-[#86868b] mt-1.5">
+              Executive roster view for BOD, President, and Admin accounts.
+            </p>
+          </div>
+          <span id="member-count-pill" class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs text-zinc-300 self-start sm:self-auto">
+            Syncing roster...
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="border-b border-white/[0.08] text-[#86868b] text-[11px] uppercase tracking-wider">
+              <tr>
+                <th class="py-3.5 px-4 font-medium">Member</th>
+                <th class="py-3.5 px-4 font-medium">Email</th>
+                <th class="py-3.5 px-4 font-medium">Grade / Role</th>
+                <th class="py-3.5 px-4 font-medium">Focus Track</th>
+                <th class="py-3.5 px-4 font-medium">Tier</th>
+                <th id="role-action-header" class="py-3.5 px-4 font-medium hidden">Assign Tier</th>
+              </tr>
+            </thead>
+            <tbody id="members-table-body" class="divide-y divide-white/[0.05]">
+              <tr>
+                <td colspan="6" class="py-8 text-center text-[#86868b] text-xs">Loading member directory...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Minimal Footer -->
@@ -336,9 +400,49 @@
     </div>
   </footer>
 
+  <!-- Lightweight Track / Cohort Update Modal (No portal redirect needed) -->
+  <div id="edit-track-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
+    <div class="w-full max-w-md rounded-3xl bg-[#0b0b0f] border border-white/[0.12] p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-semibold text-white">Update Cohort &amp; Track</h3>
+        <button id="close-edit-modal-btn" type="button" class="text-[#86868b] hover:text-white text-sm cursor-pointer">✕</button>
+      </div>
+      <form id="quick-edit-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Display Name</label>
+          <input type="text" id="edit-full-name" required class="obsidian-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Grade / Role</label>
+          <select id="edit-department" class="obsidian-input w-full px-3.5 py-2.5 rounded-xl text-sm cursor-pointer">
+            <option value="Grade 11">Grade 11</option>
+            <option value="Grade 12">Grade 12</option>
+            <option value="Staff / Faculty">Staff / Faculty</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Primary Focus Track</label>
+          <select id="edit-interest" class="obsidian-input w-full px-3.5 py-2.5 rounded-xl text-sm cursor-pointer">
+            <option value="Web & App Development">Web &amp; App Development</option>
+            <option value="AI & Data Science">AI &amp; Data Science</option>
+            <option value="Cybersecurity & Networking">Cybersecurity &amp; Networking</option>
+            <option value="UI/UX & Graphic Design">UI/UX &amp; Graphic Design</option>
+            <option value="Event Management & Media">Event Management &amp; Media</option>
+          </select>
+        </div>
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" id="cancel-edit-btn" class="px-4 py-2 rounded-full bg-white/[0.06] text-xs text-zinc-300 hover:bg-white/[0.1] cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-white text-black font-medium text-xs hover:bg-zinc-200 cursor-pointer">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="supabase-config.js"></script>
   <script>
-    // 1. Scroll Reveal Observer (Matches index.html & login.html)
+    let currentAuth = null;
+
+    // 1. Scroll Reveal Observer
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -357,7 +461,20 @@
       document.getElementById("scroll-progress").style.transform = `scaleX(${progress})`;
     }, { passive: true });
 
-    // 3. Interactive RSVP Toggle
+    // 3. Toast Helper
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("status-toast");
+      toast.textContent = msg;
+      toast.className = `p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md ${
+        isError
+          ? "bg-red-500/10 border-red-500/25 text-red-300"
+          : "bg-white/[0.05] border-white/15 text-zinc-200"
+      }`;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 4000);
+    }
+
+    // 4. Interactive RSVP Toggle
     function initRsvps(userId) {
       const storageKey = `uitc_rsvps_${userId}`;
       const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
@@ -384,13 +501,14 @@
       });
     }
 
-    // 4. Load Verified Member Profile
+    // 5. Load Verified Member Profile & Conditional Leadership Console
     async function initDashboard() {
-      const auth = await getVerifiedProfile(true);
-      if (!auth) return;
+      currentAuth = await getVerifiedProfile(true);
+      if (!currentAuth) return;
 
-      const { user, profile } = auth;
+      const { user, profile } = currentAuth;
 
+      // Only unregistered first-time users without a cohort go to portal.html
       if (!profile.department) {
         window.location.href = "portal.html";
         return;
@@ -405,14 +523,128 @@
       document.getElementById("pass-grade").textContent = profile.department;
       document.getElementById("pass-interest").textContent = profile.interest || "General Tech";
       document.getElementById("pass-role-badge").textContent = role.replace("_", " ");
+      document.getElementById("header-role-badge").textContent = role.replace("_", " ");
 
+      // Prefill quick-edit modal
+      document.getElementById("edit-full-name").value = displayName;
+      document.getElementById("edit-department").value = profile.department;
+      if (profile.interest) document.getElementById("edit-interest").value = profile.interest;
+
+      // Show Leadership Console ONLY to logged-in BOD, President, and Admin
       if (hasMinRole(role, "bod")) {
-        const shortcut = document.getElementById("leadership-shortcut");
-        shortcut.classList.remove("hidden");
+        const consoleSection = document.getElementById("leadership-console");
+        const navLink = document.getElementById("nav-leadership-link");
+        const heroBtn = document.getElementById("hero-leadership-btn");
+
+        consoleSection.classList.remove("hidden");
+        navLink.classList.remove("hidden");
+        heroBtn.classList.remove("hidden");
+        consoleSection.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
+
+        await loadMembersDirectory(role);
       }
 
       initRsvps(user.id);
     }
+
+    // 6. Leadership Directory Loader & Role Assignment
+    async function loadMembersDirectory(viewerRole) {
+      const canEditRoles = hasMinRole(viewerRole, "president");
+      if (canEditRoles) {
+        document.getElementById("role-action-header").classList.remove("hidden");
+      }
+
+      const { data: members, error } = await sb
+        .from("profiles")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      const tbody = document.getElementById("members-table-body");
+      const countPill = document.getElementById("member-count-pill");
+
+      if (error || !members) {
+        countPill.textContent = "RLS policy required";
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-red-400 text-xs">Unable to load directory (run the RLS policy SQL in Supabase).</td></tr>`;
+        return;
+      }
+
+      countPill.textContent = `${members.length} Registered Member${members.length === 1 ? "" : "s"}`;
+      const roles = ["student", "club_member", "staff", "bod", "president", "admin"];
+
+      tbody.innerHTML = members.map(m => `
+        <tr class="hover:bg-white/[0.02] transition-colors">
+          <td class="py-3.5 px-4 font-medium text-white">${m.full_name || "—"}</td>
+          <td class="py-3.5 px-4 text-[#86868b] text-xs">${m.email}</td>
+          <td class="py-3.5 px-4 text-zinc-300 text-xs">${m.department || "—"}</td>
+          <td class="py-3.5 px-4 text-[#86868b] text-xs">${m.interest || "—"}</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.06] text-zinc-300 border border-white/10">
+              ${m.role}
+            </span>
+          </td>
+          ${canEditRoles ? `
+            <td class="py-3.5 px-4">
+              <select onchange="updateUserRole('${m.id}', this.value)"
+                class="obsidian-input rounded-lg px-2.5 py-1 text-xs text-zinc-200 cursor-pointer">
+                ${roles.map(r => `<option value="${r}" ${m.role === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+            </td>
+          ` : ""}
+        </tr>
+      `).join("");
+    }
+
+    window.updateUserRole = async function(targetUserId, newRole) {
+      const { error } = await sb
+        .from("profiles")
+        .update({ role: newRole })
+        .eq("id", targetUserId);
+
+      if (error) {
+        showToast("Role update blocked by security policy: " + error.message, true);
+      } else {
+        showToast(`Member tier updated to ${newRole}.`);
+      }
+    };
+
+    // 7. Quick-Edit Modal Handlers
+    const editModal = document.getElementById("edit-track-modal");
+    document.getElementById("open-edit-modal-btn").addEventListener("click", () => editModal.classList.remove("hidden"));
+    document.getElementById("close-edit-modal-btn").addEventListener("click", () => editModal.classList.add("hidden"));
+    document.getElementById("cancel-edit-btn").addEventListener("click", () => editModal.classList.add("hidden"));
+
+    document.getElementById("quick-edit-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentAuth) return;
+
+      const updatedName = document.getElementById("edit-full-name").value.trim();
+      const updatedDept = document.getElementById("edit-department").value;
+      const updatedInterest = document.getElementById("edit-interest").value;
+
+      const { error } = await sb.from("profiles").upsert({
+        id: currentAuth.user.id,
+        email: currentAuth.user.email,
+        full_name: updatedName,
+        department: updatedDept,
+        interest: updatedInterest,
+        user_type: updatedDept === "Staff / Faculty" ? "staff" : "student",
+        updated_at: new Date().toISOString()
+      });
+
+      editModal.classList.add("hidden");
+      if (error) {
+        showToast("Update failed: " + error.message, true);
+      } else {
+        document.getElementById("hero-user-name").textContent = updatedName;
+        document.getElementById("pass-name").textContent = updatedName;
+        document.getElementById("pass-grade").textContent = updatedDept;
+        document.getElementById("pass-interest").textContent = updatedInterest;
+        showToast("Member pass updated.");
+        if (hasMinRole(currentAuth.profile.role, "bod")) {
+          await loadMembersDirectory(currentAuth.profile.role);
+        }
+      }
+    });
 
     document.getElementById("logout-btn").addEventListener("click", async () => {
       await sb.auth.signOut();
