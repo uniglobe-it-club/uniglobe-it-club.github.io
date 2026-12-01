@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Website CMS — Uniglobe IT Club</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, sans-serif; background: #050507; color: #f5f5f7; }
+    .glass { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(20px); }
+    .field { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 0.75rem; padding: 0.65rem 0.85rem; font-size: 0.8125rem; color: #fff; outline: none; }
+    .field:focus { border-color: #76b900; }
+  </style>
+</head>
+<body class="min-h-screen p-5 sm:p-10">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-widest text-[#76b900]">No-Code Live Editor</p>
+        <h1 class="text-2xl font-semibold text-white mt-1">Uniglobe IT Club — Portal CMS</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="user-badge" class="text-xs text-zinc-400">Checking session...</span>
+        <a href="index.html" target="_blank" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-medium text-white">View Live Site ↗</a>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-[#76b900] text-black font-semibold text-xs shadow-2xl"></div>
+
+    <!-- SECTION 1: HERO, TRACKS & CONTACT TEXT -->
+    <section class="glass rounded-3xl p-6 sm:p-8 mt-8">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-lg font-semibold text-white">1. Homepage Text &amp; Core Tracks</h2>
+        <button id="save-settings-btn" type="button" class="px-5 py-2 rounded-full bg-white hover:bg-zinc-200 text-black font-semibold text-xs cursor-pointer">
+          Save Homepage Changes
+        </button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Campus Badge</label>
+          <input id="hero_badge" class="field" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Footer Location</label>
+          <input id="footer_location" class="field" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Hero Headline (Line 1)</label>
+          <input id="hero_title_1" class="field" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Hero Headline (Gradient Highlight)</label>
+          <input id="hero_title_highlight" class="field" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] text-zinc-400 mb-1">Hero Subtitle</label>
+          <textarea id="hero_subtitle" rows="2" class="field"></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Bottom CTA Title</label>
+          <input id="cta_title" class="field" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Bottom CTA Subtitle</label>
+          <input id="cta_subtitle" class="field" />
+        </div>
+      </div>
+
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-[#76b900] mt-6 mb-3">Core Division Cards</h3>
+      <div id="tracks-editor" class="grid md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- SECTION 2: BOARD OF DIRECTORS + PHOTO UPLOAD -->
+    <section class="glass rounded-3xl p-6 sm:p-8 mt-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-lg font-semibold text-white">2. Board of Directors &amp; Dossiers</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Upload portraits directly, edit quotes, projects (one per line), goals, skills (comma-separated), and experience.</p>
+        </div>
+        <button id="add-bod-btn" type="button" class="px-4 py-2 rounded-full bg-[#76b900] text-black font-semibold text-xs cursor-pointer">
+          + Add Executive
+        </button>
+      </div>
+
+      <div id="bod-editor-list" class="space-y-6"></div>
+    </section>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+
+    let currentTracks = [];
+
+    (async () => {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session?.user?.email?.endsWith("@uniglobecollege.edu.np")) {
+        window.location.href = "login.html";
+        return;
+      }
+      document.getElementById("user-badge").textContent = session.user.email;
+
+      // Load Site Settings
+      const { data: settings } = await sb.from("site_settings").select("*").eq("id", 1).single();
+      if (settings) {
+        ["hero_badge", "hero_title_1", "hero_title_highlight", "hero_subtitle", "cta_title", "cta_subtitle", "footer_location"].forEach(k => {
+          document.getElementById(k).value = settings[k] || "";
+        });
+        currentTracks = settings.tracks || [];
+        renderTracksEditor();
+      }
+
+      loadBodEditor();
+    })();
+
+    function renderTracksEditor() {
+      const wrap = document.getElementById("tracks-editor");
+      wrap.innerHTML = "";
+      currentTracks.forEach((t, i) => {
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-2.5";
+        box.innerHTML = `
+          <span class="text-[11px] font-semibold text-[#76b900]">Track 0${i + 1}</span>
+          <input data-idx="${i}" data-field="title" value="${t.title}" class="field track-input" placeholder="Title" />
+          <textarea data-idx="${i}" data-field="desc" rows="3" class="field track-input" placeholder="Description">${t.desc}</textarea>
+        `;
+        wrap.appendChild(box);
+      });
+    }
+
+    document.getElementById("save-settings-btn").onclick = async () => {
+      document.querySelectorAll(".track-input").forEach(el => {
+        currentTracks[el.dataset.idx][el.dataset.field] = el.value;
+      });
+
+      const payload = {
+        id: 1,
+        hero_badge: document.getElementById("hero_badge").value,
+        hero_title_1: document.getElementById("hero_title_1").value,
+        hero_title_highlight: document.getElementById("hero_title_highlight").value,
+        hero_subtitle: document.getElementById("hero_subtitle").value,
+        cta_title: document.getElementById("cta_title").value,
+        cta_subtitle: document.getElementById("cta_subtitle").value,
+        footer_location: document.getElementById("footer_location").value,
+        tracks: currentTracks,
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await sb.from("site_settings").upsert(payload);
+      showToast(error ? "Error: " + error.message : "Homepage updated live!");
+    };
+
+    async function loadBodEditor() {
+      const list = document.getElementById("bod-editor-list");
+      const { data: members } = await sb.from("bod_members").select("*").order("sort_order", { ascending: true });
+      list.innerHTML = "";
+
+      (members || []).forEach(m => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl bg-white/[0.03] border border-white/10 p-5";
+        card.innerHTML = `
+          <div class="grid md:grid-cols-4 gap-4">
+            <div class="flex flex-col items-center gap-2">
+              <img id="preview-${m.id}" src="${m.photo}" onerror="this.src='logo.png'" class="w-28 h-36 rounded-xl object-cover border border-white/15 bg-zinc-900" />
+              <label class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] text-white cursor-pointer">
+                Upload Portrait
+                <input type="file" accept="image/*" class="hidden" onchange="uploadBodPhoto('${m.id}', this.files[0])" />
+              </label>
+              <input id="photo-${m.id}" value="${m.photo}" class="field text-[11px]" placeholder="Photo URL" />
+            </div>
+
+            <div class="md:col-span-3 grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Full Name</label>
+                <input id="name-${m.id}" value="${m.name}" class="field" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] text-zinc-400 mb-1">Role</label>
+                  <input id="role-${m.id}" value="${m.role}" class="field" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-zinc-400 mb-1">Order #</label>
+                  <input id="order-${m.id}" type="number" value="${m.sort_order}" class="field" />
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] text-zinc-400 mb-1">Quote</label>
+                <input id="quote-${m.id}" value="${m.quote.replace(/"/g, '&quot;')}" class="field" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Projects (one per line)</label>
+                <textarea id="projects-${m.id}" rows="3" class="field">${(m.projects || []).join("\n")}</textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Goals</label>
+                <textarea id="goals-${m.id}" rows="3" class="field">${m.goals || ""}</textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Skills (comma-separated)</label>
+                <input id="skills-${m.id}" value="${(m.skills || []).join(", ")}" class="field" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Experience</label>
+                <input id="exp-${m.id}" value="${(m.experience || "").replace(/"/g, '&quot;')}" class="field" />
+              </div>
+              <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+                <button type="button" onclick="deleteBod('${m.id}')" class="px-4 py-1.5 rounded-full bg-red-500/15 text-red-400 text-xs cursor-pointer">Delete</button>
+                <button type="button" onclick="saveBod('${m.id}')" class="px-5 py-1.5 rounded-full bg-[#76b900] text-black font-semibold text-xs cursor-pointer">Save Member</button>
+              </div>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    window.uploadBodPhoto = async (id, file) => {
+      if (!file) return;
+      const ext = file.name.split(".").pop();
+      const path = `bod/${id}-${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from("site-assets").upload(path, file, { upsert: true });
+      if (error) return showToast("Upload failed: " + error.message);
+      const { data } = sb.storage.from("site-assets").getPublicUrl(path);
+      document.getElementById(`photo-${id}`).value = data.publicUrl;
+      document.getElementById(`preview-${id}`).src = data.publicUrl;
+      showToast("Photo uploaded! Click Save Member.");
+    };
+
+    window.saveBod = async (id) => {
+      const payload = {
+        name: document.getElementById(`name-${id}`).value,
+        role: document.getElementById(`role-${id}`).value,
+        sort_order: Number(document.getElementById(`order-${id}`).value) || 1,
+        photo: document.getElementById(`photo-${id}`).value,
+        quote: document.getElementById(`quote-${id}`).value,
+        projects: document.getElementById(`projects-${id}`).value.split("\n").map(s => s.trim()).filter(Boolean),
+        goals: document.getElementById(`goals-${id}`).value,
+        skills: document.getElementById(`skills-${id}`).value.split(",").map(s => s.trim()).filter(Boolean),
+        experience: document.getElementById(`exp-${id}`).value,
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await sb.from("bod_members").update(payload).eq("id", id);
+      showToast(error ? "Error: " + error.message : "Executive saved live!");
+    };
+
+    window.deleteBod = async (id) => {
+      if (!confirm("Remove this executive card?")) return;
+      await sb.from("bod_members").delete().eq("id", id);
+      loadBodEditor();
+      showToast("Removed.");
+    };
+
+    document.getElementById("add-bod-btn").onclick = async () => {
+      await sb.from("bod_members").insert({
+        sort_order: 5,
+        role: "Executive Member",
+        name: "New Member",
+        photo: "logo.png",
+        quote: "Building the future at Uniglobe.",
+        projects: ["Campus Project"],
+        goals: "Innovate and collaborate.",
+        skills: ["Leadership", "Tech"],
+        experience: "Uniglobe IT Club Executive."
+      });
+      loadBodEditor();
+      showToast("New card added!");
+    };
+  </script>
+</body>
+</html>
