@@ -136,7 +136,8 @@
 
       <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-[#86868b]">
         <a href="#overview" class="hover:text-white transition">Member Pass</a>
-        <a href="#events" class="hover:text-white transition">Workshops &amp; RSVPs</a>
+        <a href="#events" class="hover:text-white transition">Events &amp; Workshops</a>
+        <a href="events.html" class="hover:text-white transition">Events Hub ↗</a>
         <a href="#inquiries" class="hover:text-white transition">Volunteer / Help</a>
         <a href="#resources" class="hover:text-white transition">Notices</a>
         <a id="nav-leadership-link" href="#leadership-console" class="hidden text-[#76b900] hover:text-white transition">Leadership Console</a>
@@ -254,7 +255,7 @@
 
       <div id="events-loading" class="rounded-2xl border border-white/10 p-6 text-sm text-[#86868b]">Loading upcoming events...</div>
       <div id="event-cards" class="hidden grid md:grid-cols-3 gap-5"></div>
-      <p id="events-empty" class="hidden rounded-2xl border border-white/10 p-6 text-sm text-[#86868b]">There are no open events right now. Check back soon.</p>
+      <p id="events-empty" class="hidden rounded-2xl border border-white/10 p-6 text-sm text-[#86868b]">There are no events to display right now. Check back soon.</p>
     </section>
 
     <section id="inquiries" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
@@ -506,7 +507,7 @@
     }
 
     // 4. Live event schedule and seat availability
-    let openEvents = [];
+    let hubEvents = [];
     const registeredEventIds = new Set();
     const registrationModal = document.getElementById("event-registration-modal");
 
@@ -529,7 +530,7 @@
       empty.classList.add("hidden");
 
       const [{ data: events, error: eventsError }, { data: countRows, error: countsError }, { data: registrations, error: registrationsError }] = await Promise.all([
-        sb.from("club_events").select("*").eq("is_open", true).order("event_date", { ascending: true }),
+        sb.from("club_events").select("*").order("event_date", { ascending: true }),
         sb.rpc("get_event_registration_counts"),
         sb.from("event_registrations").select("event_id")
       ]);
@@ -539,18 +540,18 @@
         return;
       }
 
-      openEvents = events || [];
+      hubEvents = events || [];
       registeredEventIds.clear();
       (registrations || []).forEach((registration) => registeredEventIds.add(registration.event_id));
       const counts = new Map((countRows || []).map((item) => [item.event_id, Number(item.registered_count)]));
       loading.classList.add("hidden");
-      if (!openEvents.length) {
+      if (!hubEvents.length) {
         empty.classList.remove("hidden");
         return;
       }
 
       cards.replaceChildren();
-      openEvents.forEach((event, index) => {
+      hubEvents.forEach((event, index) => {
         const count = counts.get(event.id) || 0;
         const remaining = event.max_seats == null ? null : Math.max(0, event.max_seats - count);
         const alreadyRegistered = registeredEventIds.has(event.id);
@@ -561,12 +562,19 @@
         const meta = document.createElement("div");
         meta.className = "flex flex-wrap items-center justify-between gap-2 mb-5";
         const category = document.createElement("span");
-        category.className = "px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30";
+        category.className = "px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10";
         category.textContent = event.category;
+        const status = document.createElement("span");
+        status.className = event.is_open
+          ? "rounded-full border border-[#76b900]/45 bg-[#76b900]/15 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#a6e34a]"
+          : "rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-semibold tracking-wider text-zinc-400";
+        status.textContent = event.is_open ? "LIVE NOW" : "COMING SOON";
         const seats = document.createElement("span");
         seats.className = "text-[11px] text-[#86868b]";
-        seats.textContent = remaining == null ? "Unlimited seats" : `${remaining} seat${remaining === 1 ? "" : "s"} remaining`;
-        meta.append(category, seats);
+        seats.textContent = event.is_open
+          ? (remaining == null ? "Unlimited seats" : `${remaining} seat${remaining === 1 ? "" : "s"} remaining`)
+          : "Registration opens soon";
+        meta.append(category, status, seats);
         const title = document.createElement("h3");
         title.className = "text-base font-semibold text-white";
         title.textContent = event.title;
@@ -575,10 +583,106 @@
         details.textContent = `${event.event_date} · ${event.venue}${event.is_team_event ? " · Team event" : ""}`;
         body.append(meta, title, details);
 
+        const breakdown = document.createElement("details");
+        breakdown.className = "mt-5 border-t border-white/[0.08] pt-4";
+        const summary = document.createElement("summary");
+        summary.className = "cursor-pointer text-xs font-medium text-zinc-200";
+        summary.textContent = event.is_open ? "View objective, rules & details" : "Registration Opens Soon — View Rules & Past Winners";
+        breakdown.appendChild(summary);
+        const content = document.createElement("div");
+        content.className = "mt-4 space-y-4";
+        const objective = document.createElement("section");
+        const objectiveHeading = document.createElement("h4");
+        objectiveHeading.className = "mb-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]";
+        objectiveHeading.textContent = "Objective";
+        const objectiveText = document.createElement("p");
+        objectiveText.className = "text-xs leading-relaxed text-zinc-300";
+        objectiveText.textContent = event.objective || "Details will be announced soon.";
+        objective.append(objectiveHeading, objectiveText);
+        content.appendChild(objective);
+
+        const rulesSection = document.createElement("section");
+        const rulesHeading = document.createElement("h4");
+        rulesHeading.className = "mb-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]";
+        rulesHeading.textContent = "Rules & Regulations";
+        const rulesList = document.createElement("ul");
+        rulesList.className = "space-y-1.5 text-xs leading-relaxed text-zinc-300";
+        (event.rules || []).forEach((rule) => {
+          const item = document.createElement("li");
+          item.className = "flex gap-2";
+          const marker = document.createElement("span");
+          marker.className = "text-[#76b900]";
+          marker.textContent = "•";
+          const text = document.createElement("span");
+          text.textContent = rule;
+          item.append(marker, text);
+          rulesList.appendChild(item);
+        });
+        if (!event.rules?.length) {
+          const empty = document.createElement("li");
+          empty.className = "text-[#86868b]";
+          empty.textContent = "Rules will be published soon.";
+          rulesList.appendChild(empty);
+        }
+        rulesSection.append(rulesHeading, rulesList);
+        content.appendChild(rulesSection);
+
+        if (event.workshop_topics?.length) {
+          const topicsSection = document.createElement("section");
+          const topicsHeading = document.createElement("h4");
+          topicsHeading.className = "mb-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]";
+          topicsHeading.textContent = "Workshop Topics";
+          const topics = document.createElement("div");
+          topics.className = "flex flex-wrap gap-1.5";
+          event.workshop_topics.forEach((topic) => {
+            const pill = document.createElement("span");
+            pill.className = "rounded-full border border-[#76b900]/25 bg-[#76b900]/[0.08] px-2.5 py-1 text-[10px] text-zinc-200";
+            pill.textContent = topic;
+            topics.appendChild(pill);
+          });
+          topicsSection.append(topicsHeading, topics);
+          content.appendChild(topicsSection);
+        }
+
+        const winnersSection = document.createElement("section");
+        const winnersHeading = document.createElement("h4");
+        winnersHeading.className = "mb-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]";
+        winnersHeading.textContent = "Previous Winners";
+        winnersSection.appendChild(winnersHeading);
+        if (event.previous_winners?.length) {
+          event.previous_winners.forEach((winner) => {
+            const badge = document.createElement("div");
+            badge.className = "mb-2 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3";
+            const year = document.createElement("p");
+            year.className = "text-[10px] font-semibold uppercase text-[#a6e34a]";
+            year.textContent = String(winner.year);
+            const team = document.createElement("p");
+            team.className = "mt-1 text-xs font-semibold text-white";
+            team.textContent = winner.team;
+            const project = document.createElement("p");
+            project.className = "mt-1 text-[11px] text-[#86868b]";
+            project.textContent = winner.project;
+            badge.append(year, team, project);
+            winnersSection.appendChild(badge);
+          });
+        } else {
+          const empty = document.createElement("p");
+          empty.className = "text-xs text-[#86868b]";
+          empty.textContent = "Past winners will be celebrated here.";
+          winnersSection.appendChild(empty);
+        }
+        content.appendChild(winnersSection);
+        breakdown.appendChild(content);
+        body.appendChild(breakdown);
+
         const button = document.createElement("button");
         button.type = "button";
         button.className = "mt-7 w-full py-2.5 px-4 rounded-full font-medium text-xs transition";
-        if (alreadyRegistered) {
+        if (!event.is_open) {
+          button.disabled = true;
+          button.textContent = "Registration Opens Soon";
+          button.className += " bg-white/[0.05] text-[#86868b] cursor-not-allowed";
+        } else if (alreadyRegistered) {
           button.disabled = true;
           button.textContent = "✓ Registered";
           button.className += " bg-[#76b900]/20 border border-[#76b900]/40 text-[#76b900] cursor-not-allowed";

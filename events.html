@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Uniglobe IT Club events, workshops, competitions, rules, and past winners." />
+  <title>Events Hub — Uniglobe IT Club</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #050507 !important;
+      color: #f5f5f7 !important;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .ambient-canvas {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(255, 255, 255, 0.085), transparent 70%),
+        radial-gradient(circle at 85% 22%, rgba(118, 185, 0, 0.05), transparent 45%),
+        radial-gradient(circle at 15% 65%, rgba(255, 255, 255, 0.03), transparent 50%);
+    }
+
+    .micro-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, black 30%, transparent 100%);
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+    }
+
+    .obsidian-input {
+      background: rgba(10, 10, 13, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #f5f5f7;
+    }
+
+    .obsidian-input:focus {
+      outline: none;
+      border-color: rgba(118, 185, 0, 0.65);
+      box-shadow: 0 0 0 3px rgba(118, 185, 0, 0.12);
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scroll-reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+    #scroll-progress { transform-origin: left; transform: scaleX(0); }
+
+    .live-badge {
+      box-shadow: 0 0 18px rgba(118, 185, 0, 0.24);
+      animation: liveGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes liveGlow {
+      50% { box-shadow: 0 0 26px rgba(118, 185, 0, 0.42); }
+    }
+
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .details-chevron { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .scroll-reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-[#050507] text-[#f5f5f7] ambient-canvas min-h-screen flex flex-col selection:bg-white selection:text-black">
+  <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
+  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-zinc-400 via-white to-[#76b900] z-50"></div>
+
+  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-6 min-h-16 flex flex-wrap items-center justify-between gap-3 py-3">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm transition group-hover:scale-105">
+          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
+        </div>
+        <span class="font-semibold text-sm tracking-tight text-white">Uniglobe IT Club</span>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-6 text-xs font-medium text-[#86868b]" aria-label="Main navigation">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="events.html" aria-current="page" class="text-[#76b900]">Events</a>
+        <a id="member-link" href="login.html" class="hover:text-white transition">Member Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1">
+    <section class="max-w-6xl mx-auto px-6 pt-16 pb-10 md:pt-24">
+      <div class="max-w-3xl scroll-reveal">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-3">Uniglobe IT Club</p>
+        <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight text-white leading-[1.05]">Events that turn ideas into impact.</h1>
+        <p class="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#86868b]">
+          Explore our flagship competitions and hands-on workshops. Open any event for its objective, guidelines, topics, and hall of fame.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-6 pb-24">
+      <div id="events-status" role="status" class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm text-[#86868b]">Loading the events hub...</div>
+      <div id="events-grid" class="hidden grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/[0.08] py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868b]">
+      <span>Uniglobe IT Club &middot; Kamaladi, Kathmandu</span>
+      <a href="index.html" class="hover:text-white transition">← Return to Official Web</a>
+    </div>
+  </footer>
+
+  <div id="registration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl p-4" role="dialog" aria-modal="true" aria-labelledby="registration-title">
+    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl border border-white/[0.12] bg-[#0b0b0f] p-6 shadow-2xl sm:p-8">
+      <div class="mb-5 flex items-center justify-between gap-4">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#76b900]">Event Registration</p>
+          <h2 id="registration-title" class="mt-1 text-lg font-semibold text-white"></h2>
+        </div>
+        <button id="close-registration" type="button" class="text-sm text-[#86868b] hover:text-white" aria-label="Close registration">✕</button>
+      </div>
+      <form id="registration-form" class="grid sm:grid-cols-2 gap-3">
+        <input id="registration-event-id" type="hidden" />
+        <label class="text-xs text-zinc-400">Full name
+          <input id="registration-name" required maxlength="120" autocomplete="name" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label class="text-xs text-zinc-400">College email
+          <input id="registration-email" type="email" readonly class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm opacity-70" />
+        </label>
+        <label class="text-xs text-zinc-400">Phone
+          <input id="registration-phone" required maxlength="40" autocomplete="tel" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label class="text-xs text-zinc-400">Grade
+          <select id="registration-grade" required class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm">
+            <option value="">Select grade</option><option>Grade 11</option><option>Grade 12</option>
+          </select>
+        </label>
+        <label class="text-xs text-zinc-400">Stream
+          <input id="registration-stream" maxlength="80" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label class="text-xs text-zinc-400">Class timing
+          <input id="registration-class-timing" maxlength="80" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label class="text-xs text-zinc-400">Section
+          <input id="registration-section" maxlength="40" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label id="registration-team-wrap" class="hidden text-xs text-zinc-400">Team name
+          <input id="registration-team" maxlength="120" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label class="sm:col-span-2 text-xs text-zinc-400">Additional notes (optional)
+          <textarea id="registration-notes" maxlength="1000" rows="2" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm"></textarea>
+        </label>
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-registration" class="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300">Cancel</button>
+          <button id="submit-registration" type="submit" class="rounded-full bg-[#76b900] px-5 py-2 text-xs font-semibold text-black">Confirm Registration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl border border-white/15 bg-[#0b0b0f] px-5 py-3 text-xs text-white shadow-2xl" role="status" aria-live="polite"></div>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("is-visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".scroll-reveal").forEach((element) => revealObserver.observe(element));
+
+    window.addEventListener("scroll", () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById("scroll-progress").style.transform = `scaleX(${maxScroll > 0 ? window.scrollY / maxScroll : 0})`;
+    }, { passive: true });
+
+    const eventRows = [];
+    const eventCounts = new Map();
+    const userRegistrations = new Set();
+    const registrationModal = document.getElementById("registration-modal");
+    let signedInUser = null;
+    let signedInProfile = null;
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.toggle("text-red-300", isError);
+      toast.classList.remove("hidden");
+      window.setTimeout(() => toast.classList.add("hidden"), 4000);
+    }
+
+    function appendText(parent, tag, className, value) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = value == null || value === "" ? "—" : String(value);
+      parent.appendChild(element);
+      return element;
+    }
+
+    function appendList(container, values, emptyText) {
+      if (!values?.length) {
+        appendText(container, "p", "text-xs text-[#86868b]", emptyText);
+        return;
+      }
+      const list = document.createElement("ul");
+      list.className = "space-y-2 text-xs leading-relaxed text-zinc-300";
+      values.forEach((value) => appendText(list, "li", "flex gap-2 before:content-['•'] before:text-[#76b900]", value));
+      container.appendChild(list);
+    }
+
+    function renderEvent(event, index) {
+      const count = eventCounts.get(event.id) || 0;
+      const remaining = event.max_seats == null ? null : Math.max(0, Number(event.max_seats) - count);
+      const isRegistered = userRegistrations.has(event.id);
+      const isFull = remaining === 0;
+      const card = document.createElement("article");
+      card.id = `event-${event.slug}`;
+      card.dataset.slug = event.slug;
+      card.className = `glass-card rounded-3xl p-6 sm:p-7 scroll-reveal ${index ? `delay-${Math.min(index, 3)}` : ""}`;
+      if (event.is_open) card.classList.add("border-[#76b900]/20");
+
+      const top = document.createElement("div");
+      top.className = "flex flex-wrap items-center justify-between gap-2";
+      const category = appendText(top, "span", "rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-300", event.category);
+      category.setAttribute("aria-label", `Category: ${event.category}`);
+      const badge = appendText(top, "span",
+        event.is_open
+          ? "live-badge rounded-full border border-[#76b900]/45 bg-[#76b900]/15 px-3 py-1 text-[10px] font-bold tracking-wider text-[#a6e34a]"
+          : "rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold tracking-wider text-zinc-400",
+        event.is_open ? "LIVE NOW" : "COMING SOON");
+      badge.setAttribute("aria-label", event.is_open ? "Registration is live" : "Registration coming soon");
+
+      const title = appendText(card, "h2", "mt-5 text-xl font-semibold tracking-tight text-white", event.title);
+      title.id = `title-${event.slug}`;
+      appendText(card, "p", "mt-2 text-xs leading-relaxed text-[#86868b]", `${event.event_date} · ${event.venue}${event.is_team_event ? " · Team event" : ""}`);
+      const seatText = remaining == null ? `${count} registered · Unlimited seats` : `${remaining} seat${remaining === 1 ? "" : "s"} remaining`;
+      appendText(card, "p", "mt-3 text-xs font-medium text-[#76b900]", event.is_open ? seatText : "Registration opens soon");
+
+      const details = document.createElement("details");
+      details.className = "mt-5 border-t border-white/[0.08] pt-4";
+      details.id = `details-${event.slug}`;
+      const summary = document.createElement("summary");
+      summary.className = "flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-medium text-zinc-200 outline-none focus-visible:ring-2 focus-visible:ring-[#76b900]";
+      summary.setAttribute("aria-controls", `breakdown-${event.slug}`);
+      summary.append(document.createTextNode(event.is_open ? "View full event breakdown" : "Registration Opens Soon — View Rules & Past Winners"));
+      const chevron = appendText(summary, "span", "details-chevron transition-transform", "⌄");
+      chevron.setAttribute("aria-hidden", "true");
+      details.appendChild(summary);
+
+      const breakdown = document.createElement("div");
+      breakdown.id = `breakdown-${event.slug}`;
+      breakdown.className = "mt-5 space-y-5";
+      const objectiveSection = document.createElement("section");
+      appendText(objectiveSection, "h3", "mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]", "Objective");
+      appendText(objectiveSection, "p", "text-xs leading-relaxed text-zinc-300", event.objective || "Details will be announced soon.");
+      breakdown.appendChild(objectiveSection);
+
+      const rulesSection = document.createElement("section");
+      appendText(rulesSection, "h3", "mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]", "Rules & Regulations");
+      appendList(rulesSection, event.rules, "Rules will be published soon.");
+      breakdown.appendChild(rulesSection);
+
+      if (event.workshop_topics?.length) {
+        const topicsSection = document.createElement("section");
+        appendText(topicsSection, "h3", "mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]", "Workshop Topics");
+        const topics = document.createElement("div");
+        topics.className = "flex flex-wrap gap-2";
+        event.workshop_topics.forEach((topic) => appendText(topics, "span", "rounded-full border border-[#76b900]/25 bg-[#76b900]/[0.08] px-3 py-1 text-[10px] text-zinc-200", topic));
+        topicsSection.appendChild(topics);
+        breakdown.appendChild(topicsSection);
+      }
+
+      const winnersSection = document.createElement("section");
+      appendText(winnersSection, "h3", "mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]", "Previous Winners · Hall of Fame");
+      if (event.previous_winners?.length) {
+        const winners = document.createElement("div");
+        winners.className = "grid gap-2";
+        event.previous_winners.forEach((winner) => {
+          const badgeRow = document.createElement("div");
+          badgeRow.className = "rounded-xl border border-white/[0.08] bg-white/[0.03] p-3";
+          appendText(badgeRow, "p", "text-[10px] font-semibold uppercase tracking-wider text-[#a6e34a]", String(winner.year));
+          appendText(badgeRow, "p", "mt-1 text-xs font-semibold text-white", winner.team);
+          appendText(badgeRow, "p", "mt-1 text-[11px] text-[#86868b]", winner.project);
+          winners.appendChild(badgeRow);
+        });
+        winnersSection.appendChild(winners);
+      } else {
+        appendText(winnersSection, "p", "text-xs text-[#86868b]", "Past winners will be celebrated here.");
+      }
+      breakdown.appendChild(winnersSection);
+      details.appendChild(breakdown);
+
+      const actions = document.createElement("div");
+      actions.className = "mt-5 flex flex-wrap items-center gap-3";
+      const register = document.createElement("button");
+      register.type = "button";
+      register.className = "rounded-full px-5 py-2.5 text-xs font-semibold transition";
+      if (!event.is_open) {
+        register.disabled = true;
+        register.textContent = "Registration Opens Soon";
+        register.className += " cursor-not-allowed border border-white/10 bg-white/[0.04] text-zinc-500";
+      } else if (isFull) {
+        register.disabled = true;
+        register.textContent = "Event Full";
+        register.className += " cursor-not-allowed border border-white/10 bg-white/[0.04] text-zinc-500";
+      } else if (isRegistered) {
+        register.disabled = true;
+        register.textContent = "✓ Registered";
+        register.className += " cursor-not-allowed border border-[#76b900]/40 bg-[#76b900]/15 text-[#a6e34a]";
+      } else {
+        register.textContent = "Register Now";
+        register.className += " bg-[#76b900] text-black shadow-[0_0_22px_rgba(118,185,0,0.2)] hover:bg-[#8ad000]";
+        register.addEventListener("click", () => beginRegistration(event));
+      }
+      actions.appendChild(register);
+      if (remaining !== null) appendText(actions, "span", "text-[11px] text-[#86868b]", `${count} / ${event.max_seats} seats filled`);
+      card.append(top, details, actions);
+      revealObserver.observe(card);
+      return card;
+    }
+
+    function renderEvents() {
+      const grid = document.getElementById("events-grid");
+      grid.replaceChildren();
+      eventRows.forEach((event, index) => grid.appendChild(renderEvent(event, index)));
+      grid.classList.remove("hidden");
+      document.getElementById("events-status").classList.add("hidden");
+
+      const slug = new URLSearchParams(window.location.search).get("event");
+      if (slug) {
+        const target = eventRows.find((event) => event.slug === slug);
+        if (target) {
+          const details = document.getElementById(`details-${target.slug}`);
+          details.open = true;
+          document.getElementById(`event-${target.slug}`).scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          showToast("That event could not be found.", true);
+        }
+      }
+    }
+
+    function beginRegistration(event) {
+      if (!event.is_open) return;
+      if (!signedInUser) {
+        const next = `events.html?event=${encodeURIComponent(event.slug)}`;
+        window.location.href = `login.html?next=${encodeURIComponent(next)}`;
+        return;
+      }
+      document.getElementById("registration-form").reset();
+      document.getElementById("registration-event-id").value = event.id;
+      document.getElementById("registration-title").textContent = event.title;
+      document.getElementById("registration-name").value = signedInProfile?.full_name || signedInUser.email.split("@")[0];
+      document.getElementById("registration-email").value = signedInUser.email;
+      document.getElementById("registration-grade").value = ["Grade 11", "Grade 12"].includes(signedInProfile?.department) ? signedInProfile.department : "";
+      document.getElementById("registration-team-wrap").classList.toggle("hidden", !event.is_team_event);
+      document.getElementById("registration-team").required = Boolean(event.is_team_event);
+      registrationModal.classList.remove("hidden");
+      document.getElementById("registration-name").focus();
+    }
+
+    function closeRegistration() {
+      registrationModal.classList.add("hidden");
+    }
+    document.getElementById("close-registration").addEventListener("click", closeRegistration);
+    document.getElementById("cancel-registration").addEventListener("click", closeRegistration);
+    registrationModal.addEventListener("click", (event) => {
+      if (event.target === registrationModal) closeRegistration();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !registrationModal.classList.contains("hidden")) closeRegistration();
+    });
+
+    document.getElementById("registration-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = document.getElementById("submit-registration");
+      button.disabled = true;
+      button.textContent = "Submitting...";
+      const { error } = await sb.rpc("register_for_club_event", {
+        p_event_id: document.getElementById("registration-event-id").value,
+        p_full_name: document.getElementById("registration-name").value.trim(),
+        p_phone: document.getElementById("registration-phone").value.trim(),
+        p_grade: document.getElementById("registration-grade").value,
+        p_stream: document.getElementById("registration-stream").value.trim(),
+        p_class_timing: document.getElementById("registration-class-timing").value.trim(),
+        p_section: document.getElementById("registration-section").value.trim(),
+        p_team_name: document.getElementById("registration-team").value.trim(),
+        p_extra_notes: document.getElementById("registration-notes").value.trim()
+      });
+      button.disabled = false;
+      button.textContent = "Confirm Registration";
+      if (error) {
+        showToast("Registration failed: " + error.message, true);
+        return;
+      }
+      const eventId = document.getElementById("registration-event-id").value;
+      userRegistrations.add(eventId);
+      closeRegistration();
+      showToast("Registration confirmed.");
+      await loadEvents();
+    });
+
+    async function loadEvents() {
+      const status = document.getElementById("events-status");
+      const [{ data: events, error: eventsError }, { data: counts, error: countsError }] = await Promise.all([
+        sb.from("club_events").select("id,slug,title,category,event_date,venue,max_seats,is_team_event,is_open,objective,rules,previous_winners,workshop_topics").order("title"),
+        sb.rpc("get_event_registration_counts")
+      ]);
+      if (eventsError || countsError) {
+        status.textContent = `Unable to load events: ${(eventsError || countsError).message}`;
+        status.classList.add("text-red-300");
+        return;
+      }
+      eventRows.splice(0, eventRows.length, ...(events || []));
+      eventCounts.clear();
+      (counts || []).forEach((row) => eventCounts.set(row.event_id, Number(row.registered_count)));
+      renderEvents();
+    }
+
+    async function initEventsHub() {
+      const memberLink = document.getElementById("member-link");
+      const { data: { session }, error } = await sb.auth.getSession();
+      if (error) showToast("Could not check sign-in status: " + error.message, true);
+      if (session?.user?.email?.toLowerCase().endsWith("@uniglobecollege.edu.np")) {
+        signedInUser = session.user;
+        memberLink.href = "dashboard.html";
+        memberLink.textContent = "Member Hub";
+        const { data: profile, error: profileError } = await sb.from("profiles").select("full_name,department").eq("id", session.user.id).maybeSingle();
+        if (profileError) showToast("Could not load member profile: " + profileError.message, true);
+        signedInProfile = profile || null;
+        const { data: registrations, error: registrationsError } = await sb.from("event_registrations").select("event_id");
+        if (registrationsError) showToast("Could not load your registrations: " + registrationsError.message, true);
+        (registrations || []).forEach((registration) => userRegistrations.add(registration.event_id));
+      }
+      await loadEvents();
+    }
+
+    initEventsHub();
+  </script>
+</body>
+</html>
