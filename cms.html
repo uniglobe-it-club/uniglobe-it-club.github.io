@@ -101,7 +101,7 @@
       <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <h2 class="text-lg font-semibold text-white">Events &amp; Workshops</h2>
-          <p class="mt-1 text-xs text-zinc-400">Create and manage the event schedule shown in the Member Hub.</p>
+          <p class="mt-1 text-xs text-zinc-400">Manage event pages, registration status, broadcasts, and photo galleries.</p>
         </div>
       </div>
       <form id="event-form" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
@@ -123,6 +123,9 @@
         <label class="text-[11px] text-zinc-400">Venue
           <input id="event-venue" class="field mt-1" required maxlength="160" />
         </label>
+        <label class="text-[11px] text-zinc-400">Live Stream URL (YouTube Live link or video ID / Twitch channel URL)
+          <input id="event-stream-url" class="field mt-1" type="text" maxlength="500" placeholder="YouTube video ID, https://youtube.com/live/... or https://twitch.tv/channel" />
+        </label>
         <label class="text-[11px] text-zinc-400">Maximum seats (blank = unlimited)
           <input id="event-max-seats" type="number" min="1" step="1" class="field mt-1" />
         </label>
@@ -141,6 +144,19 @@
         <label class="text-[11px] text-zinc-400 sm:col-span-2 lg:col-span-3">Previous winners (JSON array: year, team, project)
           <textarea id="event-previous-winners" class="field mt-1 font-mono text-xs" rows="5" placeholder='[{"year":2025,"team":"Team name","project":"Project name"}]'></textarea>
         </label>
+        <div id="event-photo-manager" class="hidden sm:col-span-2 lg:col-span-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold text-white">Photo Dump</p>
+              <p class="mt-1 text-[11px] text-zinc-400">Upload one or more images to the site-assets bucket. Changes are saved to this event immediately.</p>
+            </div>
+            <label class="cursor-pointer rounded-full bg-white/10 px-4 py-2 text-[11px] font-medium text-white hover:bg-white/15">
+              Upload images
+              <input id="event-photo-upload" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+          </div>
+          <div id="event-photo-list" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+        </div>
         <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap gap-2">
           <button id="event-submit" type="submit" class="rounded-full bg-[#76b900] px-5 py-2 text-xs font-semibold text-black">Create Event</button>
           <button id="event-cancel-edit" type="button" class="hidden rounded-full border border-white/15 px-5 py-2 text-xs text-zinc-200">Cancel Edit</button>
@@ -314,11 +330,14 @@
       document.getElementById("event-date").value = event.event_date || "";
       document.getElementById("event-venue").value = event.venue || "";
       document.getElementById("event-max-seats").value = event.max_seats ?? "";
+      document.getElementById("event-stream-url").value = event.stream_url || "";
       document.getElementById("event-team").checked = Boolean(event.is_team_event);
       document.getElementById("event-objective").value = event.objective || "";
       document.getElementById("event-rules").value = (event.rules || []).join("\n");
       document.getElementById("event-workshop-topics").value = (event.workshop_topics || []).join(", ");
       document.getElementById("event-previous-winners").value = JSON.stringify(event.previous_winners || [], null, 2);
+      document.getElementById("event-photo-manager").classList.remove("hidden");
+      renderEventPhotos(event);
       document.getElementById("event-submit").textContent = "Save Event";
       document.getElementById("event-cancel-edit").classList.remove("hidden");
       document.getElementById("event-title").focus();
@@ -327,6 +346,10 @@
     function resetEventForm() {
       document.getElementById("event-form").reset();
       document.getElementById("event-id").value = "";
+      document.getElementById("event-stream-url").value = "";
+      document.getElementById("event-photo-upload").value = "";
+      document.getElementById("event-photo-manager").classList.add("hidden");
+      document.getElementById("event-photo-list").replaceChildren();
       eventSlugEdited = false;
       document.getElementById("event-submit").textContent = "Create Event";
       document.getElementById("event-cancel-edit").classList.add("hidden");
@@ -358,12 +381,14 @@
         category: document.getElementById("event-category").value,
         event_date: document.getElementById("event-date").value.trim(),
         venue: document.getElementById("event-venue").value.trim(),
+        stream_url: document.getElementById("event-stream-url").value.trim() || null,
         max_seats: seats ? Number(seats) : null,
         is_team_event: document.getElementById("event-team").checked,
         objective: document.getElementById("event-objective").value.trim(),
         rules: document.getElementById("event-rules").value.split("\n").map((rule) => rule.trim()).filter(Boolean),
         workshop_topics: document.getElementById("event-workshop-topics").value.split(/[,\n]/).map((topic) => topic.trim()).filter(Boolean),
-        previous_winners: winners
+        previous_winners: winners,
+        photo_dump: id ? managedEvents.find((event) => event.id === id)?.photo_dump || [] : []
       };
       const { error } = id
         ? await sb.from("club_events").update(payload).eq("id", id)
@@ -376,6 +401,116 @@
       showToast(id ? "Event updated." : "Event created.");
       await loadManagedEvents();
       if (registrationsLoaded) await loadManagedRegistrations();
+    });
+
+    function renderEventPhotos(event) {
+      const list = document.getElementById("event-photo-list");
+      list.replaceChildren();
+      const photos = Array.isArray(event.photo_dump) ? event.photo_dump : [];
+      if (!photos.length) {
+        const empty = document.createElement("p");
+        empty.className = "text-xs text-zinc-500";
+        empty.textContent = "No photos uploaded yet.";
+        list.appendChild(empty);
+        return;
+      }
+      photos.forEach((url, index) => {
+        const item = document.createElement("div");
+        item.className = "relative overflow-hidden rounded-xl border border-white/10";
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = `${event.title} photo ${index + 1}`;
+        image.className = "h-28 w-full object-cover";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "absolute right-2 top-2 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-red-600";
+        remove.textContent = "Delete";
+        remove.setAttribute("aria-label", `Delete photo ${index + 1}`);
+        remove.addEventListener("click", () => deleteEventPhoto(event, url));
+        item.append(image, remove);
+        list.appendChild(item);
+      });
+    }
+
+    function eventPhotoObjectPath(publicUrl) {
+      try {
+        const url = new URL(publicUrl);
+        const marker = "/storage/v1/object/public/site-assets/";
+        const offset = url.pathname.indexOf(marker);
+        if (offset < 0) return null;
+        return decodeURIComponent(url.pathname.slice(offset + marker.length));
+      } catch {
+        return null;
+      }
+    }
+
+    async function deleteEventPhoto(event, publicUrl) {
+      if (!confirm("Delete this event photo?")) return;
+      const photos = (event.photo_dump || []).filter((url) => url !== publicUrl);
+      const { error } = await sb.from("club_events").update({ photo_dump: photos }).eq("id", event.id);
+      if (error) {
+        showToast("Could not remove photo: " + error.message);
+        return;
+      }
+      event.photo_dump = photos;
+      const managed = managedEvents.find((item) => item.id === event.id);
+      if (managed) managed.photo_dump = photos;
+      renderEventPhotos(event);
+      const objectPath = eventPhotoObjectPath(publicUrl);
+      if (objectPath?.startsWith(`events/${event.slug}/`)) {
+        const { error: storageError } = await sb.storage.from("site-assets").remove([objectPath]);
+        if (storageError) {
+          showToast("Photo removed from the event page, but storage cleanup failed: " + storageError.message);
+          return;
+        }
+      }
+      showToast("Event photo deleted.");
+    }
+
+    document.getElementById("event-photo-upload").addEventListener("change", async (inputEvent) => {
+      const files = Array.from(inputEvent.target.files || []);
+      const id = document.getElementById("event-id").value;
+      const event = managedEvents.find((item) => item.id === id);
+      if (!files.length) return;
+      if (!event) {
+        showToast("Save the event before uploading photos.");
+        inputEvent.target.value = "";
+        return;
+      }
+      const upload = inputEvent.target;
+      upload.disabled = true;
+      let completed = 0;
+      let failed = false;
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) {
+          showToast(`${file.name} is not an image.`);
+          failed = true;
+          continue;
+        }
+        const extension = file.name.match(/\.([a-z0-9]{1,8})$/i)?.[1]?.toLowerCase() || "jpg";
+        const path = `events/${event.slug}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+        const { error: uploadError } = await sb.storage.from("site-assets").upload(path, file, { upsert: false });
+        if (uploadError) {
+          showToast(`Upload failed for ${file.name}: ${uploadError.message}`);
+          failed = true;
+          continue;
+        }
+        const { data } = sb.storage.from("site-assets").getPublicUrl(path);
+        const photos = [...(event.photo_dump || []), data.publicUrl];
+        const { error: saveError } = await sb.from("club_events").update({ photo_dump: photos }).eq("id", event.id);
+        if (saveError) {
+          const { error: cleanupError } = await sb.storage.from("site-assets").remove([path]);
+          showToast(`Could not save ${file.name} to the event: ${saveError.message}${cleanupError ? ` Storage cleanup failed: ${cleanupError.message}` : ""}`);
+          failed = true;
+          continue;
+        }
+        event.photo_dump = photos;
+        renderEventPhotos(event);
+        completed += 1;
+      }
+      upload.disabled = false;
+      upload.value = "";
+      if (completed) showToast(`${completed} photo${completed === 1 ? "" : "s"} uploaded${failed ? "; some files failed." : "."}`);
     });
 
     async function toggleManagedEvent(event) {

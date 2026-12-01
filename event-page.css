@@ -1,0 +1,70 @@
+.event-page {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.event-panel {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+  box-shadow: 0 24px 70px -32px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+}
+
+.event-live-dot {
+  animation: event-live-pulse 1.8s ease-in-out infinite;
+}
+
+.event-live-badge {
+  animation: event-live-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes event-live-pulse {
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
+@keyframes event-live-glow {
+  50% { box-shadow: 0 0 24px rgba(239, 68, 68, 0.3); }
+}
+
+.event-stage-frame {
+  aspect-ratio: 16 / 9;
+  background: #08080b;
+}
+
+.event-stage-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.event-rule-list {
+  counter-reset: event-rule;
+}
+
+.event-rule-list li {
+  counter-increment: event-rule;
+}
+
+.event-rule-list li::before {
+  content: counter(event-rule, decimal-leading-zero);
+  flex: 0 0 2rem;
+  color: #a6e34a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding-top: 0.1rem;
+}
+
+.event-photo {
+  break-inside: avoid;
+}
+
+#event-lightbox[open] {
+  display: grid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-live-dot,
+  .event-live-badge {
+    animation: none;
+  }
+}

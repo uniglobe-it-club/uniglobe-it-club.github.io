@@ -557,7 +557,7 @@
         const alreadyRegistered = registeredEventIds.has(event.id);
         const full = remaining === 0;
         const card = document.createElement("article");
-        card.className = `glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between scroll-reveal ${index ? `delay-${Math.min(index, 3)}` : ""}`;
+        card.className = `glass-card glass-card-hover relative rounded-3xl p-7 flex flex-col justify-between scroll-reveal ${index ? `delay-${Math.min(index, 3)}` : ""}`;
         const body = document.createElement("div");
         const meta = document.createElement("div");
         meta.className = "flex flex-wrap items-center justify-between gap-2 mb-5";
@@ -584,7 +584,7 @@
         body.append(meta, title, details);
 
         const breakdown = document.createElement("details");
-        breakdown.className = "mt-5 border-t border-white/[0.08] pt-4";
+        breakdown.className = "hidden";
         const summary = document.createElement("summary");
         summary.className = "cursor-pointer text-xs font-medium text-zinc-200";
         summary.textContent = event.is_open ? "View objective, rules & details" : "Registration Opens Soon — View Rules & Past Winners";
@@ -677,7 +677,7 @@
 
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "mt-7 w-full py-2.5 px-4 rounded-full font-medium text-xs transition";
+        button.className = "relative z-20 mt-7 w-full py-2.5 px-4 rounded-full font-medium text-xs transition";
         if (!event.is_open) {
           button.disabled = true;
           button.textContent = "Registration Opens Soon";
@@ -695,7 +695,15 @@
           button.className += " bg-white hover:bg-zinc-200 text-black cursor-pointer";
           button.addEventListener("click", () => openRegistrationForm(event));
         }
-        card.append(body, button);
+        const pageSlug = ({
+          "esports-tournament": "esports",
+          "reel-making-competition": "reel-making"
+        })[event.slug] || event.slug;
+        const cardLink = document.createElement("a");
+        cardLink.href = `/${pageSlug}/`;
+        cardLink.className = "absolute inset-0 z-10 rounded-3xl";
+        cardLink.setAttribute("aria-label", `Open ${event.title} event page`);
+        card.append(body, button, cardLink);
         cards.appendChild(card);
         observer.observe(card);
       });
