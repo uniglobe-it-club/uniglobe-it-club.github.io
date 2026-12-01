@@ -47,7 +47,6 @@
       border-color: rgba(255, 255, 255, 0.18);
     }
 
-    /* GPU-accelerated Zoom-on-Hover Event Flashcards */
     .flashcard {
       position: relative;
       border-radius: 1.25rem;
@@ -69,18 +68,15 @@
       z-index: 10;
     }
 
-    .flashcard img,
-    .flashcard video {
+    .flashcard img, .flashcard video {
       transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
     }
 
-    .flashcard:hover img,
-    .flashcard:hover video {
+    .flashcard:hover img, .flashcard:hover video {
       transform: scale(1.08);
     }
 
-    /* Vertical Board of Directors Interactive Flashcards */
     .bod-card {
       position: relative;
       border-radius: 1.75rem;
@@ -112,47 +108,22 @@
       box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 28px rgba(118, 185, 0, 0.16);
     }
 
-    .bod-card:hover::after {
-      transform: translateX(120%);
-    }
+    .bod-card:hover::after { transform: translateX(120%); }
+    .bod-card:hover .bod-photo { transform: scale(1.07); }
+    .bod-photo { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
 
-    .bod-card:hover .bod-photo {
-      transform: scale(1.07);
-    }
-
-    .bod-photo {
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform;
-    }
-
-    /* Modal Pop-in Animation */
     @keyframes modalReveal {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
-    .modal-animate {
-      animation: modalReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .modal-animate { animation: modalReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     .scroll-reveal {
       opacity: 0;
       transform: translateY(28px) scale(0.985);
-      transition:
-        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    .scroll-reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    .scroll-reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
 
     .delay-1 { transition-delay: 0.08s; }
     .delay-2 { transition-delay: 0.16s; }
@@ -162,23 +133,13 @@
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
     }
-
-    .logo-float {
-      animation: antigravityFloat 5.5s ease-in-out infinite;
-    }
-
-    #scroll-progress {
-      transform-origin: left;
-      transform: scaleX(0);
-    }
+    .logo-float { animation: antigravityFloat 5.5s ease-in-out infinite; }
+    #scroll-progress { transform-origin: left; transform: scaleX(0); }
   </style>
 </head>
 <body class="bg-[#050507] text-[#f5f5f7] ambient-canvas min-h-screen flex flex-col selection:bg-white selection:text-black">
 
-  <!-- Subtle Grid Overlay -->
   <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
-
-  <!-- Top Scroll Completion Line -->
   <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-zinc-400 via-white to-[#76b900] z-50"></div>
 
   <!-- Minimal Frosted Top Navigation -->
@@ -215,17 +176,17 @@
 
       <div class="scroll-reveal delay-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-zinc-300 mb-6">
         <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
-        Uniglobe Secondary School / College &middot; Kathmandu
+        <span id="cms-hero-badge">Uniglobe Secondary School / College &middot; Kathmandu</span>
       </div>
 
       <h1 class="scroll-reveal delay-1 text-4xl sm:text-6xl font-semibold tracking-tight text-white leading-[1.06] max-w-3xl mx-auto">
-        Engineering the next wave of
-        <span class="text-transparent bg-clip-text bg-gradient-to-b from-zinc-100 to-zinc-500">
+        <span id="cms-hero-title-1">Engineering the next wave of</span>
+        <span id="cms-hero-title-highlight" class="text-transparent bg-clip-text bg-gradient-to-b from-zinc-100 to-zinc-500">
           student builders.
         </span>
       </h1>
 
-      <p class="scroll-reveal delay-2 mt-6 text-sm sm:text-base text-[#86868b] max-w-xl mx-auto leading-relaxed">
+      <p id="cms-hero-subtitle" class="scroll-reveal delay-2 mt-6 text-sm sm:text-base text-[#86868b] max-w-xl mx-auto leading-relaxed">
         The official technology collective of Uniglobe College. Hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons.
       </p>
 
@@ -248,31 +209,7 @@
         <h2 class="text-3xl font-semibold tracking-tight text-white">Built by students, for builders.</h2>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-5">
-        <div class="glass-card glass-card-hover rounded-3xl p-7 scroll-reveal">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-5">01</div>
-          <h3 class="text-base font-semibold text-white">Full-Stack &amp; App Systems</h3>
-          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
-            Production web architecture, modern JavaScript frameworks, Git workflows, and shipping real campus software.
-          </p>
-        </div>
-
-        <div class="glass-card glass-card-hover rounded-3xl p-7 scroll-reveal delay-1">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-[#76b900] mb-5">02</div>
-          <h3 class="text-base font-semibold text-white">Applied AI &amp; Cybersecurity</h3>
-          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
-            Practical Python automation, LLM integrations, capture-the-flag security drills, and network defense labs.
-          </p>
-        </div>
-
-        <div class="glass-card glass-card-hover rounded-3xl p-7 scroll-reveal delay-2">
-          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold text-white mb-5">03</div>
-          <h3 class="text-base font-semibold text-white">Hackathons &amp; Product Design</h3>
-          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
-            UI/UX prototyping, inter-college tech competitions, live broadcast production, and rapid team sprints.
-          </p>
-        </div>
-      </div>
+      <div id="cms-tracks-grid" class="grid md:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- 3. ZOOM-ON-HOVER FLASHCARDS GALLERY -->
@@ -290,10 +227,8 @@
         </div>
       </div>
 
-      <!-- High-FPS Zoom-on-Hover Flashcards Grid -->
       <div id="flashcard-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 scroll-reveal"></div>
 
-      <!-- Load More Button (shown automatically if > 12 items) -->
       <div id="gallery-toggle-wrap" class="hidden mt-9 text-center">
         <button id="gallery-toggle-btn" type="button"
           class="px-6 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-zinc-200 transition cursor-pointer">
@@ -302,7 +237,7 @@
       </div>
     </section>
 
-    <!-- 4. BOARD OF DIRECTORS (INTERACTIVE VERTICAL FLASHCARDS) -->
+    <!-- 4. BOARD OF DIRECTORS -->
     <section id="bod" class="max-w-6xl mx-auto px-6 py-24 border-t border-white/[0.06]">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 scroll-reveal">
         <div>
@@ -322,9 +257,9 @@
       <div class="glass-card rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 scroll-reveal">
         <div class="max-w-xl">
           <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Campus Access</p>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Ready to build with Uniglobe IT Club?</h2>
-          <p class="mt-2.5 text-xs sm:text-sm text-[#86868b] leading-relaxed">
-            Sign in using your <span class="text-zinc-200">@uniglobecollege.edu.np</span> Google Workspace account to claim your Digital Member Pass and reserve workshop seats.
+          <h2 id="cms-cta-title" class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Ready to build with Uniglobe IT Club?</h2>
+          <p id="cms-cta-subtitle" class="mt-2.5 text-xs sm:text-sm text-[#86868b] leading-relaxed">
+            Sign in using your @uniglobecollege.edu.np Google Workspace account to claim your Digital Member Pass and reserve workshop seats.
           </p>
         </div>
 
@@ -344,7 +279,7 @@
         <div class="w-5 h-5 rounded bg-white p-0.5 flex items-center justify-center">
           <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
         </div>
-        <span>Uniglobe IT Club &middot; Kamaladi, Kathmandu</span>
+        <span id="cms-footer-location">Uniglobe IT Club &middot; Kamaladi, Kathmandu</span>
       </div>
       <span>Exclusive to @uniglobecollege.edu.np</span>
     </div>
@@ -368,25 +303,20 @@
         <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900]">Executive Profile &middot; About Me</span>
         <button id="close-bod-modal" type="button" class="text-zinc-400 hover:text-white text-sm cursor-pointer">✕ Close</button>
       </div>
-
       <div id="bod-modal-body" class="p-6 sm:p-8"></div>
     </div>
   </div>
 
   <script src="supabase-config.js"></script>
   <script>
-    // 1. Scroll Reveal Observer
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-        }
+        if (entry.isIntersecting) entry.target.classList.add("is-visible");
       });
     }, { threshold: 0.12 });
 
     document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
 
-    // 2. Top Scroll Completion Line
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -394,7 +324,7 @@
       document.getElementById("scroll-progress").style.transform = `scaleX(${progress})`;
     }, { passive: true });
 
-    // 3. Session Check for Login Buttons
+    // Session Check
     (async () => {
       if (typeof sb === "undefined") return;
       const { data: { session } } = await sb.auth.getSession();
@@ -402,74 +332,31 @@
         ["nav-auth-btn", "hero-primary-btn", "bottom-login-btn"].forEach((id) => {
           const btn = document.getElementById(id);
           if (btn) {
-            btn.textContent = "Open Member Hub →";
+            btn.textContent = "Site Editor & Hub →";
             btn.href = "dashboard.html";
           }
         });
       }
     })();
 
-    // 4. Board of Directors Data & Interactive Vertical Flashcards
-    // Upload member portraits to /bod/ in your repo (e.g. bod/president.jpg) or update photo paths below
-    const BOD_MEMBERS = [
-      {
-        role: "President",
-        accent: true,
-        name: "Aarav Sharma",
-        photo: "bod/president.jpg",
-        quote: "Great student communities don't wait for permission—they ship real tools together.",
-        projects: [
-          "Uniglobe IT Club Official Portal & SSO Member Pass System",
-          "Inter-College Hackathon Management & Live Scoring Engine"
-        ],
-        goals: "Establish Uniglobe College as Kathmandu's premier student-led software and AI innovation hub.",
-        skills: ["System Architecture", "Full-Stack Web", "Product Strategy", "Team Leadership"],
-        experience: "2+ years leading campus developer workshops, organizing 500+ attendee tech fests, and mentoring junior builders."
-      },
-      {
-        role: "Vice President",
-        accent: false,
-        name: "Sneha Adhikari",
-        photo: "bod/vp.jpg",
-        quote: "Consistency turns curious beginners into confident engineers.",
-        projects: [
-          "8-Week Student Coding Bootcamp Curriculum",
-          "Campus Tech Talks & Alumni Mentorship Network"
-        ],
-        goals: "Bridge the gap between classroom computer science and hands-on industry workflows for every +2 and bachelor student.",
-        skills: ["Operations", "Python & Data", "Workshop Facilitation", "Community Growth"],
-        experience: "Coordinated 12+ technical bootcamps, esports tournaments, and cross-college partnerships across Kathmandu."
-      },
-      {
-        role: "Tech Lead",
-        accent: false,
-        name: "Rohan Gurung",
-        photo: "bod/tech.jpg",
-        quote: "Clean code, fast execution, and zero fear of breaking things in staging.",
-        projects: [
-          "Automated GitHub-to-Web Media Sync Engine",
-          "Campus CTF Cybersecurity Challenge Infrastructure"
-        ],
-        goals: "Lead open-source student engineering squads and deploy real utility apps used daily across Uniglobe.",
-        skills: ["JavaScript / TypeScript", "Supabase & APIs", "Cybersecurity / Linux", "AI Automation"],
-        experience: "Built full-stack web apps, competed in national Capture-The-Flag finals, and led Git & cloud engineering labs."
-      },
-      {
-        role: "Creative Lead",
-        accent: false,
-        name: "Prisha Maharjan",
-        photo: "bod/creative.jpg",
-        quote: "Design is how technology earns trust at first glance.",
-        projects: [
-          "Uniglobe IT Club Obsidian Design System & Brand Identity",
-          "Esports & Hackathon Stage Visuals and Broadcast Package"
-        ],
-        goals: "Elevate student engineering projects with studio-grade UI/UX design, motion graphics, and visual storytelling.",
-        skills: ["UI/UX Design", "Figma Prototyping", "Motion & Video Editing", "Brand Systems"],
-        experience: "Directed visual identity, UI/UX sprints, and live event media production for major inter-college tech events."
-      }
-    ];
+    // Render Tracks Helper
+    function renderTracks(tracks) {
+      const grid = document.getElementById("cms-tracks-grid");
+      grid.innerHTML = "";
+      tracks.forEach((t, idx) => {
+        const card = document.createElement("div");
+        card.className = `glass-card glass-card-hover rounded-3xl p-7 scroll-reveal ${idx > 0 ? `delay-${Math.min(idx, 3)}` : ""}`;
+        card.innerHTML = `
+          <div class="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-xs font-semibold ${t.accent ? "text-[#76b900]" : "text-white"} mb-5">${t.num || `0${idx + 1}`}</div>
+          <h3 class="text-base font-semibold text-white">${t.title}</h3>
+          <p class="mt-2 text-xs text-[#86868b] leading-relaxed">${t.desc}</p>
+        `;
+        grid.appendChild(card);
+        observer.observe(card);
+      });
+    }
 
+    // BOD Modal & Grid Helper
     const bodGrid = document.getElementById("bod-grid");
     const bodModal = document.getElementById("bod-modal");
     const bodModalBody = document.getElementById("bod-modal-body");
@@ -493,132 +380,129 @@
           <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
             <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900] mb-2">Projects</p>
             <ul class="space-y-1.5 text-xs text-zinc-300 leading-relaxed list-disc list-inside">
-              ${member.projects.map(p => `<li>${p}</li>`).join("")}
+              ${(member.projects || []).map(p => `<li>${p}</li>`).join("")}
             </ul>
           </div>
 
           <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
             <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900] mb-2">Goals</p>
-            <p class="text-xs text-zinc-300 leading-relaxed">${member.goals}</p>
+            <p class="text-xs text-zinc-300 leading-relaxed">${member.goals || ""}</p>
           </div>
 
           <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
             <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900] mb-2">Skills</p>
             <div class="flex flex-wrap gap-1.5 mt-1">
-              ${member.skills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] text-zinc-200">${s}</span>`).join("")}
+              ${(member.skills || []).map(s => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] text-zinc-200">${s}</span>`).join("")}
             </div>
           </div>
 
           <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4">
             <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900] mb-2">Experience</p>
-            <p class="text-xs text-zinc-300 leading-relaxed">${member.experience}</p>
+            <p class="text-xs text-zinc-300 leading-relaxed">${member.experience || ""}</p>
           </div>
         </div>
       `;
       bodModal.classList.remove("hidden");
     }
 
-    document.getElementById("close-bod-modal").onclick = () => {
-      bodModal.classList.add("hidden");
-    };
-
+    document.getElementById("close-bod-modal").onclick = () => bodModal.classList.add("hidden");
     bodModal.addEventListener("click", (e) => {
-      if (e.target.id === "bod-modal") {
-        bodModal.classList.add("hidden");
-      }
+      if (e.target.id === "bod-modal") bodModal.classList.add("hidden");
     });
 
-    BOD_MEMBERS.forEach((member, idx) => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = `bod-card group text-left flex flex-col cursor-pointer focus:outline-none scroll-reveal ${idx > 0 ? `delay-${Math.min(idx, 3)}` : ""}`;
-      card.innerHTML = `
-        <div class="relative w-full aspect-[3/4] overflow-hidden bg-zinc-900">
-          <img src="${member.photo}" onerror="this.onerror=null;this.src='logo.png';this.classList.remove('object-cover');this.classList.add('object-contain','p-8','bg-white');" alt="${member.name}" class="bod-photo w-full h-full object-cover pointer-events-none" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/35 to-transparent"></div>
+    function renderBodCards(members) {
+      bodGrid.innerHTML = "";
+      members.forEach((member, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `bod-card group text-left flex flex-col cursor-pointer focus:outline-none scroll-reveal ${idx > 0 ? `delay-${Math.min(idx, 3)}` : ""}`;
+        card.innerHTML = `
+          <div class="relative w-full aspect-[3/4] overflow-hidden bg-zinc-900">
+            <img src="${member.photo}" onerror="this.onerror=null;this.src='logo.png';this.classList.remove('object-cover');this.classList.add('object-contain','p-8','bg-white');" alt="${member.name}" class="bod-photo w-full h-full object-cover pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/35 to-transparent"></div>
 
-          <div class="absolute top-3.5 left-3.5">
-            <span class="px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider backdrop-blur-md ${member.accent ? "bg-[#76b900]/20 text-[#76b900] border border-[#76b900]/40" : "bg-black/65 text-zinc-200 border border-white/15"}">
-              ${member.role}
-            </span>
-          </div>
+            <div class="absolute top-3.5 left-3.5">
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider backdrop-blur-md ${member.accent ? "bg-[#76b900]/20 text-[#76b900] border border-[#76b900]/40" : "bg-black/65 text-zinc-200 border border-white/15"}">
+                ${member.role}
+              </span>
+            </div>
 
-          <div class="absolute bottom-4 left-5 right-5">
-            <h3 class="text-lg font-semibold text-white tracking-tight">${member.name}</h3>
-            <p class="mt-1.5 text-xs italic text-zinc-300 line-clamp-3 leading-relaxed">&ldquo;${member.quote}&rdquo;</p>
-            <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-medium text-[#76b900]">
-              <span>About Me</span>
-              <span class="transition-transform duration-300 group-hover:translate-x-1">Open Dossier →</span>
+            <div class="absolute bottom-4 left-5 right-5">
+              <h3 class="text-lg font-semibold text-white tracking-tight">${member.name}</h3>
+              <p class="mt-1.5 text-xs italic text-zinc-300 line-clamp-3 leading-relaxed">&ldquo;${member.quote}&rdquo;</p>
+              <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-medium text-[#76b900]">
+                <span>About Me</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">Open Dossier →</span>
+              </div>
             </div>
           </div>
-        </div>
-      `;
-      card.onclick = () => openBodModal(member);
-      bodGrid.appendChild(card);
-      observer.observe(card);
-    });
+        `;
+        card.onclick = () => openBodModal(member);
+        bodGrid.appendChild(card);
+        observer.observe(card);
+      });
+    }
 
-    // 5. GitHub Repository Media Auto-Loader + Zoom-on-Hover Flashcards
+    // Load Live CMS Content + BOD from Supabase
+    (async () => {
+      const defaultTracks = [
+        { num: "01", title: "Full-Stack & App Systems", desc: "Production web architecture, modern JavaScript frameworks, Git workflows, and shipping real campus software.", accent: false },
+        { num: "02", title: "Applied AI & Cybersecurity", desc: "Practical Python automation, LLM integrations, capture-the-flag security drills, and network defense labs.", accent: true },
+        { num: "03", title: "Hackathons & Product Design", desc: "UI/UX prototyping, inter-college tech competitions, live broadcast production, and rapid team sprints.", accent: false }
+      ];
+      renderTracks(defaultTracks);
+
+      if (typeof sb === "undefined") return;
+
+      const [{ data: settings }, { data: bod }] = await Promise.all([
+        sb.from("site_settings").select("*").eq("id", 1).single(),
+        sb.from("bod_members").select("*").order("sort_order", { ascending: true })
+      ]);
+
+      if (settings) {
+        document.getElementById("cms-hero-badge").textContent = settings.hero_badge;
+        document.getElementById("cms-hero-title-1").textContent = settings.hero_title_1 + " ";
+        document.getElementById("cms-hero-title-highlight").textContent = settings.hero_title_highlight;
+        document.getElementById("cms-hero-subtitle").textContent = settings.hero_subtitle;
+        document.getElementById("cms-cta-title").textContent = settings.cta_title;
+        document.getElementById("cms-cta-subtitle").textContent = settings.cta_subtitle;
+        document.getElementById("cms-footer-location").textContent = settings.footer_location;
+        if (Array.isArray(settings.tracks)) renderTracks(settings.tracks);
+      }
+
+      if (bod?.length) renderBodCards(bod);
+    })();
+
+    // GitHub Media Auto-Loader
     const GITHUB_OWNER = "uniglobe-it-club";
     const GITHUB_REPO = "uniglobe-it-club.github.io";
     const MEDIA_FOLDER = "media";
-
     const IMAGE_EXTS = /\.(jpe?g|png|webp|gif|avif)$/i;
     const VIDEO_EXTS = /\.(mp4|webm|mov)$/i;
-
-    const FALLBACK_MEDIA = [
-      { name: "Tech Fest Opening", tag: "Showcase", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "Web & Git Bootcamp", tag: "Workshop", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "AI Lab Session", tag: "Applied AI", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "Cybersecurity Workshop", tag: "Security", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "Hackathon Finals", tag: "Hackathon", type: "image", thumb: "logo.png", src: "logo.png" },
-      { name: "BOD Orientation", tag: "Leadership", type: "image", thumb: "logo.png", src: "logo.png" }
-    ];
 
     async function scanGitHubFolder(path) {
       const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`);
       if (!res.ok) return [];
       const entries = await res.json();
       if (!Array.isArray(entries)) return [];
-
       let collected = [];
       for (const item of entries) {
         if (item.type === "dir") {
-          const nested = await scanGitHubFolder(item.path);
-          collected = collected.concat(nested);
-        } else if (item.type === "file") {
-          const isImg = IMAGE_EXTS.test(item.name);
+          collected = collected.concat(await scanGitHubFolder(item.path));
+        } else if (item.type === "file" && (IMAGE_EXTS.test(item.name) || VIDEO_EXTS.test(item.name))) {
           const isVid = VIDEO_EXTS.test(item.name);
-          if (isImg || isVid) {
-            const parts = item.path.split("/");
-            const folderTag = parts.length > 2 ? parts[parts.length - 2] : "Club Event";
-            collected.push({
-              name: item.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
-              tag: folderTag.charAt(0).toUpperCase() + folderTag.slice(1),
-              type: isVid ? "video" : "image",
-              thumb: isVid ? "logo.png" : item.path,
-              src: item.path
-            });
-          }
+          const parts = item.path.split("/");
+          const folderTag = parts.length > 2 ? parts[parts.length - 2] : "Club Event";
+          collected.push({
+            name: item.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
+            tag: folderTag.charAt(0).toUpperCase() + folderTag.slice(1),
+            type: isVid ? "video" : "image",
+            thumb: isVid ? "logo.png" : item.path,
+            src: item.path
+          });
         }
       }
       return collected;
-    }
-
-    async function fetchGitHubMedia() {
-      const statusEl = document.getElementById("media-status");
-      try {
-        const items = await scanGitHubFolder(MEDIA_FOLDER);
-        if (!items.length) {
-          statusEl.textContent = "Upload photos/videos to /media folder on GitHub";
-          return FALLBACK_MEDIA;
-        }
-        statusEl.textContent = `${items.length} media items synced from GitHub`;
-        return items;
-      } catch {
-        statusEl.textContent = "Using default club showcase";
-        return FALLBACK_MEDIA;
-      }
     }
 
     function openMediaLightbox(item) {
@@ -635,18 +519,23 @@
       document.getElementById("media-lightbox").classList.add("hidden");
       document.getElementById("lightbox-body").innerHTML = "";
     };
-
     document.getElementById("media-lightbox").addEventListener("click", (e) => {
-      if (e.target.id === "media-lightbox") {
-        document.getElementById("close-lightbox").click();
-      }
+      if (e.target.id === "media-lightbox") document.getElementById("close-lightbox").click();
     });
 
     (async () => {
-      const items = await fetchGitHubMedia();
+      const statusEl = document.getElementById("media-status");
       const grid = document.getElementById("flashcard-grid");
       const toggleWrap = document.getElementById("gallery-toggle-wrap");
       const toggleBtn = document.getElementById("gallery-toggle-btn");
+
+      let items = await scanGitHubFolder(MEDIA_FOLDER);
+      if (!items.length) {
+        statusEl.textContent = "Upload photos/videos to /media folder on GitHub";
+        items = [{ name: "Uniglobe IT Club", tag: "Showcase", type: "image", thumb: "logo.png", src: "logo.png" }];
+      } else {
+        statusEl.textContent = `${items.length} media items synced from GitHub`;
+      }
 
       const INITIAL_LIMIT = 12;
       let expanded = false;
@@ -654,7 +543,6 @@
       function renderFlashcards() {
         const visibleItems = expanded ? items : items.slice(0, INITIAL_LIMIT);
         grid.innerHTML = "";
-
         visibleItems.forEach((item) => {
           const card = document.createElement("button");
           card.type = "button";
@@ -666,14 +554,9 @@
             }
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
             <div class="absolute top-2.5 left-2.5">
-              <span class="px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-medium text-zinc-200">
-                ${item.tag}
-              </span>
+              <span class="px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-medium text-zinc-200">${item.tag}</span>
             </div>
-            ${item.type === "video"
-              ? `<span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#76b900] text-black flex items-center justify-center text-[11px] font-bold shadow-lg">▶</span>`
-              : ""
-            }
+            ${item.type === "video" ? `<span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#76b900] text-black flex items-center justify-center text-[11px] font-bold shadow-lg">▶</span>` : ""}
             <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
               <p class="text-xs font-medium text-white truncate">${item.name}</p>
               <span class="shrink-0 text-[10px] text-[#76b900] opacity-0 group-hover:opacity-100 transition-opacity">View →</span>
@@ -685,17 +568,11 @@
 
         if (items.length > INITIAL_LIMIT) {
           toggleWrap.classList.remove("hidden");
-          toggleBtn.textContent = expanded
-            ? "Show Less"
-            : `Show All ${items.length} Items`;
+          toggleBtn.textContent = expanded ? "Show Less" : `Show All ${items.length} Items`;
         }
       }
 
-      toggleBtn.onclick = () => {
-        expanded = !expanded;
-        renderFlashcards();
-      };
-
+      toggleBtn.onclick = () => { expanded = !expanded; renderFlashcards(); };
       renderFlashcards();
     })();
   </script>
