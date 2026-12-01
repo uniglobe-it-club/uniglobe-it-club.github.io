@@ -137,6 +137,7 @@
       <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-[#86868b]">
         <a href="#overview" class="hover:text-white transition">Member Pass</a>
         <a href="#events" class="hover:text-white transition">Workshops &amp; RSVPs</a>
+        <a href="#inquiries" class="hover:text-white transition">Volunteer / Help</a>
         <a href="#resources" class="hover:text-white transition">Notices</a>
         <a id="nav-leadership-link" href="#leadership-console" class="hidden text-[#76b900] hover:text-white transition">Leadership Console</a>
         <a href="index.html" class="hover:text-white transition">Official Web ↗</a>
@@ -247,67 +248,49 @@
           <h2 class="text-3xl font-semibold tracking-tight text-white">Workshops, Bootcamps &amp; Sprints</h2>
         </div>
         <p class="text-xs text-[#86868b] max-w-xs">
-          Reserve your seat in one click. Saved automatically to your member session.
+          Browse open events, check live seat availability, and submit your registration.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-5">
-        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between scroll-reveal">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
-                Bootcamp
-              </span>
-              <span class="text-[11px] text-[#86868b]">Lab 02 &middot; 3:30 PM</span>
-            </div>
-            <h3 class="text-base font-semibold text-white">Full-Stack Web &amp; Git Sprint</h3>
-            <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
-              Build and ship a live web project using HTML, Tailwind CSS, and GitHub workflows. Open to Grade 11 &amp; 12.
-            </p>
-          </div>
-          <button type="button" data-event="web-sprint"
-            class="rsvp-btn mt-7 w-full py-2.5 px-4 rounded-full bg-white hover:bg-zinc-200 text-black font-medium text-xs transition cursor-pointer">
-            Reserve Seat
-          </button>
-        </div>
+      <div id="events-loading" class="rounded-2xl border border-white/10 p-6 text-sm text-[#86868b]">Loading upcoming events...</div>
+      <div id="event-cards" class="hidden grid md:grid-cols-3 gap-5"></div>
+      <p id="events-empty" class="hidden rounded-2xl border border-white/10 p-6 text-sm text-[#86868b]">There are no open events right now. Check back soon.</p>
+    </section>
 
-        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between scroll-reveal delay-1">
+    <section id="inquiries" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
+      <div class="mb-10 scroll-reveal">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Get Involved</p>
+        <h2 class="text-3xl font-semibold tracking-tight text-white">Volunteer or get coding help</h2>
+        <p class="mt-2 max-w-2xl text-sm text-[#86868b]">Help run club events or ask an experienced member for guidance on a coding project.</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-6">
+        <form id="volunteer-form" data-inquiry-type="volunteer" class="glass-card rounded-3xl p-6 space-y-4 scroll-reveal">
           <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30">
-                AI Lab
-              </span>
-              <span class="text-[11px] text-[#86868b]">CS Hall &middot; 3:30 PM</span>
-            </div>
-            <h3 class="text-base font-semibold text-white">Python &amp; Applied AI Systems</h3>
-            <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
-              Practical hands-on session covering LLM APIs, automation scripts, and building real student tools.
-            </p>
+            <p class="text-sm font-semibold text-white">Event / Club Volunteer</p>
+            <p class="mt-1 text-xs text-[#86868b]">Tell us what you would like to help with and when you are available.</p>
           </div>
-          <button type="button" data-event="ai-lab"
-            class="rsvp-btn mt-7 w-full py-2.5 px-4 rounded-full bg-white hover:bg-zinc-200 text-black font-medium text-xs transition cursor-pointer">
-            Reserve Seat
-          </button>
-        </div>
+          <label class="block text-xs text-zinc-400">Area of interest
+            <input name="interest_area" required maxlength="120" class="obsidian-input mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Event setup, media, logistics..." />
+          </label>
+          <label class="block text-xs text-zinc-400">Experience and availability
+            <textarea name="request_details" required maxlength="3000" rows="4" class="obsidian-input mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Share relevant experience and when you can volunteer."></textarea>
+          </label>
+          <button class="rounded-full bg-[#76b900] px-5 py-2.5 text-xs font-semibold text-black transition hover:bg-[#8ad000]" type="submit">Send Volunteer Application</button>
+        </form>
 
-        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between scroll-reveal delay-2">
+        <form id="expert-form" data-inquiry-type="coding_expert" class="glass-card rounded-3xl p-6 space-y-4 scroll-reveal delay-1">
           <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10">
-                Flagship
-              </span>
-              <span class="text-[11px] text-[#86868b]">Auditorium</span>
-            </div>
-            <h3 class="text-base font-semibold text-white">Uniglobe Hackathon Squads</h3>
-            <p class="mt-2 text-xs text-[#86868b] leading-relaxed">
-              Team formation and problem-statement briefing for the upcoming inter-college tech competition.
-            </p>
+            <p class="text-sm font-semibold text-white">Contact a Coding Expert</p>
+            <p class="mt-1 text-xs text-[#86868b]">Describe the project or coding problem where you need guidance.</p>
           </div>
-          <button type="button" data-event="hackathon"
-            class="rsvp-btn mt-7 w-full py-2.5 px-4 rounded-full bg-white hover:bg-zinc-200 text-black font-medium text-xs transition cursor-pointer">
-            Reserve Seat
-          </button>
-        </div>
+          <label class="block text-xs text-zinc-400">Project or topic
+            <input name="interest_area" required maxlength="160" class="obsidian-input mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Web app, Python, data science..." />
+          </label>
+          <label class="block text-xs text-zinc-400">How can we help?
+            <textarea name="request_details" required maxlength="3000" rows="4" class="obsidian-input mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Describe your question, what you tried, and what you hope to learn."></textarea>
+          </label>
+          <button class="rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black transition hover:bg-zinc-200" type="submit">Request Expert Help</button>
+        </form>
       </div>
     </section>
 
@@ -438,6 +421,54 @@
     </div>
   </div>
 
+  <div id="event-registration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
+    <div class="w-full max-w-lg rounded-3xl border border-white/[0.12] bg-[#0b0b0f] p-6 shadow-2xl sm:p-8">
+      <div class="mb-5 flex items-center justify-between gap-4">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#76b900]">Event Registration</p>
+          <h3 id="registration-event-title" class="mt-1 text-lg font-semibold text-white"></h3>
+        </div>
+        <button id="close-registration-modal" type="button" class="text-sm text-[#86868b] hover:text-white" aria-label="Close">✕</button>
+      </div>
+      <form id="event-registration-form" class="grid sm:grid-cols-2 gap-3">
+        <input id="registration-event-id" type="hidden" />
+        <label class="text-xs text-zinc-400">Full name
+          <input id="registration-name" required maxlength="120" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label class="text-xs text-zinc-400">College email
+          <input id="registration-email" type="email" readonly class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm opacity-70" />
+        </label>
+        <label class="text-xs text-zinc-400">Phone
+          <input id="registration-phone" required maxlength="40" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label class="text-xs text-zinc-400">Grade
+          <select id="registration-grade" required class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm">
+            <option value="">Select grade</option><option>Grade 11</option><option>Grade 12</option>
+          </select>
+        </label>
+        <label class="text-xs text-zinc-400">Stream
+          <input id="registration-stream" maxlength="80" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label class="text-xs text-zinc-400">Class timing
+          <input id="registration-class-timing" maxlength="80" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label class="text-xs text-zinc-400">Section
+          <input id="registration-section" maxlength="40" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label id="registration-team-wrap" class="hidden text-xs text-zinc-400">Team name
+          <input id="registration-team" maxlength="120" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
+        </label>
+        <label class="sm:col-span-2 text-xs text-zinc-400">Additional notes (optional)
+          <textarea id="registration-notes" maxlength="1000" rows="2" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm"></textarea>
+        </label>
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+          <button id="cancel-registration" type="button" class="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300">Cancel</button>
+          <button id="registration-submit" type="submit" class="rounded-full bg-[#76b900] px-5 py-2 text-xs font-semibold text-black">Confirm Registration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="supabase-config.js"></script>
   <script>
     let currentAuth = null;
@@ -474,32 +505,172 @@
       setTimeout(() => toast.classList.add("hidden"), 4000);
     }
 
-    // 4. Interactive RSVP Toggle
-    function initRsvps(userId) {
-      const storageKey = `uitc_rsvps_${userId}`;
-      const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    // 4. Live event schedule and seat availability
+    let openEvents = [];
+    const registeredEventIds = new Set();
+    const registrationModal = document.getElementById("event-registration-modal");
 
-      document.querySelectorAll(".rsvp-btn").forEach((btn) => {
-        const eventId = btn.dataset.event;
-        const updateBtnUI = (isReserved) => {
-          if (isReserved) {
-            btn.textContent = "✓ Seat Reserved";
-            btn.className = "rsvp-btn mt-7 w-full py-2.5 px-4 rounded-full bg-[#76b900]/20 border border-[#76b900]/40 text-[#76b900] font-medium text-xs transition cursor-pointer";
-          } else {
-            btn.textContent = "Reserve Seat";
-            btn.className = "rsvp-btn mt-7 w-full py-2.5 px-4 rounded-full bg-white hover:bg-zinc-200 text-black font-medium text-xs transition cursor-pointer";
-          }
-        };
-
-        updateBtnUI(!!saved[eventId]);
-
-        btn.addEventListener("click", () => {
-          saved[eventId] = !saved[eventId];
-          localStorage.setItem(storageKey, JSON.stringify(saved));
-          updateBtnUI(saved[eventId]);
-        });
-      });
+    function closeRegistrationModal() {
+      registrationModal.classList.add("hidden");
     }
+
+    document.getElementById("close-registration-modal").addEventListener("click", closeRegistrationModal);
+    document.getElementById("cancel-registration").addEventListener("click", closeRegistrationModal);
+    registrationModal.addEventListener("click", (event) => {
+      if (event.target === registrationModal) closeRegistrationModal();
+    });
+
+    async function loadOpenEvents() {
+      const loading = document.getElementById("events-loading");
+      const cards = document.getElementById("event-cards");
+      const empty = document.getElementById("events-empty");
+      loading.classList.remove("hidden");
+      cards.classList.add("hidden");
+      empty.classList.add("hidden");
+
+      const [{ data: events, error: eventsError }, { data: countRows, error: countsError }, { data: registrations, error: registrationsError }] = await Promise.all([
+        sb.from("club_events").select("*").eq("is_open", true).order("event_date", { ascending: true }),
+        sb.rpc("get_event_registration_counts"),
+        sb.from("event_registrations").select("event_id")
+      ]);
+      if (eventsError || countsError || registrationsError) {
+        const error = eventsError || countsError || registrationsError;
+        loading.textContent = "Unable to load events: " + error.message;
+        return;
+      }
+
+      openEvents = events || [];
+      registeredEventIds.clear();
+      (registrations || []).forEach((registration) => registeredEventIds.add(registration.event_id));
+      const counts = new Map((countRows || []).map((item) => [item.event_id, Number(item.registered_count)]));
+      loading.classList.add("hidden");
+      if (!openEvents.length) {
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      cards.replaceChildren();
+      openEvents.forEach((event, index) => {
+        const count = counts.get(event.id) || 0;
+        const remaining = event.max_seats == null ? null : Math.max(0, event.max_seats - count);
+        const alreadyRegistered = registeredEventIds.has(event.id);
+        const full = remaining === 0;
+        const card = document.createElement("article");
+        card.className = `glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between scroll-reveal ${index ? `delay-${Math.min(index, 3)}` : ""}`;
+        const body = document.createElement("div");
+        const meta = document.createElement("div");
+        meta.className = "flex flex-wrap items-center justify-between gap-2 mb-5";
+        const category = document.createElement("span");
+        category.className = "px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30";
+        category.textContent = event.category;
+        const seats = document.createElement("span");
+        seats.className = "text-[11px] text-[#86868b]";
+        seats.textContent = remaining == null ? "Unlimited seats" : `${remaining} seat${remaining === 1 ? "" : "s"} remaining`;
+        meta.append(category, seats);
+        const title = document.createElement("h3");
+        title.className = "text-base font-semibold text-white";
+        title.textContent = event.title;
+        const details = document.createElement("p");
+        details.className = "mt-2 text-xs text-[#86868b] leading-relaxed";
+        details.textContent = `${event.event_date} · ${event.venue}${event.is_team_event ? " · Team event" : ""}`;
+        body.append(meta, title, details);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mt-7 w-full py-2.5 px-4 rounded-full font-medium text-xs transition";
+        if (alreadyRegistered) {
+          button.disabled = true;
+          button.textContent = "✓ Registered";
+          button.className += " bg-[#76b900]/20 border border-[#76b900]/40 text-[#76b900] cursor-not-allowed";
+        } else if (full) {
+          button.disabled = true;
+          button.textContent = "Event Full";
+          button.className += " bg-white/[0.05] text-[#86868b] cursor-not-allowed";
+        } else {
+          button.textContent = "Register";
+          button.className += " bg-white hover:bg-zinc-200 text-black cursor-pointer";
+          button.addEventListener("click", () => openRegistrationForm(event));
+        }
+        card.append(body, button);
+        cards.appendChild(card);
+        observer.observe(card);
+      });
+      cards.classList.remove("hidden");
+    }
+
+    function openRegistrationForm(event) {
+      document.getElementById("event-registration-form").reset();
+      document.getElementById("registration-event-id").value = event.id;
+      document.getElementById("registration-event-title").textContent = event.title;
+      document.getElementById("registration-name").value = currentAuth.profile.full_name || "";
+      document.getElementById("registration-email").value = currentAuth.user.email;
+      document.getElementById("registration-grade").value = ["Grade 11", "Grade 12"].includes(currentAuth.profile.department) ? currentAuth.profile.department : "";
+      document.getElementById("registration-team-wrap").classList.toggle("hidden", !event.is_team_event);
+      document.getElementById("registration-team").required = Boolean(event.is_team_event);
+      registrationModal.classList.remove("hidden");
+    }
+
+    document.getElementById("event-registration-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = document.getElementById("registration-submit");
+      button.disabled = true;
+      button.textContent = "Submitting...";
+      const { error } = await sb.rpc("register_for_club_event", {
+        p_event_id: document.getElementById("registration-event-id").value,
+        p_full_name: document.getElementById("registration-name").value.trim(),
+        p_phone: document.getElementById("registration-phone").value.trim(),
+        p_grade: document.getElementById("registration-grade").value,
+        p_stream: document.getElementById("registration-stream").value.trim(),
+        p_class_timing: document.getElementById("registration-class-timing").value.trim(),
+        p_section: document.getElementById("registration-section").value.trim(),
+        p_team_name: document.getElementById("registration-team").value.trim(),
+        p_extra_notes: document.getElementById("registration-notes").value.trim()
+      });
+      button.disabled = false;
+      button.textContent = "Confirm Registration";
+      if (error) {
+        showToast("Registration failed: " + error.message, true);
+        return;
+      }
+      closeRegistrationModal();
+      showToast("Registration confirmed.");
+      await loadOpenEvents();
+    });
+
+    async function submitInquiry(form) {
+      if (!currentAuth) return;
+      const formData = new FormData(form);
+      const inquiryType = form.dataset.inquiryType;
+      const interest = String(formData.get("interest_area") || "").trim();
+      const details = String(formData.get("request_details") || "").trim();
+      const submitButton = form.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      const originalLabel = submitButton.textContent;
+      submitButton.textContent = "Sending...";
+      const { error } = await sb.from("club_inquiries").insert({
+        inquiry_type: inquiryType,
+        full_name: currentAuth.profile.full_name || currentAuth.user.email.split("@")[0],
+        email: currentAuth.user.email,
+        grade: currentAuth.profile.department,
+        interest_area: interest,
+        request_details: details
+      });
+      submitButton.disabled = false;
+      submitButton.textContent = originalLabel;
+      if (error) {
+        showToast("Could not send request: " + error.message, true);
+        return;
+      }
+      form.reset();
+      showToast(inquiryType === "volunteer" ? "Volunteer application sent." : "Expert help request sent.");
+    }
+
+    document.querySelectorAll("#volunteer-form, #expert-form").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        submitInquiry(form);
+      });
+    });
 
     // 5. Load Verified Member Profile & Conditional Leadership Console
     async function initDashboard() {
@@ -544,7 +715,7 @@
         await loadMembersDirectory(role);
       }
 
-      initRsvps(user.id);
+      await loadOpenEvents();
     }
 
     // 6. Leadership Directory Loader & Role Assignment

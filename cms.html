@@ -12,6 +12,7 @@
     .glass { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(20px); }
     .field { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 0.75rem; padding: 0.65rem 0.85rem; font-size: 0.8125rem; color: #fff; outline: none; }
     .field:focus { border-color: #76b900; }
+    .tab-button[aria-selected="true"] { background: rgba(118,185,0,0.16); border-color: rgba(118,185,0,0.4); color: #76b900; }
   </style>
 </head>
 <body class="min-h-screen p-5 sm:p-10">
@@ -29,8 +30,16 @@
 
     <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-[#76b900] text-black font-semibold text-xs shadow-2xl"></div>
 
+    <nav class="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="CMS sections">
+      <button class="tab-button rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition" type="button" role="tab" aria-selected="true" data-tab="homepage">Homepage</button>
+      <button class="tab-button rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition" type="button" role="tab" aria-selected="false" data-tab="bod">BOD</button>
+      <button class="tab-button rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition" type="button" role="tab" aria-selected="false" data-tab="events">Events &amp; Workshops</button>
+      <button class="tab-button rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition" type="button" role="tab" aria-selected="false" data-tab="registrations">Registrations</button>
+      <button class="tab-button rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition" type="button" role="tab" aria-selected="false" data-tab="inquiries">Volunteers &amp; Expert Help</button>
+    </nav>
+
     <!-- SECTION 1: HERO, TRACKS & CONTACT TEXT -->
-    <section class="glass rounded-3xl p-6 sm:p-8 mt-8">
+    <section id="tab-homepage" class="cms-panel glass rounded-3xl p-6 sm:p-8 mt-6">
       <div class="flex items-center justify-between mb-6">
         <h2 class="text-lg font-semibold text-white">1. Homepage Text &amp; Core Tracks</h2>
         <button id="save-settings-btn" type="button" class="px-5 py-2 rounded-full bg-white hover:bg-zinc-200 text-black font-semibold text-xs cursor-pointer">
@@ -74,7 +83,7 @@
     </section>
 
     <!-- SECTION 2: BOARD OF DIRECTORS + PHOTO UPLOAD -->
-    <section class="glass rounded-3xl p-6 sm:p-8 mt-8">
+    <section id="tab-bod" class="cms-panel hidden glass rounded-3xl p-6 sm:p-8 mt-6">
       <div class="flex items-center justify-between mb-6">
         <div>
           <h2 class="text-lg font-semibold text-white">2. Board of Directors &amp; Dossiers</h2>
@@ -86,6 +95,80 @@
       </div>
 
       <div id="bod-editor-list" class="space-y-6"></div>
+    </section>
+
+    <section id="tab-events" class="cms-panel hidden glass rounded-3xl p-6 sm:p-8 mt-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-lg font-semibold text-white">Events &amp; Workshops</h2>
+          <p class="mt-1 text-xs text-zinc-400">Create and manage the event schedule shown in the Member Hub.</p>
+        </div>
+      </div>
+      <form id="event-form" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+        <input id="event-id" type="hidden" />
+        <label class="text-[11px] text-zinc-400">Title
+          <input id="event-title" class="field mt-1" required maxlength="160" />
+        </label>
+        <label class="text-[11px] text-zinc-400">Category
+          <select id="event-category" class="field mt-1" required>
+            <option>Workshop</option><option>Hackathon</option><option>Talk</option><option>Competition</option>
+          </select>
+        </label>
+        <label class="text-[11px] text-zinc-400">Date and time
+          <input id="event-date" class="field mt-1" required maxlength="120" placeholder="e.g. 2026-12-10, 3:30 PM" />
+        </label>
+        <label class="text-[11px] text-zinc-400">Venue
+          <input id="event-venue" class="field mt-1" required maxlength="160" />
+        </label>
+        <label class="text-[11px] text-zinc-400">Maximum seats (blank = unlimited)
+          <input id="event-max-seats" type="number" min="1" step="1" class="field mt-1" />
+        </label>
+        <label class="flex items-center gap-2 self-end pb-3 text-xs text-zinc-300">
+          <input id="event-team" type="checkbox" class="accent-[#76b900]" /> Team event
+        </label>
+        <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap gap-2">
+          <button id="event-submit" type="submit" class="rounded-full bg-[#76b900] px-5 py-2 text-xs font-semibold text-black">Create Event</button>
+          <button id="event-cancel-edit" type="button" class="hidden rounded-full border border-white/15 px-5 py-2 text-xs text-zinc-200">Cancel Edit</button>
+        </div>
+      </form>
+      <div id="event-admin-list" class="mt-5 space-y-3"></div>
+    </section>
+
+    <section id="tab-registrations" class="cms-panel hidden glass rounded-3xl p-6 sm:p-8 mt-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-lg font-semibold text-white">Student Registrations</h2>
+          <p class="mt-1 text-xs text-zinc-400">Seat counts reflect registrations received for each event.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="registration-event-filter" class="field min-w-48"></select>
+          <button id="export-registrations" type="button" class="rounded-full bg-[#76b900] px-4 py-2 text-xs font-semibold text-black">Export CSV</button>
+        </div>
+      </div>
+      <div id="registration-seat-counts" class="mb-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[900px] text-left text-xs">
+          <thead class="border-b border-white/10 text-[10px] uppercase tracking-wider text-zinc-400">
+            <tr><th class="p-3">Event</th><th class="p-3">Student</th><th class="p-3">Email</th><th class="p-3">Phone</th><th class="p-3">Grade / Stream</th><th class="p-3">Team / Notes</th><th class="p-3">Registered</th><th class="p-3"></th></tr>
+          </thead>
+          <tbody id="registration-list" class="divide-y divide-white/[0.06]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-inquiries" class="cms-panel hidden glass rounded-3xl p-6 sm:p-8 mt-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-lg font-semibold text-white">Volunteers &amp; Expert Help</h2>
+          <p class="mt-1 text-xs text-zinc-400">Review incoming student applications and requests.</p>
+        </div>
+        <select id="inquiry-type-filter" class="field min-w-48">
+          <option value="">All inquiry types</option>
+          <option value="volunteer">Event/Club Volunteer</option>
+          <option value="coding_expert">Coding Expert Help</option>
+        </select>
+      </div>
+      <div id="inquiry-list" class="space-y-3"></div>
     </section>
   </div>
 
@@ -99,17 +182,34 @@
     }
 
     let currentTracks = [];
+    let managedEvents = [];
+    let managedRegistrations = [];
+    let managedInquiries = [];
+    let registrationsLoaded = false;
+    let inquiriesLoaded = false;
+
+    document.querySelectorAll(".tab-button").forEach((button) => {
+      button.addEventListener("click", async () => {
+        document.querySelectorAll(".tab-button").forEach((tab) => tab.setAttribute("aria-selected", String(tab === button)));
+        document.querySelectorAll(".cms-panel").forEach((panel) => panel.classList.toggle("hidden", panel.id !== `tab-${button.dataset.tab}`));
+        if (button.dataset.tab === "events") await loadManagedEvents();
+        if (button.dataset.tab === "registrations") await loadManagedRegistrations();
+        if (button.dataset.tab === "inquiries") await loadManagedInquiries();
+      });
+    });
 
     (async () => {
-      const { data: { session } } = await sb.auth.getSession();
-      if (!session?.user?.email?.endsWith("@uniglobecollege.edu.np")) {
-        window.location.href = "login.html";
+      const verified = await getVerifiedProfile(true);
+      if (!verified) return;
+      if (!hasMinRole(verified.profile.role, "bod")) {
+        window.location.href = "dashboard.html";
         return;
       }
-      document.getElementById("user-badge").textContent = session.user.email;
+      document.getElementById("user-badge").textContent = verified.user.email;
 
       // Load Site Settings
-      const { data: settings } = await sb.from("site_settings").select("*").eq("id", 1).single();
+      const { data: settings, error: settingsError } = await sb.from("site_settings").select("*").eq("id", 1).single();
+      if (settingsError) showToast("Could not load homepage settings: " + settingsError.message);
       if (settings) {
         ["hero_badge", "hero_title_1", "hero_title_highlight", "hero_subtitle", "cta_title", "cta_subtitle", "footer_location"].forEach(k => {
           document.getElementById(k).value = settings[k] || "";
@@ -120,6 +220,333 @@
 
       loadBodEditor();
     })();
+
+    function setText(element, value) {
+      element.textContent = value == null || value === "" ? "—" : String(value);
+    }
+
+    async function loadManagedEvents() {
+      const { data, error } = await sb.from("club_events").select("*").order("created_at", { ascending: false });
+      if (error) {
+        showToast("Could not load events: " + error.message);
+        document.getElementById("event-admin-list").textContent = "Unable to load events.";
+        return;
+      }
+      managedEvents = data || [];
+      renderManagedEvents();
+    }
+
+    function renderManagedEvents() {
+      const list = document.getElementById("event-admin-list");
+      list.replaceChildren();
+      if (!managedEvents.length) {
+        list.textContent = "No events yet. Create one above.";
+        return;
+      }
+      managedEvents.forEach((event) => {
+        const row = document.createElement("article");
+        row.className = "flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:flex-row sm:items-center sm:justify-between";
+        const info = document.createElement("div");
+        const title = document.createElement("h3");
+        title.className = "text-sm font-semibold text-white";
+        setText(title, event.title);
+        const detail = document.createElement("p");
+        detail.className = "mt-1 text-xs text-zinc-400";
+        setText(detail, `${event.category} · ${event.event_date} · ${event.venue} · ${event.is_team_event ? "Team event" : "Individual"} · ${event.max_seats ? `${event.max_seats} seats` : "Unlimited seats"} · ${event.is_open ? "Open" : "Closed"}`);
+        info.append(title, detail);
+
+        const actions = document.createElement("div");
+        actions.className = "flex flex-wrap gap-2";
+        const button = (label, action, style = "") => {
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = `rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-zinc-200 ${style}`;
+          el.textContent = label;
+          el.addEventListener("click", action);
+          return el;
+        };
+        actions.append(
+          button(event.is_open ? "Close" : "Open", () => toggleManagedEvent(event), "hover:border-[#76b900]/50"),
+          button("Edit", () => editManagedEvent(event)),
+          button("Delete", () => deleteManagedEvent(event), "text-red-300 hover:border-red-400/40")
+        );
+        row.append(info, actions);
+        list.appendChild(row);
+      });
+    }
+
+    function editManagedEvent(event) {
+      document.getElementById("event-id").value = event.id;
+      document.getElementById("event-title").value = event.title || "";
+      document.getElementById("event-category").value = event.category || "Workshop";
+      document.getElementById("event-date").value = event.event_date || "";
+      document.getElementById("event-venue").value = event.venue || "";
+      document.getElementById("event-max-seats").value = event.max_seats ?? "";
+      document.getElementById("event-team").checked = Boolean(event.is_team_event);
+      document.getElementById("event-submit").textContent = "Save Event";
+      document.getElementById("event-cancel-edit").classList.remove("hidden");
+      document.getElementById("event-title").focus();
+    }
+
+    function resetEventForm() {
+      document.getElementById("event-form").reset();
+      document.getElementById("event-id").value = "";
+      document.getElementById("event-submit").textContent = "Create Event";
+      document.getElementById("event-cancel-edit").classList.add("hidden");
+    }
+
+    document.getElementById("event-cancel-edit").addEventListener("click", resetEventForm);
+
+    document.getElementById("event-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const id = document.getElementById("event-id").value;
+      const seats = document.getElementById("event-max-seats").value;
+      const payload = {
+        title: document.getElementById("event-title").value.trim(),
+        category: document.getElementById("event-category").value,
+        event_date: document.getElementById("event-date").value.trim(),
+        venue: document.getElementById("event-venue").value.trim(),
+        max_seats: seats ? Number(seats) : null,
+        is_team_event: document.getElementById("event-team").checked
+      };
+      const { error } = id
+        ? await sb.from("club_events").update(payload).eq("id", id)
+        : await sb.from("club_events").insert(payload);
+      if (error) {
+        showToast("Could not save event: " + error.message);
+        return;
+      }
+      resetEventForm();
+      showToast(id ? "Event updated." : "Event created.");
+      await loadManagedEvents();
+      if (registrationsLoaded) await loadManagedRegistrations();
+    });
+
+    async function toggleManagedEvent(event) {
+      const { error } = await sb.from("club_events").update({ is_open: !event.is_open }).eq("id", event.id);
+      if (error) {
+        showToast("Could not change event status: " + error.message);
+        return;
+      }
+      await loadManagedEvents();
+      showToast(event.is_open ? "Event closed to registrations." : "Event opened for registrations.");
+    }
+
+    async function deleteManagedEvent(event) {
+      if (!confirm(`Delete "${event.title}" and its registrations?`)) return;
+      const { error } = await sb.from("club_events").delete().eq("id", event.id);
+      if (error) {
+        showToast("Could not delete event: " + error.message);
+        return;
+      }
+      showToast("Event deleted.");
+      await loadManagedEvents();
+      if (registrationsLoaded) await loadManagedRegistrations();
+    }
+
+    async function loadManagedRegistrations() {
+      const [{ data: events, error: eventsError }, { data: registrations, error: registrationsError }] = await Promise.all([
+        sb.from("club_events").select("*").order("created_at", { ascending: false }),
+        sb.from("event_registrations").select("*").order("created_at", { ascending: false })
+      ]);
+      if (eventsError || registrationsError) {
+        const error = eventsError || registrationsError;
+        showToast("Could not load registrations: " + error.message);
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 8;
+        cell.className = "p-4 text-red-300";
+        cell.textContent = error.message;
+        row.appendChild(cell);
+        document.getElementById("registration-list").replaceChildren(row);
+        return;
+      }
+      managedEvents = events || [];
+      managedRegistrations = registrations || [];
+      registrationsLoaded = true;
+      renderRegistrationFilters();
+      renderManagedRegistrations();
+    }
+
+    function renderRegistrationFilters() {
+      const filter = document.getElementById("registration-event-filter");
+      const selected = filter.value;
+      filter.replaceChildren(new Option("All events", ""));
+      managedEvents.forEach((event) => filter.add(new Option(event.title, event.id)));
+      filter.value = managedEvents.some((event) => event.id === selected) ? selected : "";
+      filter.onchange = renderManagedRegistrations;
+    }
+
+    function renderManagedRegistrations() {
+      const filterId = document.getElementById("registration-event-filter").value;
+      const counts = new Map();
+      managedRegistrations.forEach((registration) => counts.set(registration.event_id, (counts.get(registration.event_id) || 0) + 1));
+      const seatCounts = document.getElementById("registration-seat-counts");
+      seatCounts.replaceChildren();
+      managedEvents.forEach((event) => {
+        const count = counts.get(event.id) || 0;
+        const card = document.createElement("div");
+        card.className = "rounded-xl border border-white/10 bg-white/[0.02] p-3";
+        const name = document.createElement("p");
+        name.className = "text-xs font-medium text-white";
+        setText(name, event.title);
+        const total = document.createElement("p");
+        total.className = "mt-1 text-[11px] text-zinc-400";
+        setText(total, `${count} registered${event.max_seats ? ` · ${Math.max(0, event.max_seats - count)} seats remaining of ${event.max_seats}` : " · Unlimited seats"}`);
+        card.append(name, total);
+        seatCounts.appendChild(card);
+      });
+
+      const eventNames = new Map(managedEvents.map((event) => [event.id, event.title]));
+      const rows = document.getElementById("registration-list");
+      rows.replaceChildren();
+      const filtered = managedRegistrations.filter((registration) => !filterId || registration.event_id === filterId);
+      if (!filtered.length) {
+        const empty = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 8;
+        cell.className = "p-5 text-center text-zinc-400";
+        cell.textContent = "No registrations for this selection.";
+        empty.appendChild(cell);
+        rows.appendChild(empty);
+        return;
+      }
+      filtered.forEach((registration) => {
+        const row = document.createElement("tr");
+        const values = [
+          eventNames.get(registration.event_id) || registration.event_title,
+          registration.full_name,
+          registration.email,
+          registration.phone,
+          [registration.grade, registration.stream, registration.section].filter(Boolean).join(" / "),
+          [registration.team_name, registration.extra_notes].filter(Boolean).join(" · "),
+          new Date(registration.created_at).toLocaleString()
+        ];
+        values.forEach((value) => {
+          const cell = document.createElement("td");
+          cell.className = "p-3 text-zinc-300";
+          setText(cell, value);
+          row.appendChild(cell);
+        });
+        const actions = document.createElement("td");
+        actions.className = "p-3";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "text-red-300 hover:text-red-200";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", () => deleteManagedRegistration(registration.id));
+        actions.appendChild(remove);
+        row.appendChild(actions);
+        rows.appendChild(row);
+      });
+    }
+
+    async function deleteManagedRegistration(id) {
+      if (!confirm("Delete this registration entry?")) return;
+      const { error } = await sb.from("event_registrations").delete().eq("id", id);
+      if (error) {
+        showToast("Could not delete registration: " + error.message);
+        return;
+      }
+      showToast("Registration deleted.");
+      await loadManagedRegistrations();
+    }
+
+    document.getElementById("export-registrations").addEventListener("click", () => {
+      const eventId = document.getElementById("registration-event-filter").value;
+      const rows = managedRegistrations
+        .filter((registration) => !eventId || registration.event_id === eventId)
+        .map((registration) => [
+          registration.event_title,
+          registration.event_category,
+          registration.full_name,
+          registration.email,
+          registration.phone,
+          registration.grade,
+          registration.stream,
+          registration.class_timing,
+          registration.section,
+          registration.team_name,
+          registration.extra_notes,
+          registration.created_at
+        ]);
+      const headers = ["Event", "Category", "Full name", "Email", "Phone", "Grade", "Stream", "Class timing", "Section", "Team", "Notes", "Registered at"];
+      const csv = [headers, ...rows].map((row) => row.map((value) => {
+        let text = String(value ?? "");
+        if (/^[\s]*[=+\-@]/.test(text)) text = `'${text}`;
+        return `"${text.replace(/"/g, '""')}"`;
+      }).join(",")).join("\r\n");
+      const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `uniglobe-registrations${eventId ? `-${eventId}` : ""}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("inquiry-type-filter").addEventListener("change", renderManagedInquiries);
+
+    async function loadManagedInquiries() {
+      const { data, error } = await sb.from("club_inquiries").select("*").order("created_at", { ascending: false });
+      if (error) {
+        showToast("Could not load inquiries: " + error.message);
+        document.getElementById("inquiry-list").textContent = "Unable to load inquiries.";
+        return;
+      }
+      managedInquiries = data || [];
+      inquiriesLoaded = true;
+      renderManagedInquiries();
+    }
+
+    function renderManagedInquiries() {
+      if (!inquiriesLoaded) return;
+      const type = document.getElementById("inquiry-type-filter").value;
+      const list = document.getElementById("inquiry-list");
+      list.replaceChildren();
+      const filtered = managedInquiries.filter((inquiry) => !type || inquiry.inquiry_type === type);
+      if (!filtered.length) {
+        list.textContent = "No matching inquiries.";
+        return;
+      }
+      filtered.forEach((inquiry) => {
+        const card = document.createElement("article");
+        card.className = "rounded-2xl border border-white/10 bg-white/[0.02] p-4";
+        const top = document.createElement("div");
+        top.className = "flex flex-wrap items-start justify-between gap-3";
+        const heading = document.createElement("div");
+        const name = document.createElement("h3");
+        name.className = "text-sm font-semibold text-white";
+        setText(name, inquiry.full_name);
+        const meta = document.createElement("p");
+        meta.className = "mt-1 text-[11px] text-zinc-400";
+        setText(meta, `${inquiry.inquiry_type === "volunteer" ? "Event/Club Volunteer" : "Coding Expert Help"} · ${inquiry.email} · ${inquiry.grade || "Grade not provided"} · ${inquiry.interest_area}`);
+        heading.append(name, meta);
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-[#76b900]";
+        toggle.textContent = inquiry.status === "resolved" ? "Mark Pending" : "Mark Resolved";
+        toggle.addEventListener("click", () => updateInquiryStatus(inquiry.id, inquiry.status === "resolved" ? "pending" : "resolved"));
+        top.append(heading, toggle);
+        const details = document.createElement("p");
+        details.className = "mt-3 whitespace-pre-wrap text-xs leading-relaxed text-zinc-300";
+        setText(details, inquiry.request_details);
+        const created = document.createElement("p");
+        created.className = "mt-3 text-[10px] text-zinc-500";
+        setText(created, `${inquiry.status} · ${new Date(inquiry.created_at).toLocaleString()}`);
+        card.append(top, details, created);
+        list.appendChild(card);
+      });
+    }
+
+    async function updateInquiryStatus(id, status) {
+      const { error } = await sb.from("club_inquiries").update({ status }).eq("id", id);
+      if (error) {
+        showToast("Could not update inquiry: " + error.message);
+        return;
+      }
+      showToast(`Inquiry marked ${status}.`);
+      await loadManagedInquiries();
+    }
 
     function renderTracksEditor() {
       const wrap = document.getElementById("tracks-editor");
