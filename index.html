@@ -362,7 +362,6 @@
           <a href="#events">Events</a>
           <a href="#portals">Portals</a>
           <a href="#bod">BOD</a>
-          <a href="#gallery">Gallery</a>
           <a href="#contact">Contact</a>
         </div>
       </div>
@@ -662,35 +661,7 @@
       </div>
     </section>
 
-    <!-- 6. GALLERY -->
-    <section id="gallery" class="space-y-8 scroll-mt-24">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Events Gallery</span>
-          <h2 class="font-editorial text-4xl sm:text-5xl font-medium mt-0.5">Club Moments</h2>
-        </div>
-        <span class="text-xs text-[#5c534b]">Click any photo to zoom</span>
-      </div>
-      <div id="gallery-masonry" class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        <div class="md:col-span-3 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3390.jpg"><img src="media/IMG_3390.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
-        <div class="md:col-span-6 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3391.jpg"><img src="media/IMG_3391.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
-        <div class="md:col-span-3 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3393.jpg"><img src="media/IMG_3393.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
-        <div class="md:col-span-3 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3395.jpg"><img src="media/IMG_3395.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
-        <div class="md:col-span-3 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3396.jpg"><img src="media/IMG_3396.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
-        <div class="md:col-span-6 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3403.jpg"><img src="media/IMG_3403.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
-      </div>
-      <div id="gallery-extra" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
-        <div class="h-52 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3406.jpg"><img src="media/IMG_3406.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
-        <div class="h-52 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3410.jpg"><img src="media/IMG_3410.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
-        <div class="h-52 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3419.jpg"><img src="media/IMG_3419.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
-        <div class="h-52 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3426.jpg"><img src="media/IMG_3426.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
-      </div>
-      <div class="flex justify-center">
-        <button id="btn-view-all-gallery" type="button" class="px-6 py-2.5 rounded-full border border-[#1f1a17] text-xs font-bold uppercase tracking-widest hover:bg-[#1f1a17] hover:text-[#f4eadc] transition cursor-pointer">View All →</button>
-      </div>
-    </section>
-
-    <!-- 7. BOTTOM CTA & DIRECT INQUIRY DESK -->
+    <!-- 6. BOTTOM CTA & DIRECT INQUIRY DESK -->
     <section id="contact" class="relative rounded-3xl overflow-hidden border border-[#1f1a17]/15 scroll-mt-24">
       <img src="media/IMG_3432.jpg" alt="Contact Uniglobe IT Club" class="w-full h-[390px] object-cover">
       <div class="absolute inset-0 bg-[#1f1a17]/82 flex flex-col items-center justify-center text-center px-5">
@@ -711,7 +682,7 @@
 
   </main>
 
-  <!-- 8. FOOTER -->
+  <!-- 7. FOOTER -->
   <footer class="border-t border-[#1f1a17]/15 bg-[#faf4eb] pt-14 pb-10 px-6">
     <div class="max-w-7xl mx-auto space-y-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
@@ -812,11 +783,6 @@
       </div>
       <div id="legal-modal-body" class="p-6 overflow-y-auto text-xs sm:text-sm text-[#5c534b] space-y-3 leading-relaxed"></div>
     </div>
-  </div>
-
-  <!-- GALLERY LIGHTBOX -->
-  <div id="gallery-lightbox" class="hidden fixed inset-0 z-50 bg-[#1f1a17]/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
-    <img id="lightbox-img" src="" alt="Preview" class="max-h-[88vh] max-w-[92vw] rounded-2xl border border-white/20 shadow-2xl object-contain">
   </div>
 
   <!-- EVENT RSVP MODAL -->
@@ -1520,7 +1486,7 @@
       hydrateFromSupabase();
 
       // =========================================================
-      // 7. RSVP MODAL, GALLERY LIGHTBOX, LEGAL MODAL & INQUIRY DESK
+      // 7. RSVP MODAL, LEGAL MODAL & INQUIRY DESK
       // =========================================================
       document.getElementById("btn-close-modal").onclick = () => document.getElementById("rsvp-modal").classList.add("hidden");
       document.getElementById("rsvp-modal").addEventListener("click", (e) => {
@@ -1557,19 +1523,6 @@
           e.target.reset();
         }
       });
-
-      document.querySelectorAll("[data-lightbox]").forEach((tile) => {
-        tile.addEventListener("click", () => {
-          document.getElementById("lightbox-img").src = tile.dataset.lightbox;
-          document.getElementById("gallery-lightbox").classList.remove("hidden");
-        });
-      });
-
-      document.getElementById("btn-view-all-gallery").onclick = (e) => {
-        const extra = document.getElementById("gallery-extra");
-        const hidden = extra.classList.toggle("hidden");
-        e.currentTarget.textContent = hidden ? "View All →" : "Show Less ↑";
-      };
 
       const LEGAL_DOCS = {
         privacy: {
