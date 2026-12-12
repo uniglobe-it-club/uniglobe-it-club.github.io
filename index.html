@@ -10,7 +10,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <style>
@@ -32,50 +32,32 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-
-    /* EDITORIAL CURTAIN PRELOADER */
     #editorial-loader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background-color: var(--bg-cream);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1.25rem;
-      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+      position: fixed; inset: 0; z-index: 9999; background: var(--bg-cream);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem;
+      transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1);
     }
-    #editorial-loader.loader-exit {
-      transform: translateY(-100%);
-      pointer-events: none;
-    }
-    .loader-crest { position: relative; width: 116px; height: 116px; display: flex; align-items: center; justify-content: center; }
+    #editorial-loader.loader-exit { transform: translateY(-100%); pointer-events: none; }
+    .loader-crest { position: relative; width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; }
     .loader-ring { position: absolute; inset: 0; animation: spinSlow 10s linear infinite; }
-    .loader-logo { width: 58px; height: 58px; border-radius: 9999px; object-fit: cover; background: #fff; padding: 3px; border: 1px solid var(--border-hairline); }
-    .loader-track { width: 170px; height: 2px; background: rgba(31, 26, 23, 0.14); border-radius: 9999px; overflow: hidden; }
-    .loader-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1f1a17 0%, #f6be2c 100%); animation: fillBar 1s ease forwards; }
+    .loader-logo { width: 54px; height: 54px; border-radius: 9999px; object-fit: cover; background: #fff; padding: 2px; border: 1px solid var(--border-hairline); }
+    .loader-track { width: 160px; height: 2px; background: rgba(31, 26, 23, 0.14); border-radius: 9999px; overflow: hidden; }
+    .loader-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1f1a17 0%, #f6be2c 100%); animation: fillBar 0.9s ease forwards; }
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes fillBar { to { width: 100%; } }
 
-    .font-editorial { font-family: 'Playfair Display', 'Instrument Serif', Georgia, serif; letter-spacing: -0.02em; }
-    .editorial-card {
-      background-color: var(--card-cream);
-      border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+    .font-editorial { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; }
+    .editorial-card { background: var(--card-cream); border: 1px solid var(--border-hairline); border-radius: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .editorial-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(31, 26, 23, 0.14); }
-    .btn-gold { background-color: var(--gold-cta); color: var(--ink-espresso); font-weight: 700; border-radius: 10px; transition: background-color 0.18s ease, transform 0.15s ease; }
-    .btn-gold:hover:not(:disabled) { background-color: var(--gold-hover); transform: translateY(-1px); }
-    .btn-outline { border: 1px solid var(--ink-espresso); color: var(--ink-espresso); background: transparent; border-radius: 10px; font-weight: 600; transition: background-color 0.18s ease, color 0.18s ease; }
-    .btn-outline:hover:not(:disabled) { background-color: var(--ink-espresso); color: var(--bg-cream); }
+    .btn-gold { background: var(--gold-cta); color: var(--ink-espresso); font-weight: 700; border-radius: 10px; transition: background-color 0.18s ease, transform 0.15s ease; }
+    .btn-gold:hover:not(:disabled) { background: var(--gold-hover); transform: translateY(-1px); }
+    .btn-outline { border: 1px solid var(--ink-espresso); color: var(--ink-espresso); background: transparent; border-radius: 10px; font-weight: 600; transition: all 0.18s ease; }
+    .btn-outline:hover:not(:disabled) { background: var(--ink-espresso); color: var(--bg-cream); }
     .vertical-month { writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1; }
-    .editorial-input {
-      width: 100%; background: #fff; border: 1px solid var(--border-hairline);
-      border-radius: 10px; padding: 0.65rem 0.9rem; font-size: 0.875rem; color: var(--ink-espresso); outline: none;
-    }
+    .editorial-input { width: 100%; background: #fff; border: 1px solid var(--border-hairline); border-radius: 10px; padding: 0.65rem 0.9rem; font-size: 0.875rem; color: var(--ink-espresso); outline: none; }
     .editorial-input:focus { border-color: var(--ink-espresso); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -94,91 +76,79 @@
       <img src="logo.png" alt="Uniglobe IT Club" class="loader-logo">
     </div>
     <div class="text-center">
-      <div class="font-editorial text-2xl font-semibold text-[#1f1a17]">Uniglobe IT Club</div>
-      <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#5c534b] mt-0.5">Kamaladi · Kathmandu</div>
+      <div class="font-editorial text-2xl font-semibold">Uniglobe IT Club</div>
+      <div class="text-[10px] font-bold uppercase tracking-[0.24em] text-[#5c534b] mt-0.5">Kamaladi · Kathmandu</div>
     </div>
     <div class="loader-track"><div class="loader-fill"></div></div>
   </div>
 
-  <!-- TOP EDITORIAL NAVIGATION BAR (LOGO + ALL SECTIONS BESIDE IT) -->
-  <header class="sticky top-3 z-50 px-4 sm:px-8">
-    <nav class="max-w-7xl mx-auto bg-[#faf4eb]/95 backdrop-blur-md border border-[#1f1a17]/15 rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-sm">
-      <!-- Brand Logo + Club Name -->
-      <a href="#home" class="flex items-center gap-2.5 no-underline text-[#1f1a17] shrink-0">
-        <img src="logo.png" alt="Uniglobe IT Club Logo" class="h-9 w-9 rounded-full object-cover border border-[#1f1a17]/20 bg-white p-0.5">
-        <span class="font-editorial text-lg sm:text-xl font-semibold tracking-tight">Uniglobe IT Club</span>
-      </a>
-
-      <!-- All Page Sections (Right Beside Brand on Top) -->
-      <div class="hidden lg:flex items-center gap-6 text-[11px] font-bold uppercase tracking-widest text-[#1f1a17]/80">
-        <a href="#home" class="hover:text-[#1f1a17] no-underline transition">Home</a>
-        <a href="#about" class="hover:text-[#1f1a17] no-underline transition">About</a>
-        <a href="#events" class="hover:text-[#1f1a17] no-underline transition">Events</a>
-        <a href="#bod" class="hover:text-[#1f1a17] no-underline transition">BOD</a>
-        <a href="#tracks" class="hover:text-[#1f1a17] no-underline transition">Tracks</a>
-        <a href="#gallery" class="hover:text-[#1f1a17] no-underline transition">Gallery</a>
-        <a href="#contact" class="hover:text-[#1f1a17] no-underline transition">Contact</a>
-      </div>
-
-      <!-- Auth CTA + Mobile Menu Toggle -->
-      <div class="flex items-center gap-2 shrink-0">
-        <a id="nav-auth-btn" href="login.html" class="btn-gold px-4 py-2 text-[11px] uppercase tracking-wider no-underline">
-          Member Sign In →
+  <!-- ALWAYS-VISIBLE TOP NAVBAR (DESKTOP INLINE + MOBILE SCROLLABLE STRIP) -->
+  <header class="sticky top-3 z-50 px-3 sm:px-8">
+    <nav class="max-w-7xl mx-auto bg-[#faf4eb]/95 backdrop-blur-md border border-[#1f1a17]/15 rounded-2xl px-4 sm:px-6 py-2.5 shadow-sm">
+      <!-- Top Row: Logo + Brand | Desktop Links | Sign In -->
+      <div class="flex items-center justify-between gap-3">
+        <a href="#home" class="flex items-center gap-2.5 no-underline text-[#1f1a17] shrink-0">
+          <img src="logo.png" alt="Uniglobe IT Club Logo" class="h-9 w-9 rounded-full object-cover border border-[#1f1a17]/20 bg-white p-0.5">
+          <span class="font-editorial text-lg sm:text-xl font-semibold tracking-tight whitespace-nowrap">Uniglobe IT Club</span>
         </a>
-        <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="lg:hidden rounded-xl border border-[#1f1a17]/20 p-2 text-[#1f1a17] hover:bg-[#1f1a17]/5 cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-    </nav>
 
-    <!-- Mobile / Tablet Section Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl border border-[#1f1a17]/15 bg-[#faf4eb] p-4 shadow-md">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold uppercase tracking-wider text-[#1f1a17]/85">
-        <a href="#home" class="px-3 py-2 rounded-lg hover:bg-[#1f1a17]/5 no-underline">Home</a>
-        <a href="#about" class="px-3 py-2 rounded-lg hover:bg-[#1f1a17]/5 no-underline">About</a>
-        <a href="#events" class="px-3 py-2 rounded-lg hover:bg-[#1f1a17]/5 no-underline">Events</a>
-        <a href="#bod" class="px-3 py-2 rounded-lg hover:bg-[#1f1a17]/5 no-underline">BOD</a>
-        <a href="#tracks" class="px-3 py-2 rounded-lg hover:bg-[#1f1a17]/5 no-underline">Tracks</a>
-        <a href="#gallery" class="px-3 py-2 rounded-lg hover:bg-[#1f1a17]/5 no-underline">Gallery</a>
-        <a href="#contact" class="px-3 py-2 rounded-lg hover:bg-[#1f1a17]/5 no-underline">Contact</a>
-        <a href="events.html" class="px-3 py-2 rounded-lg hover:bg-[#1f1a17]/5 no-underline">Events Hub</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="home" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-20 space-y-24">
-
-    <!-- 1. HERO BANNER -->
-    <section class="relative h-[500px] sm:h-[580px] rounded-3xl overflow-hidden border border-[#1f1a17]/15 shadow-sm">
-      <img id="hero-bg-img" src="media/IMG_3390.jpg" alt="Uniglobe IT Club" class="w-full h-full object-cover transition-all duration-700">
-      <div class="absolute inset-0 bg-gradient-to-t from-[#1f1a17]/90 via-[#1f1a17]/35 to-transparent"></div>
-
-      <div class="absolute inset-x-0 bottom-0 p-7 sm:p-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div class="max-w-2xl space-y-3 text-white">
-          <span class="inline-block px-3 py-1 rounded-full bg-[#faf4eb]/15 backdrop-blur-sm border border-white/20 text-[11px] font-semibold uppercase tracking-widest text-[#f6be2c]">
-            Uniglobe Secondary School / College · Kamaladi, Kathmandu
-          </span>
-          <h1 id="hero-title" class="font-editorial text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.06] font-medium text-white">
-            Engineering the Next Wave of Student Builders
-          </h1>
-          <p id="hero-subtitle" class="text-sm sm:text-base text-white/85 max-w-xl leading-relaxed">
-            The official student technology collective of Uniglobe College—bridging classroom learning with software engineering, AI, cybersecurity, and hackathons.
-          </p>
+        <!-- Desktop Section Links (Right Beside IT Club) -->
+        <div class="hidden lg:flex items-center gap-6 text-[11px] font-bold uppercase tracking-widest text-[#1f1a17]/80">
+          <a href="#home" class="hover:text-[#1f1a17] no-underline transition">Home</a>
+          <a href="#about" class="hover:text-[#1f1a17] no-underline transition">About</a>
+          <a href="#events" class="hover:text-[#1f1a17] no-underline transition">Events</a>
+          <a href="#bod" class="hover:text-[#1f1a17] no-underline transition">BOD</a>
+          <a href="#tracks" class="hover:text-[#1f1a17] no-underline transition">Tracks</a>
+          <a href="#gallery" class="hover:text-[#1f1a17] no-underline transition">Gallery</a>
+          <a href="#contact" class="hover:text-[#1f1a17] no-underline transition">Contact</a>
         </div>
 
+        <a id="nav-auth-btn" href="login.html" class="btn-gold px-3.5 sm:px-4 py-2 text-[11px] uppercase tracking-wider no-underline whitespace-nowrap shrink-0">
+          Member Sign In →
+        </a>
+      </div>
+
+      <!-- Mobile & Tablet Always-Visible Top Section Bar -->
+      <div class="lg:hidden mt-2.5 pt-2 border-t border-[#1f1a17]/10 flex items-center gap-4 overflow-x-auto no-scrollbar text-[11px] font-bold uppercase tracking-wider text-[#1f1a17]/85">
+        <a href="#home" class="whitespace-nowrap hover:text-[#1f1a17] no-underline">Home</a>
+        <a href="#about" class="whitespace-nowrap hover:text-[#1f1a17] no-underline">About</a>
+        <a href="#events" class="whitespace-nowrap hover:text-[#1f1a17] no-underline">Events</a>
+        <a href="#bod" class="whitespace-nowrap hover:text-[#1f1a17] no-underline">BOD</a>
+        <a href="#tracks" class="whitespace-nowrap hover:text-[#1f1a17] no-underline">Tracks</a>
+        <a href="#gallery" class="whitespace-nowrap hover:text-[#1f1a17] no-underline">Gallery</a>
+        <a href="#contact" class="whitespace-nowrap hover:text-[#1f1a17] no-underline">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home" class="max-w-7xl mx-auto px-4 sm:px-8 pt-5 pb-20 space-y-24">
+
+    <!-- 1. HERO BANNER -->
+    <section class="relative h-[490px] sm:h-[580px] rounded-3xl overflow-hidden border border-[#1f1a17]/15 shadow-sm">
+      <img id="hero-bg-img" src="media/IMG_3390.jpg" alt="Uniglobe IT Club" class="w-full h-full object-cover transition-all duration-700">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#1f1a17]/90 via-[#1f1a17]/35 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 p-6 sm:p-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl space-y-3 text-white">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#faf4eb]/15 backdrop-blur-sm border border-white/20 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#f6be2c]">
+            Uniglobe Secondary School / College · Kamaladi, Kathmandu
+          </span>
+          <h1 id="hero-title" class="font-editorial text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] font-medium text-white">
+            Engineering the Next Wave of Student Builders
+          </h1>
+          <p id="hero-subtitle" class="text-xs sm:text-base text-white/85 max-w-xl leading-relaxed">
+            The official technology collective of Uniglobe College. Hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons.
+          </p>
+        </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a id="hero-sso-btn" href="login.html" class="btn-gold px-6 py-3.5 text-xs uppercase tracking-widest no-underline shadow-md">
+          <a id="hero-sso-btn" href="login.html" class="btn-gold px-5 sm:px-6 py-3 text-xs uppercase tracking-widest no-underline shadow-md">
             Join with College SSO →
           </a>
-          <a href="#events" class="px-6 py-3.5 rounded-[10px] border border-white/40 bg-white/10 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-[#1f1a17] transition no-underline">
+          <a href="#events" class="px-5 py-3 rounded-[10px] border border-white/40 bg-white/10 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-[#1f1a17] transition no-underline">
             Upcoming Events
           </a>
         </div>
       </div>
-
-      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2">
+      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2">
         <button type="button" data-slide="0" class="hero-dot w-2.5 h-2.5 rounded-full bg-white cursor-pointer" aria-label="Slide 1"></button>
         <button type="button" data-slide="1" class="hero-dot w-2 h-2 rounded-full bg-white/45 cursor-pointer" aria-label="Slide 2"></button>
         <button type="button" data-slide="2" class="hero-dot w-2 h-2 rounded-full bg-white/45 cursor-pointer" aria-label="Slide 3"></button>
@@ -186,11 +156,11 @@
     </section>
 
     <!-- 2. ABOUT US -->
-    <section id="about" class="space-y-10 scroll-mt-24">
+    <section id="about" class="space-y-10 scroll-mt-28">
       <h2 class="font-editorial text-4xl sm:text-5xl font-medium">About Us</h2>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-5 flex flex-col items-center lg:items-start space-y-6">
-          <div class="relative w-60 h-60 sm:w-68 sm:h-68 flex items-center justify-center">
+          <div class="relative w-60 h-60 flex items-center justify-center">
             <svg viewBox="0 0 260 260" class="w-full h-full text-[#1f1a17]/20">
               <defs><path id="crestCircle" d="M 130, 130 m -98, 0 a 98,98 0 1,1 196,0 a 98,98 0 1,1 -196,0" /></defs>
               <circle cx="130" cy="130" r="120" fill="none" stroke="currentColor" stroke-width="2" />
@@ -199,193 +169,133 @@
                 <textPath href="#crestCircle" startOffset="4%">UNIGLOBE IT CLUB · KATHMANDU ·</textPath>
               </text>
             </svg>
-            <img src="logo.png" alt="Uniglobe IT Club Emblem" class="absolute w-26 h-26 rounded-full object-cover border border-[#1f1a17]/15 bg-white p-2">
+            <img src="logo.png" alt="Uniglobe IT Club Emblem" class="absolute w-24 h-24 rounded-full object-cover border border-[#1f1a17]/15 bg-white p-1.5">
           </div>
-          <p class="font-editorial text-xl sm:text-2xl text-[#1f1a17] leading-snug max-w-md">
-            Built by students at Uniglobe Secondary School / College to turn curiosity into working software, hardware, and digital innovation.
+          <p class="font-editorial text-xl sm:text-2xl leading-snug max-w-md">
+            Built by students at Uniglobe Secondary School / College to turn curiosity into real software, hardware, and digital innovation.
           </p>
         </div>
 
         <div class="lg:col-span-7 space-y-6">
           <div class="space-y-3">
-            <h3 class="text-xl font-bold text-[#1f1a17]">Who we are</h3>
+            <h3 class="text-xl font-bold">Who we are</h3>
             <p class="text-sm sm:text-base text-[#5c534b] leading-relaxed">
-              Uniglobe IT Club is the official student-led technology community at Uniglobe Secondary School / College, Kamaladi. We organize hands-on coding workshops, inter-college hackathons, BIT quizzes, esports tournaments, and digital media showcases—giving students a collaborative space to learn, build, and lead.
+              Uniglobe IT Club is the official student-led technology organization at Uniglobe Secondary School / College, Kamaladi. We organize coding bootcamps, hackathons, BIT quizzes, esports tournaments, and digital media workshops for students to learn, build, and lead.
             </p>
           </div>
-          <!-- Dynamic Club Goals from CMS (club_goals) -->
           <div id="goals-pills" class="flex flex-wrap gap-2"></div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-            <div class="h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15">
-              <img src="media/IMG_3394.jpg" alt="Uniglobe IT Club Workshop" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            <div class="h-56 rounded-2xl overflow-hidden border border-[#1f1a17]/15">
+              <img src="media/IMG_3394.jpg" alt="Uniglobe IT Club Workshop" class="w-full h-full object-cover">
             </div>
-            <div class="h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15">
-              <img src="media/IMG_3401.jpg" alt="Uniglobe Student Builders" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            <div class="h-56 rounded-2xl overflow-hidden border border-[#1f1a17]/15">
+              <img src="media/IMG_3401.jpg" alt="Uniglobe Student Builders" class="w-full h-full object-cover">
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. UPCOMING EVENTS (100% LIVE FROM CMS club_events — ZERO FAKE EVENTS OR PHOTOS) -->
-    <section id="events" class="space-y-8 scroll-mt-24">
+    <!-- 3. UPCOMING EVENTS (100% LIVE FROM CMS club_events — NO FAKE DETAILS OR PHOTOS) -->
+    <section id="events" class="space-y-8 scroll-mt-28">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 class="font-editorial text-4xl sm:text-5xl font-medium">Upcoming Events</h2>
-          <p class="text-sm text-[#5c534b] mt-1">Official events published directly from the Uniglobe IT Club Executive CMS.</p>
+          <p class="text-sm text-[#5c534b] mt-1">Published live from the Executive CMS.</p>
         </div>
-        <a href="events.html" class="btn-outline px-5 py-2.5 text-xs uppercase tracking-widest no-underline">
-          All Events →
-        </a>
+        <a href="events.html" class="btn-outline px-5 py-2.5 text-xs uppercase tracking-widest no-underline">All Events →</a>
       </div>
-
       <div id="home-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="editorial-card p-6 text-sm text-[#5c534b] md:col-span-2 lg:col-span-3">
-          Loading published events from database...
-        </div>
+        <div class="editorial-card p-6 text-sm text-[#5c534b] md:col-span-2 lg:col-span-3">Loading events from CMS...</div>
       </div>
     </section>
 
-    <!-- 4. BOARD OF DIRECTORS / BOD (100% LIVE FROM CMS bod_members) -->
-    <section id="bod" class="space-y-8 scroll-mt-24">
+    <!-- 4. BOARD OF DIRECTORS (100% LIVE FROM CMS bod_members) -->
+    <section id="bod" class="space-y-8 scroll-mt-28">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Leadership</span>
           <h2 class="font-editorial text-4xl sm:text-5xl font-medium mt-0.5">Board of Directors</h2>
         </div>
-        <p class="text-xs text-[#5c534b]">Managed live via Executive CMS</p>
+        <span class="text-xs text-[#5c534b]">Editable via Executive CMS</span>
       </div>
-
       <div id="bod-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-        <div class="editorial-card p-6 text-sm text-[#5c534b] sm:col-span-2 md:col-span-3 lg:col-span-4">
-          Loading Board of Directors...
-        </div>
+        <div class="editorial-card p-6 text-sm text-[#5c534b] sm:col-span-2 md:col-span-3 lg:col-span-4">Loading Board of Directors...</div>
       </div>
     </section>
 
     <!-- 5. SIGNATURE CLUB TRACKS -->
-    <section id="tracks" class="space-y-6 scroll-mt-24">
+    <section id="tracks" class="space-y-6 scroll-mt-28">
       <div>
         <h2 class="font-editorial text-3xl sm:text-4xl font-medium">Signature Club Tracks</h2>
-        <p class="text-sm text-[#5c534b] mt-1">Explore dedicated portals for our flagship programs.</p>
+        <p class="text-sm text-[#5c534b] mt-1">Dedicated portals for our flagship campus programs.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <a href="hackathon/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">01 · Build</span>
-            <h3 class="font-editorial text-2xl font-medium mt-1">Hackathon</h3>
-            <p class="text-xs text-[#5c534b] mt-1.5 leading-relaxed">Rapid prototyping, problem solving, and live demos.</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">01 · Build</span><h3 class="font-editorial text-2xl font-medium mt-1">Hackathon</h3><p class="text-xs text-[#5c534b] mt-1.5">Rapid prototyping &amp; product demos.</p></div>
           <span class="text-xs font-bold uppercase tracking-wider">Open Portal →</span>
         </a>
         <a href="workshops/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">02 · Learn</span>
-            <h3 class="font-editorial text-2xl font-medium mt-1">Workshops</h3>
-            <p class="text-xs text-[#5c534b] mt-1.5 leading-relaxed">Web development, AI tools, Git/GitHub, and UI/UX.</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">02 · Learn</span><h3 class="font-editorial text-2xl font-medium mt-1">Workshops</h3><p class="text-xs text-[#5c534b] mt-1.5">Web dev, AI, Git &amp; UI/UX labs.</p></div>
           <span class="text-xs font-bold uppercase tracking-wider">Open Portal →</span>
         </a>
         <a href="bit-quiz/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">03 · Compete</span>
-            <h3 class="font-editorial text-2xl font-medium mt-1">BIT Quiz</h3>
-            <p class="text-xs text-[#5c534b] mt-1.5 leading-relaxed">Computer science, logic, and tech trivia competitions.</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">03 · Compete</span><h3 class="font-editorial text-2xl font-medium mt-1">BIT Quiz</h3><p class="text-xs text-[#5c534b] mt-1.5">CS fundamentals &amp; tech trivia.</p></div>
           <span class="text-xs font-bold uppercase tracking-wider">Open Portal →</span>
         </a>
         <a href="esports/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">04 · Arena</span>
-            <h3 class="font-editorial text-2xl font-medium mt-1">Esports</h3>
-            <p class="text-xs text-[#5c534b] mt-1.5 leading-relaxed">Campus tournaments, shoutcasting, and strategy leagues.</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">04 · Arena</span><h3 class="font-editorial text-2xl font-medium mt-1">Esports</h3><p class="text-xs text-[#5c534b] mt-1.5">Campus leagues &amp; tournaments.</p></div>
           <span class="text-xs font-bold uppercase tracking-wider">Open Portal →</span>
         </a>
         <a href="reel-making/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">05 · Create</span>
-            <h3 class="font-editorial text-2xl font-medium mt-1">Reel Making</h3>
-            <p class="text-xs text-[#5c534b] mt-1.5 leading-relaxed">Tech storytelling, motion editing, and digital media.</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">05 · Create</span><h3 class="font-editorial text-2xl font-medium mt-1">Reel Making</h3><p class="text-xs text-[#5c534b] mt-1.5">Tech storytelling &amp; motion media.</p></div>
           <span class="text-xs font-bold uppercase tracking-wider">Open Portal →</span>
         </a>
       </div>
     </section>
 
-    <!-- 6. GALLERY (CMS gallery_posts WITH CAMPUS MEDIA FALLBACK + LIGHTBOX) -->
-    <section id="gallery" class="space-y-8 scroll-mt-24">
+    <!-- 6. GALLERY -->
+    <section id="gallery" class="space-y-8 scroll-mt-28">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Events Gallery</span>
           <h2 class="font-editorial text-4xl sm:text-5xl font-medium mt-0.5">Club Moments</h2>
         </div>
-        <p class="text-xs text-[#5c534b]">Click any photo to view full-screen</p>
+        <span class="text-xs text-[#5c534b]">Click any photo to zoom</span>
       </div>
-
       <div id="gallery-masonry" class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        <div class="md:col-span-3 h-64 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3390.jpg">
-          <img src="media/IMG_3390.jpg" alt="Uniglobe IT Club Gallery" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-        </div>
-        <div class="md:col-span-6 h-64 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3391.jpg">
-          <img src="media/IMG_3391.jpg" alt="Uniglobe IT Club Gallery" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-        </div>
-        <div class="md:col-span-3 h-64 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3393.jpg">
-          <img src="media/IMG_3393.jpg" alt="Uniglobe IT Club Gallery" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-        </div>
-        <div class="md:col-span-3 h-64 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3395.jpg">
-          <img src="media/IMG_3395.jpg" alt="Uniglobe IT Club Gallery" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-        </div>
-        <div class="md:col-span-3 h-64 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3396.jpg">
-          <img src="media/IMG_3396.jpg" alt="Uniglobe IT Club Gallery" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-        </div>
-        <div class="md:col-span-6 h-64 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3403.jpg">
-          <img src="media/IMG_3403.jpg" alt="Uniglobe IT Club Gallery" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-        </div>
+        <div class="md:col-span-3 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3390.jpg"><img src="media/IMG_3390.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
+        <div class="md:col-span-6 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3391.jpg"><img src="media/IMG_3391.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
+        <div class="md:col-span-3 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3393.jpg"><img src="media/IMG_3393.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
+        <div class="md:col-span-3 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3395.jpg"><img src="media/IMG_3395.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
+        <div class="md:col-span-3 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3396.jpg"><img src="media/IMG_3396.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
+        <div class="md:col-span-6 h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3403.jpg"><img src="media/IMG_3403.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
       </div>
-
       <div id="gallery-extra" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
-        <div class="h-56 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3406.jpg">
-          <img src="media/IMG_3406.jpg" alt="Campus Highlight" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-        </div>
-        <div class="h-56 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3410.jpg">
-          <img src="media/IMG_3410.jpg" alt="Campus Highlight" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-        </div>
-        <div class="h-56 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3419.jpg">
-          <img src="media/IMG_3419.jpg" alt="Campus Highlight" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-        </div>
-        <div class="h-56 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3426.jpg">
-          <img src="media/IMG_3426.jpg" alt="Campus Highlight" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-        </div>
+        <div class="h-52 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3406.jpg"><img src="media/IMG_3406.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
+        <div class="h-52 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3410.jpg"><img src="media/IMG_3410.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
+        <div class="h-52 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3419.jpg"><img src="media/IMG_3419.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
+        <div class="h-52 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" data-lightbox="media/IMG_3426.jpg"><img src="media/IMG_3426.jpg" alt="Gallery" class="w-full h-full object-cover"></div>
       </div>
-
-      <div class="flex justify-center pt-1">
-        <button id="btn-view-all-gallery" type="button" class="px-6 py-2.5 rounded-full border border-[#1f1a17] text-xs font-bold uppercase tracking-widest hover:bg-[#1f1a17] hover:text-[#f4eadc] transition cursor-pointer">
-          View All →
-        </button>
+      <div class="flex justify-center">
+        <button id="btn-view-all-gallery" type="button" class="px-6 py-2.5 rounded-full border border-[#1f1a17] text-xs font-bold uppercase tracking-widest hover:bg-[#1f1a17] hover:text-[#f4eadc] transition cursor-pointer">View All →</button>
       </div>
     </section>
 
-    <!-- 7. DIRECT INQUIRY DESK (SUPABASE + WEB3FORMS TO CLUB MAIL) -->
-    <section id="contact" class="relative rounded-3xl overflow-hidden border border-[#1f1a17]/15 scroll-mt-24">
-      <img src="media/IMG_3432.jpg" alt="Contact Uniglobe IT Club" class="w-full h-[390px] sm:h-[370px] object-cover">
+    <!-- 7. DIRECT INQUIRY DESK (SUPABASE + WEB3FORMS) -->
+    <section id="contact" class="relative rounded-3xl overflow-hidden border border-[#1f1a17]/15 scroll-mt-28">
+      <img src="media/IMG_3432.jpg" alt="Contact Uniglobe IT Club" class="w-full h-[390px] sm:h-[360px] object-cover">
       <div class="absolute inset-0 bg-[#1f1a17]/80 flex flex-col items-center justify-center text-center px-5">
         <span class="text-xs font-semibold uppercase tracking-widest text-[#f6be2c] mb-1">Direct Club Desk · @uniglobecollege.edu.np</span>
-        <h2 class="font-editorial text-3xl sm:text-5xl text-white font-medium max-w-2xl">
-          Have a Project Idea, Question, or Partnership Inquiry?
-        </h2>
-        <p class="text-xs sm:text-sm text-white/80 max-w-xl mt-2.5 leading-relaxed">
-          Official announcements are sent directly to all Uniglobe student emails. Use this desk to reach the executive committee directly.
+        <h2 class="font-editorial text-3xl sm:text-5xl text-white font-medium max-w-2xl">Have a Project Idea, Question, or Partnership Inquiry?</h2>
+        <p class="text-xs sm:text-sm text-white/80 max-w-xl mt-2 leading-relaxed">
+          Official club announcements go straight to Uniglobe campus emails. Message the executive team directly below.
         </p>
-
         <form id="inquiry-banner-form" class="mt-6 w-full max-w-2xl flex flex-col sm:flex-row items-stretch bg-[#faf4eb] rounded-2xl p-1.5 shadow-lg gap-1.5">
           <input id="inq-name" type="text" required placeholder="Your Name" class="px-3.5 py-2.5 text-sm bg-transparent text-[#1f1a17] placeholder-[#5c534b] outline-none sm:w-36 border-b sm:border-b-0 sm:border-r border-[#1f1a17]/15">
           <input id="inq-email" type="email" required placeholder="College Email" class="px-3.5 py-2.5 text-sm bg-transparent text-[#1f1a17] placeholder-[#5c534b] outline-none sm:w-48 border-b sm:border-b-0 sm:border-r border-[#1f1a17]/15">
           <input id="inq-message" type="text" required placeholder="Write your message or inquiry..." class="px-3.5 py-2.5 text-sm bg-transparent text-[#1f1a17] placeholder-[#5c534b] outline-none flex-1">
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#2a1f18] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1f1a17] transition cursor-pointer shrink-0">
-            Send Inquiry
-          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#2a1f18] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1f1a17] transition cursor-pointer shrink-0">Send Inquiry</button>
         </form>
         <p id="inquiry-feedback" class="hidden mt-3 text-xs font-semibold text-[#f6be2c]"></p>
       </div>
@@ -393,11 +303,10 @@
 
   </main>
 
-  <!-- 8. FOOTER WITH CLUB NAME, ADDRESS, GRIEVANCE OFFICE (CMS-EDITABLE) & LEGAL LINKS -->
+  <!-- 8. FOOTER (NAME, ADDRESS, POLICIES & CMS-EDITABLE GRIEVANCE OFFICE) -->
   <footer class="border-t border-[#1f1a17]/15 bg-[#faf4eb] pt-14 pb-10 px-4 sm:px-8">
     <div class="max-w-7xl mx-auto space-y-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-        <!-- Club Identity & Address -->
         <div class="md:col-span-4 space-y-3">
           <a href="#home" class="flex items-center gap-3 no-underline text-[#1f1a17]">
             <img src="logo.png" alt="Uniglobe IT Club" class="h-11 w-11 rounded-full border border-[#1f1a17]/15 bg-white p-0.5">
@@ -406,14 +315,13 @@
               <span class="text-[11px] font-semibold uppercase tracking-wider text-[#5c534b]">Uniglobe Secondary School / College</span>
             </div>
           </a>
-          <p class="text-xs text-[#5c534b] leading-relaxed pt-1">
+          <p class="text-xs text-[#5c534b] leading-relaxed">
             <strong class="text-[#1f1a17]">Address:</strong> Uniglobe Secondary School / College, Kamaladi, Kathmandu 44600, Bagmati Province, Nepal.
           </p>
         </div>
 
-        <!-- Quick Links -->
         <div class="md:col-span-2 space-y-2.5 text-xs">
-          <div class="font-bold uppercase tracking-wider text-[#1f1a17]">Explore</div>
+          <div class="font-bold uppercase tracking-wider">Explore</div>
           <ul class="space-y-2 text-[#5c534b] list-none p-0 m-0">
             <li><a href="#about" class="hover:text-[#1f1a17] no-underline text-inherit">About Us</a></li>
             <li><a href="#events" class="hover:text-[#1f1a17] no-underline text-inherit">Events</a></li>
@@ -422,36 +330,34 @@
           </ul>
         </div>
 
-        <!-- Legal & Policies -->
         <div class="md:col-span-3 space-y-2.5 text-xs">
-          <div class="font-bold uppercase tracking-wider text-[#1f1a17]">Policies &amp; Legal</div>
+          <div class="font-bold uppercase tracking-wider">Policies &amp; Legal</div>
           <ul class="space-y-2 text-[#5c534b] list-none p-0 m-0">
-            <li><button type="button" data-legal-modal="privacy" class="hover:text-[#1f1a17] text-left cursor-pointer">Privacy Policy</button></li>
-            <li><button type="button" data-legal-modal="terms" class="hover:text-[#1f1a17] text-left cursor-pointer">Terms &amp; Conditions</button></li>
-            <li><button type="button" data-legal-modal="grievance" class="hover:text-[#1f1a17] text-left cursor-pointer">Grievance Redressal Policy</button></li>
-            <li><button type="button" id="btn-reopen-cookie" class="hover:text-[#1f1a17] text-left cursor-pointer">Cookie Preferences</button></li>
+            <li><button type="button" data-legal="privacy" class="hover:text-[#1f1a17] text-left cursor-pointer">Privacy Policy</button></li>
+            <li><button type="button" data-legal="terms" class="hover:text-[#1f1a17] text-left cursor-pointer">Terms &amp; Conditions</button></li>
+            <li><button type="button" data-legal="grievance" class="hover:text-[#1f1a17] text-left cursor-pointer">Grievance Office Policy</button></li>
+            <li><button type="button" id="btn-reopen-cookie" class="hover:text-[#1f1a17] text-left cursor-pointer">Cookie Consent</button></li>
           </ul>
         </div>
 
-        <!-- Grievance Office Contact (Live Editable from CMS site_settings) -->
         <div class="md:col-span-3 space-y-2.5 text-xs">
-          <div class="font-bold uppercase tracking-wider text-[#1f1a17]">Grievance Office Contact</div>
+          <div class="font-bold uppercase tracking-wider">Grievance Office Contact</div>
           <div class="space-y-1.5 text-[#5c534b]">
             <div>
-              <span class="font-semibold text-[#1f1a17]">Club Email:</span><br>
-              <a id="grievance-email-link" href="mailto:itclub@uniglobecollege.edu.np" class="underline hover:text-[#1f1a17] text-inherit">itclub@uniglobecollege.edu.np</a>
+              <strong class="text-[#1f1a17]">Club Email:</strong><br>
+              <a id="grievance-email" href="mailto:itclub@uniglobecollege.edu.np" class="underline text-inherit">itclub@uniglobecollege.edu.np</a>
             </div>
             <div>
-              <span class="font-semibold text-[#1f1a17]">Club President:</span><br>
-              <span id="grievance-president-contact">Updated via Executive CMS</span>
+              <strong class="text-[#1f1a17]">Club President:</strong><br>
+              <span id="grievance-president">Contact managed via Executive CMS</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="pt-6 border-t border-[#1f1a17]/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5c534b]">
+      <div class="pt-6 border-t border-[#1f1a17]/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#5c534b]">
         <div>© 2026 Uniglobe IT Club · Uniglobe Secondary School / College, Kamaladi, Kathmandu.</div>
-        <div>Domain Access: @uniglobecollege.edu.np</div>
+        <div>Campus SSO: @uniglobecollege.edu.np</div>
       </div>
     </div>
   </footer>
@@ -459,30 +365,24 @@
   <!-- COOKIE CONSENT BANNER -->
   <div id="cookie-banner" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-50 bg-[#1f1a17] text-[#f4eadc] border border-[#f4eadc]/15 rounded-2xl p-5 shadow-2xl">
     <div class="space-y-1.5">
-      <div class="text-[11px] font-bold uppercase tracking-widest text-[#f6be2c]">Cookie &amp; Session Notice</div>
+      <div class="text-[11px] font-bold uppercase tracking-widest text-[#f6be2c]">Cookie &amp; Session Consent</div>
       <p class="text-xs text-[#f4eadc]/85 leading-relaxed">
-        We use essential browser storage and cookies strictly to keep your <strong>@uniglobecollege.edu.np</strong> sign-in session secure and save your preferences. Read our
-        <button type="button" data-legal-modal="privacy" class="underline text-[#f6be2c] cursor-pointer">Privacy Policy</button>.
+        We use essential cookies and local storage solely to secure your <strong>@uniglobecollege.edu.np</strong> sign-in session and save preferences. See our
+        <button type="button" data-legal="privacy" class="underline text-[#f6be2c] cursor-pointer">Privacy Policy</button>.
       </p>
     </div>
     <div class="mt-4 flex items-center justify-end gap-2.5">
-      <button type="button" id="btn-cookie-essential" class="px-3.5 py-1.5 rounded-lg border border-[#f4eadc]/25 text-xs font-semibold text-[#f4eadc]/85 hover:text-white cursor-pointer">
-        Essential Only
-      </button>
-      <button type="button" id="btn-cookie-accept" class="btn-gold px-4 py-1.5 text-xs uppercase tracking-wider cursor-pointer">
-        Accept
-      </button>
+      <button type="button" id="btn-cookie-essential" class="px-3.5 py-1.5 rounded-lg border border-[#f4eadc]/25 text-xs font-semibold text-[#f4eadc]/85 hover:text-white cursor-pointer">Essential Only</button>
+      <button type="button" id="btn-cookie-accept" class="btn-gold px-4 py-1.5 text-xs uppercase tracking-wider cursor-pointer">Accept</button>
     </div>
   </div>
 
-  <!-- LEGAL MODAL (PRIVACY POLICY / TERMS / GRIEVANCE OFFICE) -->
+  <!-- LEGAL / POLICY MODAL -->
   <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-[#1f1a17]/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#faf4eb] border border-[#1f1a17]/20 rounded-2xl max-w-xl w-full max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="p-6 border-b border-[#1f1a17]/15 flex items-center justify-between gap-4">
+    <div class="bg-[#faf4eb] border border-[#1f1a17]/20 rounded-2xl max-w-lg w-full max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-[#1f1a17]/15 flex items-center justify-between gap-4">
         <h3 id="legal-modal-title" class="font-editorial text-2xl font-medium">Policy</h3>
-        <button type="button" id="btn-close-legal" class="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-[#1f1a17]/20 hover:bg-[#1f1a17] hover:text-white cursor-pointer">
-          Close
-        </button>
+        <button type="button" id="btn-close-legal" class="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-[#1f1a17]/20 hover:bg-[#1f1a17] hover:text-white cursor-pointer">Close</button>
       </div>
       <div id="legal-modal-body" class="p-6 overflow-y-auto text-xs sm:text-sm text-[#5c534b] space-y-3 leading-relaxed"></div>
     </div>
@@ -495,79 +395,50 @@
 
   <!-- EVENT RSVP MODAL -->
   <div id="rsvp-modal" class="hidden fixed inset-0 z-50 bg-[#1f1a17]/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#faf4eb] border border-[#1f1a17]/20 rounded-2xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+    <div class="bg-[#faf4eb] border border-[#1f1a17]/20 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-4">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">Event Registration</span>
           <h3 id="modal-event-title" class="font-editorial text-2xl font-medium mt-0.5">Reserve Your Seat</h3>
         </div>
-        <button type="button" id="btn-close-modal" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border border-[#1f1a17]/20 hover:bg-[#1f1a17] hover:text-white cursor-pointer">
-          Close
-        </button>
+        <button type="button" id="btn-close-modal" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border border-[#1f1a17]/20 hover:bg-[#1f1a17] hover:text-white cursor-pointer">Close</button>
       </div>
-
-      <form id="modal-rsvp-form" class="space-y-3.5">
+      <form id="modal-rsvp-form" class="space-y-3">
         <input type="hidden" id="modal-event-id">
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c534b] mb-1">Full Name</label>
-          <input id="rsvp-full-name" required class="editorial-input" placeholder="Your Full Name">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c534b] mb-1">Campus Email</label>
-          <input id="rsvp-email" type="email" required class="editorial-input" placeholder="name@uniglobecollege.edu.np">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c534b] mb-1">Grade / Section</label>
-          <input id="rsvp-grade" required class="editorial-input" placeholder="e.g., Grade 12 - Science A">
-        </div>
+        <input id="rsvp-full-name" required class="editorial-input" placeholder="Full Name">
+        <input id="rsvp-email" type="email" required class="editorial-input" placeholder="Campus Email (@uniglobecollege.edu.np)">
+        <input id="rsvp-grade" required class="editorial-input" placeholder="Grade / Section (e.g., Grade 12 Science A)">
         <p id="modal-rsvp-msg" class="hidden text-xs font-semibold"></p>
-        <button type="submit" id="modal-rsvp-submit" class="btn-gold w-full py-3 text-xs uppercase tracking-widest cursor-pointer">
-          Confirm RSVP →
-        </button>
+        <button type="submit" id="modal-rsvp-submit" class="btn-gold w-full py-3 text-xs uppercase tracking-widest cursor-pointer">Confirm RSVP →</button>
       </form>
     </div>
   </div>
 
-  <!-- PRELOADER, NAV TOGGLE & COOKIE CONSENT -->
-  <script>
-    (function () {
-      const loader = document.getElementById("editorial-loader");
-      let dismissed = false;
-      function dismissLoader() {
-        if (!loader || dismissed) return;
-        dismissed = true;
-        loader.classList.add("loader-exit");
-        setTimeout(() => loader.remove(), 850);
-      }
-      window.addEventListener("load", () => setTimeout(dismissLoader, 750));
-      setTimeout(dismissLoader, 1500);
-
-      // Mobile menu toggle
-      const mobileBtn = document.getElementById("mobile-menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-      if (mobileBtn && mobileMenu) {
-        mobileBtn.onclick = () => mobileMenu.classList.toggle("hidden");
-        mobileMenu.querySelectorAll("a").forEach(a => a.onclick = () => mobileMenu.classList.add("hidden"));
-      }
-
-      // Cookie consent persistence
-      const cookieBanner = document.getElementById("cookie-banner");
-      if (cookieBanner && !localStorage.getItem("uitc_cookie_consent")) {
-        setTimeout(() => cookieBanner.classList.remove("hidden"), 1100);
-      }
-      const saveConsent = (val) => {
-        localStorage.setItem("uitc_cookie_consent", val);
-        cookieBanner?.classList.add("hidden");
-      };
-      document.getElementById("btn-cookie-accept")?.addEventListener("click", () => saveConsent("accepted"));
-      document.getElementById("btn-cookie-essential")?.addEventListener("click", () => saveConsent("essential"));
-      document.getElementById("btn-reopen-cookie")?.addEventListener("click", () => cookieBanner?.classList.remove("hidden"));
-    })();
-  </script>
-
-  <!-- SUPABASE HYDRATION, LEGAL MODALS & WEB3FORMS -->
   <script>
     "use strict";
+
+    // Preloader + Cookie Consent
+    (function () {
+      const loader = document.getElementById("editorial-loader");
+      let done = false;
+      const closeLoader = () => {
+        if (!loader || done) return;
+        done = true;
+        loader.classList.add("loader-exit");
+        setTimeout(() => loader.remove(), 800);
+      };
+      window.addEventListener("load", () => setTimeout(closeLoader, 650));
+      setTimeout(closeLoader, 1400);
+
+      const banner = document.getElementById("cookie-banner");
+      if (banner && !localStorage.getItem("uitc_cookie_consent")) {
+        setTimeout(() => banner.classList.remove("hidden"), 1000);
+      }
+      const saveConsent = (v) => { localStorage.setItem("uitc_cookie_consent", v); banner?.classList.add("hidden"); };
+      document.getElementById("btn-cookie-accept").onclick = () => saveConsent("accepted");
+      document.getElementById("btn-cookie-essential").onclick = () => saveConsent("essential");
+      document.getElementById("btn-reopen-cookie").onclick = () => banner?.classList.remove("hidden");
+    })();
 
     const WEB3FORMS_ACCESS_KEY = "f412e8ab-37d0-4f7a-be62-716c1616daae";
     const sbClient = window.supabaseClient
@@ -576,55 +447,296 @@
         ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
         : null);
 
-    let grievanceInfo = {
+    let grievance = {
       email: "itclub@uniglobecollege.edu.np",
       presidentName: "Club President",
-      presidentPhone: "Not set yet (editable via Executive CMS)"
+      presidentPhone: "Editable via Executive CMS"
     };
 
     const HERO_SLIDES = [
-      {
-        img: "media/IMG_3390.jpg",
-        title: "Engineering the Next Wave of Student Builders",
-        subtitle: "The official student technology collective of Uniglobe College—bridging classroom learning with software engineering, AI, cybersecurity, and hackathons."
-      },
-      {
-        img: "media/IMG_3393.jpg",
-        title: "Hands-On Workshops, Hackathons & Real Code",
-        subtitle: "Turn classroom theory into working products through peer mentorship, technical workshops, and inter-college competitions."
-      },
-      {
-        img: "media/IMG_3396.jpg",
-        title: "A Student Community Driven by Curiosity",
-        subtitle: "Collaborate with builders across Grade 11, Grade 12, and college cohorts at Uniglobe Secondary School / College, Kamaladi."
-      }
+      { img: "media/IMG_3390.jpg", title: "Engineering the Next Wave of Student Builders", subtitle: "The official technology collective of Uniglobe College. Hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons." },
+      { img: "media/IMG_3393.jpg", title: "Hands-On Workshops, Hackathons & Real Code", subtitle: "Turn classroom theory into working projects through peer mentorship, technical workshops, and inter-college competitions." },
+      { img: "media/IMG_3396.jpg", title: "A Student Community Driven by Curiosity", subtitle: "Collaborate with student builders at Uniglobe Secondary School / College, Kamaladi, Kathmandu." }
     ];
-
     let activeSlide = 0;
 
-    function esc(str) {
-      return String(str ?? "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    function setHeroSlide(index) {
-      activeSlide = index % HERO_SLIDES.length;
+    function setSlide(i) {
+      activeSlide = i % HERO_SLIDES.length;
       const s = HERO_SLIDES[activeSlide];
       document.getElementById("hero-bg-img").src = s.img;
       document.getElementById("hero-title").textContent = s.title;
       document.getElementById("hero-subtitle").textContent = s.subtitle;
-      document.querySelectorAll(".hero-dot").forEach((dot, i) => {
-        dot.className = i === activeSlide
-          ? "hero-dot w-2.5 h-2.5 rounded-full bg-white cursor-pointer"
-          : "hero-dot w-2 h-2 rounded-full bg-white/45 cursor-pointer";
+      document.querySelectorAll(".hero-dot").forEach((d, idx) => {
+        d.className = idx === activeSlide ? "hero-dot w-2.5 h-2.5 rounded-full bg-white cursor-pointer" : "hero-dot w-2 h-2 rounded-full bg-white/45 cursor-pointer";
       });
     }
-    document.querySelectorAll(".hero-dot").forEach(dot => {
-      dot.onclick = () => setHeroSlide(Number(dot.dataset.slide));
-    });
-    setInterval(() => setHeroSlide(activeSlide + 1), 6500);
+    document.querySelectorAll(".hero-dot").forEach(d => d.onclick = () => setSlide(Number(d.dataset.slide)));
+    setInterval(() => setSlide(activeSlide + 1), 6500);
 
-    // Legal & Grievance Modals
-    function openLegalModal(type) {
-      const titleEl = document.getElementById("legal-modal-title");
+    // Legal & Grievance Modal
+    function openLegal(type) {
+      const title = document.getElementById("legal-modal-title");
+      const body = document.getElementById("legal-modal-body");
+      if (type === "privacy") {
+        title.textContent = "Privacy Policy";
+        body.innerHTML = `
+          <p><strong>Uniglobe IT Club</strong> (Uniglobe Secondary School / College, Kamaladi, Kathmandu) collects only the information required for campus authentication (<code>@uniglobecollege.edu.np</code>), event registration, and club inquiries.</p>
+          <p>We do not sell or share student data with third parties. Browser storage is used strictly to preserve Supabase authentication sessions and cookie consent preferences.</p>
+          <p>To request deletion or correction of your submitted details, contact our Grievance Office at <strong>${esc(grievance.email)}</strong>.</p>`;
+      } else if (type === "terms") {
+        title.textContent = "Terms & Conditions";
+        body.innerHTML = `
+          <p>Member portal access is strictly restricted to verified students and faculty holding an official <strong>@uniglobecollege.edu.np</strong> Google Workspace account.</p>
+          <p>All participants in Uniglobe IT Club workshops, hackathons, and digital platforms agree to uphold academic integrity, respectful conduct, and college IT guidelines.</p>
+          <p>Club executives reserve the right to update event schedules, eligibility, and content via the official Executive CMS.</p>`;
+      } else {
+        title.textContent = "Grievance Office";
+        body.innerHTML = `
+          <p>For complaints, data removal requests, event disputes, or code-of-conduct concerns, please contact the Uniglobe IT Club Grievance Office:</p>
+          <p><strong>Official Club Email:</strong> <a href="mailto:${esc(grievance.email)}" class="underline">${esc(grievance.email)}</a><br>
+          <strong>President Contact:</strong> ${esc(grievance.presidentName)} — ${esc(grievance.presidentPhone)}<br>
+          <strong>Campus Office:</strong> Uniglobe Secondary School / College, Kamaladi, Kathmandu.</p>`;
+      }
+      document.getElementById("legal-modal").classList.remove("hidden");
+    }
+    document.querySelectorAll("[data-legal]").forEach(btn => btn.onclick = () => openLegal(btn.dataset.legal));
+    document.getElementById("btn-close-legal").onclick = () => document.getElementById("legal-modal").classList.add("hidden");
+
+    // Lightbox & Gallery Toggle
+    document.querySelectorAll("[data-lightbox]").forEach(el => {
+      el.onclick = () => {
+        document.getElementById("lightbox-img").src = el.dataset.lightbox;
+        document.getElementById("gallery-lightbox").classList.remove("hidden");
+      };
+    });
+    document.getElementById("btn-view-all-gallery").onclick = function () {
+      const extra = document.getElementById("gallery-extra");
+      const hidden = extra.classList.contains("hidden");
+      extra.classList.toggle("hidden");
+      this.textContent = hidden ? "Show Less ↑" : "View All →";
+    };
+
+    function formatDate(dStr) {
+      if (!dStr) return { day: "TBA", month: "" };
+      const d = new Date(dStr);
+      if (Number.isNaN(d.getTime())) return { day: "TBA", month: "" };
+      return { day: String(d.getDate()).padStart(2, "0"), month: d.toLocaleString("en-US", { month: "short" }) };
+    }
+
+    function renderEvents(events) {
+      const grid = document.getElementById("home-events-grid");
+      if (!events || events.length === 0) {
+        grid.innerHTML = `<div class="editorial-card p-7 text-sm text-[#5c534b] md:col-span-2 lg:col-span-3">No upcoming events published yet. Executives can publish events anytime from the CMS.</div>`;
+        return;
+      }
+      grid.innerHTML = events.slice(0, 6).map(ev => {
+        const { day, month } = formatDate(ev.event_date || ev.date);
+        const img = ev.cover_image || ev.image_url || "";
+        const venue = ev.venue || ev.location || "";
+        const time = ev.time_slot || ev.event_time || "";
+        const seats = ev.max_seats || ev.seats || ev.capacity || "";
+        const open = ev.is_open !== false;
+        return `
+          <article class="editorial-card overflow-hidden flex flex-col justify-between">
+            <div>
+              ${img ? `<div class="h-52 w-full overflow-hidden bg-[#1f1a17]/10"><img src="${esc(img)}" alt="${esc(ev.title)}" class="w-full h-full object-cover"></div>` : ""}
+              <div class="p-6 pb-3">
+                <h3 class="text-lg font-bold leading-snug">${esc(ev.title)}</h3>
+                ${ev.description ? `<p class="text-xs text-[#5c534b] mt-2 leading-relaxed">${esc(ev.description)}</p>` : ""}
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2 space-y-4">
+              <div class="flex items-center gap-4 pt-3 border-t border-[#1f1a17]/10">
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="font-editorial text-4xl font-semibold leading-none">${esc(day)}</span>
+                  ${month ? `<span class="vertical-month text-[10px] font-bold uppercase tracking-wider text-[#5c534b]">${esc(month)}</span>` : ""}
+                </div>
+                <div class="space-y-1 text-xs text-[#5c534b] min-w-0">
+                  ${venue ? `<div class="truncate"><strong>Venue:</strong> ${esc(venue)}</div>` : ""}
+                  ${time ? `<div class="truncate"><strong>Time:</strong> ${esc(time)}</div>` : ""}
+                  ${seats ? `<div class="truncate"><strong>Seats:</strong> ${esc(seats)}</div>` : ""}
+                </div>
+              </div>
+              <button type="button" data-rsvp-id="${esc(ev.id)}" data-rsvp-title="${esc(ev.title)}" ${!open ? "disabled" : ""} class="btn-outline w-full py-2.5 text-xs uppercase tracking-widest cursor-pointer">
+                ${open ? "RSVP" : "Registration Closed"}
+              </button>
+            </div>
+          </article>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-rsvp-id]").forEach(btn => {
+        btn.onclick = () => {
+          document.getElementById("modal-event-id").value = btn.dataset.rsvpId;
+          document.getElementById("modal-event-title").textContent = btn.dataset.rsvpTitle;
+          document.getElementById("modal-rsvp-msg").classList.add("hidden");
+          document.getElementById("rsvp-modal").classList.remove("hidden");
+        };
+      });
+    }
+
+    function renderBOD(members) {
+      const grid = document.getElementById("bod-grid");
+      if (!members || members.length === 0) {
+        grid.innerHTML = `<div class="editorial-card p-7 text-sm text-[#5c534b] sm:col-span-2 md:col-span-3 lg:col-span-4">Board of Directors profiles will appear here once added in the Executive CMS.</div>`;
+        return;
+      }
+      grid.innerHTML = members.map(m => {
+        const name = m.full_name || m.name || "Board Member";
+        const role = m.role || m.position || m.title || "Executive";
+        const grade = m.grade || m.batch || "";
+        const photo = m.photo_url || m.avatar_url || m.image_url || "logo.png";
+        return `
+          <article class="editorial-card p-5 flex flex-col items-center text-center gap-3">
+            <img src="${esc(photo)}" alt="${esc(name)}" class="w-20 h-20 rounded-full object-cover border border-[#1f1a17]/15 bg-white">
+            <div>
+              <h3 class="font-editorial text-xl font-semibold leading-tight">${esc(name)}</h3>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#5c534b] mt-1">${esc(role)}</p>
+              ${grade ? `<p class="text-[11px] text-[#5c534b] mt-0.5">${esc(grade)}</p>` : ""}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function applySiteSettings(rows) {
+      if (!rows || rows.length === 0) return;
+      const map = {};
+      rows.forEach(r => {
+        if (r.key) map[r.key] = r.value;
+        if (r.setting_key) map[r.setting_key] = r.setting_value;
+        if (r.club_email) map.club_email = r.club_email;
+        if (r.grievance_email) map.grievance_email = r.grievance_email;
+        if (r.president_name) map.president_name = r.president_name;
+        if (r.president_phone) map.president_phone = r.president_phone;
+      });
+      grievance.email = map.grievance_email || map.club_email || grievance.email;
+      grievance.presidentName = map.president_name || grievance.presidentName;
+      grievance.presidentPhone = map.president_phone || map.grievance_phone || grievance.presidentPhone;
+
+      const emailEl = document.getElementById("grievance-email");
+      emailEl.href = "mailto:" + grievance.email;
+      emailEl.textContent = grievance.email;
+      document.getElementById("grievance-president").textContent = `${grievance.presidentName} · ${grievance.presidentPhone}`;
+    }
+
+    async function hydrate() {
+      if (!sbClient) {
+        renderEvents([]);
+        renderBOD([]);
+        return;
+      }
+
+      const { data: { session } } = await sbClient.auth.getSession();
+      if (session?.user) {
+        document.getElementById("nav-auth-btn").href = "portal.html";
+        document.getElementById("nav-auth-btn").textContent = "Member Hub →";
+        document.getElementById("hero-sso-btn").href = "portal.html";
+        document.getElementById("hero-sso-btn").textContent = "Open Member Hub →";
+        document.getElementById("rsvp-email").value = session.user.email || "";
+      }
+
+      const [evRes, bodRes, goalsRes, galRes, setRes] = await Promise.all([
+        sbClient.from("club_events").select("*").order("event_date", { ascending: true }),
+        sbClient.from("bod_members").select("*").order("display_order", { ascending: true }),
+        sbClient.from("club_goals").select("*").order("display_order", { ascending: true }),
+        sbClient.from("gallery_posts").select("*").order("created_at", { ascending: false }).limit(6),
+        sbClient.from("site_settings").select("*")
+      ]);
+
+      renderEvents(evRes.data || []);
+      renderBOD(bodRes.data || []);
+      applySiteSettings(setRes.data || []);
+
+      if (goalsRes.data?.length) {
+        document.getElementById("goals-pills").innerHTML = goalsRes.data.map(g =>
+          `<span class="px-3 py-1 rounded-full bg-[#faf4eb] border border-[#1f1a17]/15 text-xs font-semibold">${esc(g.title || g.goal_title)}</span>`
+        ).join("");
+      }
+
+      if (galRes.data?.length >= 6) {
+        const spans = ["md:col-span-3", "md:col-span-6", "md:col-span-3", "md:col-span-3", "md:col-span-3", "md:col-span-6"];
+        document.getElementById("gallery-masonry").innerHTML = galRes.data.slice(0, 6).map((p, i) => `
+          <div class="${spans[i]} h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" onclick="document.getElementById('lightbox-img').src='${esc(p.image_url)}';document.getElementById('gallery-lightbox').classList.remove('hidden');">
+            <img src="${esc(p.image_url)}" alt="${esc(p.caption || "Club Gallery")}" class="w-full h-full object-cover">
+          </div>`).join("");
+      }
+    }
+
+    // RSVP Modal Submit
+    document.getElementById("btn-close-modal").onclick = () => document.getElementById("rsvp-modal").classList.add("hidden");
+    document.getElementById("modal-rsvp-form").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!sbClient) return;
+      const btn = document.getElementById("modal-rsvp-submit");
+      const msg = document.getElementById("modal-rsvp-msg");
+      btn.disabled = true;
+      const { error } = await sbClient.from("event_registrations").insert({
+        event_id: document.getElementById("modal-event-id").value,
+        full_name: document.getElementById("rsvp-full-name").value.trim(),
+        email: document.getElementById("rsvp-email").value.trim().toLowerCase(),
+        grade: document.getElementById("rsvp-grade").value.trim()
+      });
+      btn.disabled = false;
+      msg.classList.remove("hidden");
+      if (error) {
+        msg.className = "text-xs font-semibold text-red-700";
+        msg.textContent = "Error: " + error.message;
+      } else {
+        msg.className = "text-xs font-semibold text-emerald-800";
+        msg.textContent = "Registration confirmed!";
+        e.target.reset();
+      }
+    };
+
+    // Inquiry Form (Supabase + Web3Forms)
+    document.getElementById("inquiry-banner-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const fb = document.getElementById("inquiry-feedback");
+      if (!sbClient) return;
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "SENDING...";
+
+      const fullName = document.getElementById("inq-name").value.trim();
+      const email = document.getElementById("inq-email").value.trim().toLowerCase();
+      const message = document.getElementById("inq-message").value.trim();
+
+      try {
+        const { error } = await sbClient.from("club_inquiries").insert({
+          full_name: fullName, email, subject: "Campus & Club Inquiry", message, status: "pending"
+        });
+        if (error) throw error;
+
+        await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `New Uniglobe IT Club Inquiry from ${fullName}`,
+            from_name: "Uniglobe IT Club Website",
+            replyto: email,
+            name: fullName, email, message
+          })
+        });
+
+        fb.classList.remove("hidden");
+        fb.textContent = "Inquiry sent! Delivered to our executive team and club inbox.";
+        form.reset();
+      } catch (err) {
+        fb.classList.remove("hidden");
+        fb.textContent = "Error: " + (err.message || "Please try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    };
+
+    hydrate();
+  </script>
+</body>
+</html>
