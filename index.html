@@ -35,23 +35,13 @@
     }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; }
 
-    /* EDITORIAL CURTAIN PRELOADER (RUNS ON EVERY REFRESH) */
+    /* EDITORIAL CURTAIN PRELOADER */
     #editorial-loader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background-color: #f4eadc;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1.1rem;
+      position: fixed; inset: 0; z-index: 9999; background-color: #f4eadc;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
       transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
     }
-    #editorial-loader.loader-exit {
-      transform: translateY(-100%);
-      pointer-events: none;
-    }
+    #editorial-loader.loader-exit { transform: translateY(-100%); pointer-events: none; }
     .loader-crest { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; }
     .loader-ring { position: absolute; inset: 0; animation: spinSlow 10s linear infinite; }
     .loader-logo { width: 56px; height: 56px; border-radius: 9999px; object-fit: contain; background: #fff; padding: 4px; border: 1px solid rgba(31, 26, 23, 0.16); }
@@ -60,77 +50,39 @@
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes fillBar { to { width: 100%; } }
 
-    /* GUARANTEED TOP NAVBAR */
-    .top-header {
-      position: sticky;
-      top: 12px;
-      z-index: 50;
-      padding: 0 1.5rem;
-    }
+    /* NATIVE TOP NAVBAR */
+    .top-header { position: sticky; top: 12px; z-index: 50; padding: 0 1.5rem; }
     .top-navbar {
-      max-width: 80rem;
-      margin: 0 auto;
-      background: rgba(250, 244, 235, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 0.65rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
+      max-width: 80rem; margin: 0 auto;
+      background: rgba(250, 244, 235, 0.96); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline); border-radius: 16px;
+      padding: 0.65rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
       box-shadow: 0 4px 16px -6px rgba(31, 26, 23, 0.1);
     }
-    .top-brand-group {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      min-width: 0;
-    }
-    .top-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      color: var(--ink-espresso);
-      flex-shrink: 0;
-    }
-    .top-brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 9999px;
-      object-fit: contain;
-      border: 1px solid var(--border-hairline);
-      background: #fff;
-      padding: 2px;
-    }
-    .top-nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.35rem;
-      flex-wrap: wrap;
-    }
+    .top-brand-group { display: flex; align-items: center; gap: 2rem; min-width: 0; }
+    .top-brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ink-espresso); flex-shrink: 0; }
+    .top-brand img { width: 36px; height: 36px; border-radius: 9999px; object-fit: contain; border: 1px solid var(--border-hairline); background: #fff; padding: 2px; }
+    .top-nav-links { display: flex; align-items: center; gap: 1.35rem; flex-wrap: wrap; }
     .top-nav-links a {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: rgba(31, 26, 23, 0.82);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 0.15s ease;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: rgba(31, 26, 23, 0.82); text-decoration: none; white-space: nowrap; transition: color 0.15s ease;
     }
     .top-nav-links a:hover { color: var(--ink-espresso); text-decoration: underline; text-underline-offset: 4px; }
 
     .editorial-card { background: var(--card-cream); border: 1px solid var(--border-hairline); border-radius: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .editorial-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(31, 26, 23, 0.14); }
-    .btn-gold { background: var(--gold-cta); color: var(--ink-espresso); font-weight: 700; border-radius: 10px; transition: background-color 0.18s ease, transform 0.15s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-gold { background: var(--gold-cta); color: var(--ink-espresso); font-weight: 700; border-radius: 10px; transition: background-color 0.18s ease, transform 0.15s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .btn-gold:hover:not(:disabled) { background: var(--gold-hover); transform: translateY(-1px); }
-    .btn-outline { border: 1px solid var(--ink-espresso); color: var(--ink-espresso); background: transparent; border-radius: 10px; font-weight: 600; transition: all 0.18s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-outline { border: 1px solid var(--ink-espresso); color: var(--ink-espresso); background: transparent; border-radius: 10px; font-weight: 600; transition: all 0.18s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .btn-outline:hover:not(:disabled) { background: var(--ink-espresso); color: var(--bg-cream); }
     .vertical-month { writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1; }
     .editorial-input { width: 100%; background: #fff; border: 1px solid var(--border-hairline); border-radius: 10px; padding: 0.65rem 0.9rem; font-size: 0.875rem; color: var(--ink-espresso); outline: none; }
     .editorial-input:focus { border-color: var(--ink-espresso); }
+    #cookie-banner {
+      position: fixed; bottom: 16px; right: 16px; z-index: 9990; max-width: 26rem;
+      background-color: #1f1a17; color: #f4eadc; border: 1px solid rgba(244, 234, 220, 0.18);
+      border-radius: 16px; padding: 1.25rem; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.45);
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -193,20 +145,20 @@
 
   <main id="home" class="max-w-7xl mx-auto px-6 pt-6 pb-20 space-y-24">
 
-    <!-- 1. HERO BANNER -->
+    <!-- 1. HERO BANNER (SYNCED WITH site_settings id=1) -->
     <section class="relative h-[520px] sm:h-[580px] rounded-3xl overflow-hidden border border-[#1f1a17]/15 shadow-sm">
       <img id="hero-bg-img" src="media/IMG_3390.jpg" alt="Uniglobe IT Club" class="w-full h-full object-cover transition-all duration-700">
       <div class="absolute inset-0 bg-gradient-to-t from-[#1f1a17]/90 via-[#1f1a17]/35 to-transparent"></div>
       <div class="absolute inset-x-0 bottom-0 p-8 sm:p-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="max-w-2xl space-y-3 text-white">
-          <span class="inline-block px-3 py-1 rounded-full bg-[#faf4eb]/15 backdrop-blur-sm border border-white/20 text-[11px] font-semibold uppercase tracking-widest text-[#f6be2c]">
-            Uniglobe Secondary School / College · Kamaladi, Kathmandu
+          <span id="hero-badge" class="inline-block px-3 py-1 rounded-full bg-[#faf4eb]/15 backdrop-blur-sm border border-white/20 text-[11px] font-semibold uppercase tracking-widest text-[#f6be2c]">
+            Uniglobe Secondary School / College · Kathmandu
           </span>
           <h1 id="hero-title" class="font-editorial text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.06] font-medium text-white">
-            Engineering the Next Wave of Student Builders
+            Engineering the next wave of <span class="italic text-[#f6be2c]">student builders.</span>
           </h1>
           <p id="hero-subtitle" class="text-sm sm:text-base text-white/85 max-w-xl leading-relaxed">
-            The official student technology collective of Uniglobe College—hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons.
+            The official technology collective of Uniglobe College. Hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -253,7 +205,6 @@
               Uniglobe IT Club is the official student-led technology organization at Uniglobe Secondary School / College, Kamaladi. We organize coding bootcamps, hackathons, BIT quizzes, esports tournaments, and digital media workshops for students to learn, build, and lead.
             </p>
           </div>
-          <div id="goals-pills" class="flex flex-wrap gap-2"></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
             <div class="h-56 rounded-2xl overflow-hidden border border-[#1f1a17]/15">
               <img src="media/IMG_3394.jpg" alt="Uniglobe IT Club Workshop" class="w-full h-full object-cover">
@@ -287,40 +238,64 @@
           <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Leadership</span>
           <h2 class="font-editorial text-4xl sm:text-5xl font-medium mt-0.5">Board of Directors</h2>
         </div>
-        <span class="text-xs text-[#5c534b]">Managed live via Executive CMS</span>
+        <span class="text-xs text-[#5c534b]">Click any executive to view dossier</span>
       </div>
       <div id="bod-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
         <div class="editorial-card p-6 text-sm text-[#5c534b] sm:col-span-2 md:col-span-3 lg:col-span-4">Loading Board of Directors...</div>
       </div>
     </section>
 
-    <!-- 5. SIGNATURE CLUB TRACKS -->
-    <section id="tracks" class="space-y-6 scroll-mt-24">
+    <!-- 5. CORE DIVISION CARDS (SYNCED WITH site_settings.tracks) & EVENT PORTALS -->
+    <section id="tracks" class="space-y-8 scroll-mt-24">
       <div>
-        <h2 class="font-editorial text-3xl sm:text-4xl font-medium">Signature Club Tracks</h2>
-        <p class="text-sm text-[#5c534b] mt-1">Dedicated portals for our flagship campus programs.</p>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Core Divisions</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-medium mt-0.5">What We Build &amp; Lead</h2>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <a href="hackathon/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-4">
-          <div><span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">01 · Build</span><h3 class="font-editorial text-2xl font-medium mt-1">Hackathon</h3><p class="text-xs text-[#5c534b] mt-1.5">Rapid prototyping &amp; product demos.</p></div>
-          <span class="text-xs font-bold uppercase tracking-wider">Open Portal →</span>
-        </a>
-        <a href="workshops/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-4">
-          <div><span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">02 · Learn</span><h3 class="font-editorial text-2xl font-medium mt-1">Workshops</h3><p class="text-xs text-[#5c534b] mt-1.5">Web dev, AI, Git &amp; UI/UX labs.</p></div>
-          <span class="text-xs font-bold uppercase tracking-wider">Open Portal →</span>
-        </a>
-        <a href="bit-quiz/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-4">
-          <div><span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">03 · Compete</span><h3 class="font-editorial text-2xl font-medium mt-1">BIT Quiz</h3><p class="text-xs text-[#5c534b] mt-1.5">CS fundamentals &amp; tech trivia.</p></div>
-          <span class="text-xs font-bold uppercase tracking-wider">Open Portal →</span>
-        </a>
-        <a href="esports/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-4">
-          <div><span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">04 · Arena</span><h3 class="font-editorial text-2xl font-medium mt-1">Esports</h3><p class="text-xs text-[#5c534b] mt-1.5">Campus leagues &amp; tournaments.</p></div>
-          <span class="text-xs font-bold uppercase tracking-wider">Open Portal →</span>
-        </a>
-        <a href="reel-making/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-4">
-          <div><span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">05 · Create</span><h3 class="font-editorial text-2xl font-medium mt-1">Reel Making</h3><p class="text-xs text-[#5c534b] mt-1.5">Tech storytelling &amp; motion media.</p></div>
-          <span class="text-xs font-bold uppercase tracking-wider">Open Portal →</span>
-        </a>
+
+      <!-- Editable Track 01 - Track 03 Cards from CMS -->
+      <div id="core-tracks-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="editorial-card p-6 space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">Track 01</span>
+          <h3 class="font-editorial text-2xl font-medium">Full-Stack &amp; App Systems</h3>
+          <p class="text-xs text-[#5c534b] leading-relaxed">Production web architecture, modern JavaScript frameworks, Git workflows, and shipping real campus software.</p>
+        </div>
+        <div class="editorial-card p-6 space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">Track 02</span>
+          <h3 class="font-editorial text-2xl font-medium">Applied AI &amp; Cybersecurity</h3>
+          <p class="text-xs text-[#5c534b] leading-relaxed">Practical Python automation, LLM integrations, capture-the-flag security drills, and network defense labs.</p>
+        </div>
+        <div class="editorial-card p-6 space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">Track 03</span>
+          <h3 class="font-editorial text-2xl font-medium">Hackathons &amp; Product Design</h3>
+          <p class="text-xs text-[#5c534b] leading-relaxed">UI/UX prototyping, inter-college tech competitions, live broadcast production, and rapid team sprints.</p>
+        </div>
+      </div>
+
+      <!-- Signature Event Sub-Portals -->
+      <div class="pt-2 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Signature Event Portals</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <a href="hackathon/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-3">
+            <div><span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">01 · Build</span><h3 class="font-editorial text-xl font-medium mt-0.5">Hackathon</h3></div>
+            <span class="text-[11px] font-bold uppercase tracking-wider">Open Portal →</span>
+          </a>
+          <a href="workshops/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-3">
+            <div><span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">02 · Learn</span><h3 class="font-editorial text-xl font-medium mt-0.5">Workshops</h3></div>
+            <span class="text-[11px] font-bold uppercase tracking-wider">Open Portal →</span>
+          </a>
+          <a href="bit-quiz/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-3">
+            <div><span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">03 · Compete</span><h3 class="font-editorial text-xl font-medium mt-0.5">BIT Quiz</h3></div>
+            <span class="text-[11px] font-bold uppercase tracking-wider">Open Portal →</span>
+          </a>
+          <a href="esports/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-3">
+            <div><span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">04 · Arena</span><h3 class="font-editorial text-xl font-medium mt-0.5">Esports</h3></div>
+            <span class="text-[11px] font-bold uppercase tracking-wider">Open Portal →</span>
+          </a>
+          <a href="reel-making/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-3">
+            <div><span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">05 · Create</span><h3 class="font-editorial text-xl font-medium mt-0.5">Reel Making</h3></div>
+            <span class="text-[11px] font-bold uppercase tracking-wider">Open Portal →</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -352,14 +327,14 @@
       </div>
     </section>
 
-    <!-- 7. DIRECT INQUIRY DESK (SUPABASE + WEB3FORMS) -->
+    <!-- 7. BOTTOM CTA & DIRECT INQUIRY DESK (SYNCED WITH cta_title & cta_subtitle) -->
     <section id="contact" class="relative rounded-3xl overflow-hidden border border-[#1f1a17]/15 scroll-mt-24">
-      <img src="media/IMG_3432.jpg" alt="Contact Uniglobe IT Club" class="w-full h-[380px] object-cover">
-      <div class="absolute inset-0 bg-[#1f1a17]/80 flex flex-col items-center justify-center text-center px-5">
+      <img src="media/IMG_3432.jpg" alt="Contact Uniglobe IT Club" class="w-full h-[390px] object-cover">
+      <div class="absolute inset-0 bg-[#1f1a17]/82 flex flex-col items-center justify-center text-center px-5">
         <span class="text-xs font-semibold uppercase tracking-widest text-[#f6be2c] mb-1">Direct Club Desk · @uniglobecollege.edu.np</span>
-        <h2 class="font-editorial text-3xl sm:text-5xl text-white font-medium max-w-2xl">Have a Project Idea, Question, or Partnership Inquiry?</h2>
-        <p class="text-xs sm:text-sm text-white/80 max-w-xl mt-2 leading-relaxed">
-          Official club announcements go straight to Uniglobe campus emails. Message the executive team directly below.
+        <h2 id="cta-title" class="font-editorial text-3xl sm:text-5xl text-white font-medium max-w-2xl">Ready to build with Uniglobe IT Club?</h2>
+        <p id="cta-subtitle" class="text-xs sm:text-sm text-white/85 max-w-xl mt-2 leading-relaxed">
+          Sign in using your @uniglobecollege.edu.np Google Workspace account or send a direct inquiry to the executive team below.
         </p>
         <form id="inquiry-banner-form" class="mt-6 w-full max-w-2xl flex flex-col sm:flex-row items-stretch bg-[#faf4eb] rounded-2xl p-1.5 shadow-lg gap-1.5">
           <input id="inq-name" type="text" required placeholder="Your Name" class="px-3.5 py-2.5 text-sm bg-transparent text-[#1f1a17] placeholder-[#5c534b] outline-none sm:w-36 border-b sm:border-b-0 sm:border-r border-[#1f1a17]/15">
@@ -373,7 +348,7 @@
 
   </main>
 
-  <!-- 8. FOOTER (NAME, ADDRESS, POLICIES & CMS-EDITABLE GRIEVANCE OFFICE) -->
+  <!-- 8. FOOTER (SYNCED WITH footer_location & GRIEVANCE OFFICE) -->
   <footer class="border-t border-[#1f1a17]/15 bg-[#faf4eb] pt-14 pb-10 px-6">
     <div class="max-w-7xl mx-auto space-y-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
@@ -382,7 +357,7 @@
             <img src="./logo.png" alt="Uniglobe IT Club" class="h-11 w-11 rounded-full object-contain border border-[#1f1a17]/15 bg-white p-1">
             <div>
               <span class="font-editorial text-2xl font-semibold block leading-none">Uniglobe IT Club</span>
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#5c534b]">Uniglobe Secondary School / College</span>
+              <span id="footer-location" class="text-[11px] font-semibold uppercase tracking-wider text-[#5c534b]">Uniglobe IT Club · Kamaladi, Kathmandu</span>
             </div>
           </a>
           <p class="text-xs text-[#5c534b] leading-relaxed">
@@ -433,7 +408,7 @@
   </footer>
 
   <!-- COOKIE CONSENT BANNER -->
-  <div id="cookie-banner" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-50 bg-[#1f1a17] text-[#f4eadc] border border-[#f4eadc]/15 rounded-2xl p-5 shadow-2xl">
+  <div id="cookie-banner" class="hidden">
     <div class="space-y-1.5">
       <div class="text-[11px] font-bold uppercase tracking-widest text-[#f6be2c]">Cookie &amp; Session Consent</div>
       <p class="text-xs text-[#f4eadc]/85 leading-relaxed">
@@ -444,6 +419,23 @@
     <div class="mt-4 flex items-center justify-end gap-2.5">
       <button type="button" id="btn-cookie-essential" class="px-3.5 py-1.5 rounded-lg border border-[#f4eadc]/25 text-xs font-semibold text-[#f4eadc]/85 hover:text-white cursor-pointer">Essential Only</button>
       <button type="button" id="btn-cookie-accept" class="btn-gold px-4 py-1.5 text-xs uppercase tracking-wider cursor-pointer">Accept</button>
+    </div>
+  </div>
+
+  <!-- BOD DOSSIER MODAL -->
+  <div id="bod-modal" class="hidden fixed inset-0 z-50 bg-[#1f1a17]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#faf4eb] border border-[#1f1a17]/20 rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-[#1f1a17]/15 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img id="bod-modal-photo" src="./logo.png" alt="Executive" class="w-12 h-12 rounded-full object-cover border border-[#1f1a17]/15 bg-white">
+          <div>
+            <h3 id="bod-modal-name" class="font-editorial text-2xl font-medium leading-none">Name</h3>
+            <span id="bod-modal-role" class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Role</span>
+          </div>
+        </div>
+        <button type="button" id="btn-close-bod" class="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-[#1f1a17]/20 hover:bg-[#1f1a17] hover:text-white cursor-pointer">Close</button>
+      </div>
+      <div id="bod-modal-body" class="p-6 overflow-y-auto text-xs sm:text-sm text-[#5c534b] space-y-4 leading-relaxed"></div>
     </div>
   </div>
 
@@ -499,8 +491,7 @@
       document.getElementById("btn-reopen-cookie").onclick = () => banner?.classList.remove("hidden");
 
       const WEB3FORMS_ACCESS_KEY = "f412e8ab-37d0-4f7a-be62-716c1616daae";
-      const sbClient = window.supabaseClient
-        || window.sb
+      const sbClient = window.sb || window.supabaseClient
         || (window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY
           ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
           : null);
@@ -510,11 +501,24 @@
         presidentName: "Club President",
         presidentPhone: "Editable via Executive CMS"
       };
+      let cachedBodMembers = [];
 
       const HERO_SLIDES = [
-        { img: "media/IMG_3390.jpg", title: "Engineering the Next Wave of Student Builders", subtitle: "The official technology collective of Uniglobe College. Hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons." },
-        { img: "media/IMG_3393.jpg", title: "Hands-On Workshops, Hackathons & Real Code", subtitle: "Turn classroom theory into working projects through peer mentorship, technical workshops, and inter-college competitions." },
-        { img: "media/IMG_3396.jpg", title: "A Student Community Driven by Curiosity", subtitle: "Collaborate with student builders at Uniglobe Secondary School / College, Kamaladi, Kathmandu." }
+        {
+          img: "media/IMG_3390.jpg",
+          titleHtml: 'Engineering the next wave of <span class="italic text-[#f6be2c]">student builders.</span>',
+          subtitle: "The official technology collective of Uniglobe College. Hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons."
+        },
+        {
+          img: "media/IMG_3393.jpg",
+          titleHtml: 'Hands-On Workshops, Hackathons &amp; <span class="italic text-[#f6be2c]">Real Code.</span>',
+          subtitle: "Turn classroom theory into working projects through peer mentorship, technical workshops, and inter-college competitions."
+        },
+        {
+          img: "media/IMG_3396.jpg",
+          titleHtml: 'A Student Community Driven by <span class="italic text-[#f6be2c]">Curiosity.</span>',
+          subtitle: "Collaborate with student builders at Uniglobe Secondary School / College, Kamaladi, Kathmandu."
+        }
       ];
       let activeSlide = 0;
 
@@ -526,7 +530,7 @@
         activeSlide = i % HERO_SLIDES.length;
         const s = HERO_SLIDES[activeSlide];
         document.getElementById("hero-bg-img").src = s.img;
-        document.getElementById("hero-title").textContent = s.title;
+        document.getElementById("hero-title").innerHTML = s.titleHtml;
         document.getElementById("hero-subtitle").textContent = s.subtitle;
         document.querySelectorAll(".hero-dot").forEach((d, idx) => {
           d.className = idx === activeSlide ? "hero-dot w-2.5 h-2.5 rounded-full bg-white cursor-pointer" : "hero-dot w-2 h-2 rounded-full bg-white/45 cursor-pointer";
@@ -563,6 +567,7 @@
       }
       document.querySelectorAll("[data-legal]").forEach(btn => btn.onclick = () => openLegal(btn.dataset.legal));
       document.getElementById("btn-close-legal").onclick = () => document.getElementById("legal-modal").classList.add("hidden");
+      document.getElementById("btn-close-bod").onclick = () => document.getElementById("bod-modal").classList.add("hidden");
 
       // Lightbox & Gallery Toggle
       document.querySelectorAll("[data-lightbox]").forEach(el => {
@@ -578,7 +583,7 @@
         this.textContent = hidden ? "Show Less ↑" : "View All →";
       };
 
-    function formatDate(dStr) {
+      function formatDate(dStr) {
         if (!dStr) return { day: "TBA", month: "" };
         const datePart = String(dStr).split(",")[0].trim();
         const d = new Date(datePart);
@@ -642,19 +647,42 @@
         });
       }
 
+      function openBodDossier(idx) {
+        const m = cachedBodMembers[idx];
+        if (!m) return;
+        document.getElementById("bod-modal-photo").src = m.photo || m.photo_url || "./logo.png";
+        document.getElementById("bod-modal-name").textContent = m.name || m.full_name || "Executive";
+        document.getElementById("bod-modal-role").textContent = m.role || m.position || "Board Member";
+        const projects = Array.isArray(m.projects) && m.projects.length
+          ? `<div><strong class="text-[#1f1a17] block mb-1">Key Projects:</strong><ul class="list-disc pl-5 space-y-1">${m.projects.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`
+          : "";
+        const skills = Array.isArray(m.skills) && m.skills.length
+          ? `<div><strong class="text-[#1f1a17] block mb-1.5">Skills:</strong><div class="flex flex-wrap gap-1.5">${m.skills.map(sk => `<span class="px-2.5 py-0.5 rounded-full bg-white border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">${esc(sk)}</span>`).join("")}</div></div>`
+          : "";
+        document.getElementById("bod-modal-body").innerHTML = `
+          ${m.quote ? `<p class="italic text-[#1f1a17] border-l-2 border-[#f6be2c] pl-3">“${esc(m.quote)}”</p>` : ""}
+          ${m.goals ? `<div><strong class="text-[#1f1a17] block mb-0.5">Goals:</strong><p>${esc(m.goals)}</p></div>` : ""}
+          ${projects}
+          ${skills}
+          ${m.experience ? `<div><strong class="text-[#1f1a17] block mb-0.5">Experience:</strong><p>${esc(m.experience)}</p></div>` : ""}
+        `;
+        document.getElementById("bod-modal").classList.remove("hidden");
+      }
+
       function renderBOD(members) {
+        cachedBodMembers = members || [];
         const grid = document.getElementById("bod-grid");
-        if (!members || members.length === 0) {
+        if (!cachedBodMembers.length) {
           grid.innerHTML = `<div class="editorial-card p-7 text-sm text-[#5c534b] sm:col-span-2 md:col-span-3 lg:col-span-4">Board of Directors profiles will appear here once added in the Executive CMS.</div>`;
           return;
         }
-        grid.innerHTML = members.map(m => {
+        grid.innerHTML = cachedBodMembers.map((m, idx) => {
           const name = m.name || m.full_name || "Board Member";
           const role = m.role || m.position || "Executive";
           const photo = m.photo || m.photo_url || "./logo.png";
           const quote = m.quote || "";
           return `
-            <article class="editorial-card p-5 flex flex-col items-center text-center gap-3">
+            <article data-bod-idx="${idx}" class="editorial-card p-5 flex flex-col items-center text-center gap-3 cursor-pointer">
               <img src="${esc(photo)}" onerror="this.src='./logo.png'" alt="${esc(name)}" class="w-24 h-24 rounded-full object-cover border border-[#1f1a17]/15 bg-white">
               <div>
                 <h3 class="font-editorial text-xl font-semibold leading-tight">${esc(name)}</h3>
@@ -663,11 +691,47 @@
               </div>
             </article>`;
         }).join("");
+
+        grid.querySelectorAll("[data-bod-idx]").forEach(card => {
+          card.onclick = () => openBodDossier(Number(card.dataset.bodIdx));
+        });
       }
 
+      // FULL SYNC WITH site_settings id = 1 FROM cms.html
       function applySiteSettings(rows) {
         if (!rows || rows.length === 0) return;
         const s = rows[0];
+
+        if (s.hero_badge) {
+          document.getElementById("hero-badge").textContent = s.hero_badge;
+        }
+        if (s.hero_title_1 || s.hero_title_highlight) {
+          const titleHtml = `${esc(s.hero_title_1 || "")} <span class="italic text-[#f6be2c]">${esc(s.hero_title_highlight || "")}</span>`;
+          document.getElementById("hero-title").innerHTML = titleHtml;
+          HERO_SLIDES[0].titleHtml = titleHtml;
+        }
+        if (s.hero_subtitle) {
+          document.getElementById("hero-subtitle").textContent = s.hero_subtitle;
+          HERO_SLIDES[0].subtitle = s.hero_subtitle;
+        }
+        if (s.cta_title) {
+          document.getElementById("cta-title").textContent = s.cta_title;
+        }
+        if (s.cta_subtitle) {
+          document.getElementById("cta-subtitle").textContent = s.cta_subtitle;
+        }
+        if (s.footer_location) {
+          document.getElementById("footer-location").textContent = s.footer_location;
+        }
+        if (Array.isArray(s.tracks) && s.tracks.length > 0) {
+          document.getElementById("core-tracks-grid").innerHTML = s.tracks.map((t, i) => `
+            <div class="editorial-card p-6 space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">Track 0${i + 1}</span>
+              <h3 class="font-editorial text-2xl font-medium">${esc(t.title || "")}</h3>
+              <p class="text-xs text-[#5c534b] leading-relaxed">${esc(t.desc || "")}</p>
+            </div>`).join("");
+        }
+
         grievance.email = s.grievance_email || s.club_email || grievance.email;
         grievance.presidentName = s.president_name || grievance.presidentName;
         grievance.presidentPhone = s.president_phone || grievance.presidentPhone;
