@@ -1,16 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Uniglobe IT Club Member Hub — Track your Uniglobe Hackathon 3.0 squad registration, NPR 1,500 payment verification, and club event passes." />
+  <meta name="description" content="Uniglobe IT Club Member Hub — Track your squad registration, NPR 1,500 payment verification, and club event passes." />
   <title>Member Hub — Uniglobe IT Club</title>
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <style>
     :root {
       --bg-cream: #f4eadc;
@@ -110,6 +111,7 @@
       border-color: var(--ink-espresso);
       box-shadow: 0 0 0 3px rgba(246, 190, 44, 0.24);
     }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#f4eadc] text-[#1f1a17] selection:bg-[#f6be2c] selection:text-[#1f1a17]">
@@ -117,15 +119,14 @@
   <!-- TOP EDITORIAL NAVBAR -->
   <header class="sticky top-0 z-40 px-4 pt-3 sm:px-6">
     <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 rounded-2xl border border-[#1f1a17]/16 bg-[#faf4eb]/95 px-5 py-2.5 shadow-[0_12px_30px_-12px_rgba(31,26,23,0.2)] backdrop-blur-xl">
-      <a href="/" class="flex items-center gap-3 text-[#1f1a17] no-underline">
-        <img src="/logo.png" onerror="this.src='./logo.png'" alt="Uniglobe IT Club" class="h-9 w-9 rounded-full border border-[#1f1a17]/15 bg-white p-1 object-contain" />
+      <a href="index.html" class="flex items-center gap-3 text-[#1f1a17] no-underline">
+        <img src="logo.png" alt="Uniglobe IT Club" class="h-9 w-9 rounded-full border border-[#1f1a17]/15 bg-white p-1 object-contain" />
         <span class="font-editorial text-xl font-semibold tracking-tight">Uniglobe IT Club</span>
       </a>
       <nav class="flex items-center gap-3 sm:gap-5 text-[11px] font-bold uppercase tracking-widest text-[#5c534b]" aria-label="Main navigation">
-        <a class="transition hover:text-[#1f1a17] no-underline" href="/hackathon/">Hackathon 3.0</a>
-        <a class="transition hover:text-[#1f1a17] no-underline" href="/events.html">All Events</a>
+        <a class="transition hover:text-[#1f1a17] no-underline" href="events.html">All Events</a>
         <span class="rounded-full bg-[#1f1a17] px-3 py-1 text-[10px] text-[#f6be2c]">Member Hub</span>
-        <button id="nav-signout-btn" type="button" class="hidden btn-outline px-3 py-1.5 text-[10px] uppercase tracking-wider">
+        <button id="nav-signout-btn" type="button" class="btn-outline px-3 py-1.5 text-[10px] uppercase tracking-wider">
           Sign Out
         </button>
       </nav>
@@ -137,145 +138,45 @@
     <!-- LOADING STATE -->
     <div id="hub-loading" class="editorial-card p-10 text-center space-y-3">
       <div class="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#1f1a17] border-t-[#f6be2c]"></div>
-      <p class="text-sm font-semibold text-[#5c534b]">Connecting to Uniglobe Member Hub...</p>
+      <p class="text-sm font-semibold text-[#5c534b]">Verifying @uniglobecollege.edu.np session...</p>
     </div>
 
-    <!-- 1. UNAUTHENTICATED VIEW: SIGN IN / CREATE ACCOUNT -->
-    <section id="auth-view" class="hidden grid gap-8 lg:grid-cols-[1.1fr_1fr] items-stretch">
-      <!-- Left Editorial Welcome -->
-      <div class="rounded-3xl border border-[#1f1a17]/20 bg-[#1f1a17] p-8 sm:p-11 text-[#f4eadc] flex flex-col justify-between gap-8 shadow-2xl">
-        <div class="space-y-4">
-          <span class="inline-block rounded-full bg-[#f6be2c] px-3.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#1f1a17]">
-            Student &amp; Organizer Portal
-          </span>
-          <h1 class="font-editorial text-4xl sm:text-5xl font-medium leading-tight text-white">
-            Your Uniglobe <span class="italic text-[#f6be2c]">Member Hub</span>
-          </h1>
-          <p class="text-sm sm:text-base text-[#f4eadc]/80 leading-relaxed">
-            Sign in with your college email to track your <strong class="text-white">Uniglobe Hackathon 3.0 (2027)</strong> team registration, check your <strong class="text-[#f6be2c]">NPR 1,500</strong> payment verification status, and manage your squad roster.
-          </p>
-        </div>
-
-        <div class="grid gap-3 sm:grid-cols-2 border-t border-white/15 pt-6 text-xs">
-          <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-            <div class="font-bold uppercase tracking-wider text-[#f6be2c]">For Teams (2–4)</div>
-            <p class="mt-1 text-[#f4eadc]/75 leading-relaxed">View squad members, upload or update payment receipts, and confirm your Seminar Hall slot.</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-            <div class="font-bold uppercase tracking-wider text-[#f6be2c]">For Club Heads</div>
-            <p class="mt-1 text-[#f4eadc]/75 leading-relaxed">Verify NPR 1,500 eSewa/Khalti receipts, track the 35-team limit, and export check-in sheets.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Auth Form Card -->
-      <div class="editorial-card p-7 sm:p-10 flex flex-col justify-center">
-        <div class="flex gap-2 rounded-xl bg-[#f4eadc] p-1 mb-6 border border-[#1f1a17]/12">
-          <button type="button" id="tab-signin" class="flex-1 rounded-lg bg-[#1f1a17] py-2 text-xs font-bold uppercase tracking-wider text-[#f4eadc] transition cursor-pointer">
-            Sign In
-          </button>
-          <button type="button" id="tab-signup" class="flex-1 rounded-lg py-2 text-xs font-bold uppercase tracking-wider text-[#5c534b] hover:text-[#1f1a17] transition cursor-pointer">
-            Create Account
-          </button>
-        </div>
-
-        <!-- SIGN IN FORM -->
-        <form id="signin-form" class="space-y-4">
-          <div>
-            <h2 class="font-editorial text-2xl font-medium text-[#1f1a17]">Welcome Back</h2>
-            <p class="text-xs text-[#5c534b] mt-1">Use the same email you registered your Hackathon squad with.</p>
-          </div>
-
-          <label class="block text-xs font-semibold text-[#5c534b]">College Email
-            <input id="signin-email" type="email" required placeholder="student@uniglobe.edu.np" class="editorial-input mt-1" />
-          </label>
-
-          <label class="block text-xs font-semibold text-[#5c534b]">Password
-            <input id="signin-password" type="password" required placeholder="••••••••" class="editorial-input mt-1" />
-          </label>
-
-          <div class="pt-1 space-y-2.5">
-            <button type="submit" id="signin-submit" class="btn-gold w-full py-3 text-xs uppercase tracking-widest">
-              Sign In to Member Hub →
-            </button>
-            <button type="button" id="magic-link-btn" class="btn-outline w-full py-2.5 text-xs uppercase tracking-wider">
-              Email Me a One-Click Magic Link
-            </button>
-          </div>
-        </form>
-
-        <!-- SIGN UP FORM -->
-        <form id="signup-form" class="hidden space-y-3.5">
-          <div>
-            <h2 class="font-editorial text-2xl font-medium text-[#1f1a17]">Student Registration</h2>
-            <p class="text-xs text-[#5c534b] mt-1">Create your Uniglobe IT Club account to register for events.</p>
-          </div>
-
-          <label class="block text-xs font-semibold text-[#5c534b]">Full Name
-            <input id="signup-name" required maxlength="120" placeholder="Aarav Sharma" class="editorial-input mt-1" />
-          </label>
-
-          <div class="grid grid-cols-2 gap-3">
-            <label class="block text-xs font-semibold text-[#5c534b]">Grade
-              <select id="signup-grade" required class="editorial-input mt-1">
-                <option value="">Select</option>
-                <option>Grade 11</option>
-                <option>Grade 12</option>
-              </select>
-            </label>
-            <label class="block text-xs font-semibold text-[#5c534b]">Section
-              <input id="signup-section" required maxlength="30" placeholder="e.g., S1" class="editorial-input mt-1" />
-            </label>
-          </div>
-
-          <label class="block text-xs font-semibold text-[#5c534b]">College Email
-            <input id="signup-email" type="email" required placeholder="student@uniglobe.edu.np" class="editorial-input mt-1" />
-          </label>
-
-          <label class="block text-xs font-semibold text-[#5c534b]">Password (min 6 chars)
-            <input id="signup-password" type="password" required minlength="6" placeholder="Create password" class="editorial-input mt-1" />
-          </label>
-
-          <button type="submit" id="signup-submit" class="btn-gold w-full py-3 text-xs uppercase tracking-widest mt-1">
-            Create Member Account →
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- 2. AUTHENTICATED MEMBER HUB VIEW -->
+    <!-- AUTHENTICATED MEMBER HUB VIEW -->
     <section id="member-view" class="hidden space-y-10">
 
-      <!-- TOP STUDENT HEADER & MODE SWITCHER -->
+      <!-- TOP STUDENT HEADER & ROLE-GATED EXECUTIVE SWITCHER -->
       <div class="editorial-card p-6 sm:p-9">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded-full bg-[#1f1a17] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#f6be2c]">
-                Verified Student Session
+              <span id="member-role-badge" class="rounded-full bg-[#1f1a17] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#f6be2c]">
+                Student
               </span>
-              <span id="member-grade-badge" class="rounded-full bg-[#f4eadc] border border-[#1f1a17]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">
-                Uniglobe College
+              <span id="member-dept-badge" class="rounded-full bg-[#f4eadc] border border-[#1f1a17]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">
+                Grade
+              </span>
+              <span id="member-interest-badge" class="rounded-full bg-[#f4eadc] border border-[#1f1a17]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">
+                Track
               </span>
             </div>
             <h1 class="font-editorial text-3xl sm:text-5xl font-medium text-[#1f1a17]">
-              Welcome, <span id="member-display-name" class="italic text-[#b88414]">Builder</span>
+              Welcome, <span id="member-display-name" class="italic text-[#b88414]">Member</span>
             </h1>
             <p id="member-email-label" class="text-xs sm:text-sm text-[#5c534b]"></p>
           </div>
 
-          <!-- VIEW TOGGLE: MY SQUAD VS EXECUTIVE DESK -->
+          <!-- VIEW TOGGLE (Executive Desk only visible to bod / president / admin) -->
           <div class="flex flex-wrap items-center gap-2.5">
             <button type="button" id="view-student-btn" class="btn-espresso px-4 py-2.5 text-xs uppercase tracking-wider">
               My Squad &amp; Passes
             </button>
-            <button type="button" id="view-exec-btn" class="btn-outline px-4 py-2.5 text-xs uppercase tracking-wider">
+            <button type="button" id="view-exec-btn" class="hidden btn-outline px-4 py-2.5 text-xs uppercase tracking-wider">
               Executive Desk · Verify Payments
             </button>
           </div>
         </div>
 
-        <!-- LIVE HACKATHON 3.0 TELEMETRY BAR -->
+        <!-- LIVE TELEMETRY BAR -->
         <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5 border-t border-[#1f1a17]/12 pt-5">
           <div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/80 px-4 py-3">
             <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Hackathon 3.0 Capacity</div>
@@ -299,23 +200,21 @@
             <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Active Registrations</span>
             <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1f1a17]">Your Squads &amp; Event Passes</h2>
           </div>
-          <a href="/hackathon/" class="btn-gold px-4 py-2.5 text-xs uppercase tracking-wider no-underline self-start sm:self-auto">
-            + Register Hackathon 3.0 Squad
+          <a href="events.html" class="btn-gold px-4 py-2.5 text-xs uppercase tracking-wider no-underline self-start sm:self-auto">
+            Browse Events →
           </a>
         </div>
 
-        <div id="my-registrations-list" class="space-y-5">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="my-registrations-list" class="space-y-5"></div>
       </div>
 
-      <!-- PANEL B: EXECUTIVE ORGANIZER DESK (PAYMENT VERIFICATION & TEAM ROSTER) -->
+      <!-- PANEL B: EXECUTIVE ORGANIZER DESK (BOD / PRESIDENT / ADMIN ONLY) -->
       <div id="exec-panel" class="hidden space-y-6">
         <div class="editorial-card p-6 sm:p-8 space-y-6">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1f1a17]/12 pb-5">
             <div>
               <span class="inline-block rounded-full bg-[#f6be2c] px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#1f1a17]">
-                Organizer Control · Hackathon 3.0
+                Executive Control · Hackathon 3.0
               </span>
               <h2 class="font-editorial mt-1.5 text-2xl sm:text-3xl font-medium text-[#1f1a17]">
                 Team Registrations &amp; NPR 1,500 Payment Desk
@@ -335,7 +234,6 @@
             </div>
           </div>
 
-          <!-- SEARCH & FILTER BAR -->
           <div class="grid gap-3 sm:grid-cols-[1fr_200px]">
             <input id="exec-search-input" type="search" placeholder="Search by team name, leader, grade/section, or Transaction ID..." class="editorial-input" />
             <select id="exec-status-filter" class="editorial-input">
@@ -345,28 +243,25 @@
             </select>
           </div>
 
-          <!-- EXEC REGISTRATIONS CONTAINER -->
-          <div id="exec-registrations-list" class="space-y-4">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="exec-registrations-list" class="space-y-4"></div>
         </div>
       </div>
 
     </section>
   </main>
 
-  <!-- EDITORIAL FOOTER -->
+  <!-- EDITORIAL FOOTER (NO HACKATHON 3.0 LINKS) -->
   <footer class="border-t border-[#1f1a17]/16 bg-[#faf4eb] text-[#1f1a17]">
     <div class="mx-auto max-w-6xl px-5 py-10 sm:px-6">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5c534b]">
         <div class="flex items-center gap-2.5">
-          <img src="/logo.png" onerror="this.src='./logo.png'" alt="Uniglobe IT Club" class="h-7 w-7 rounded-full border border-[#1f1a17]/15 bg-white p-0.5 object-contain" />
+          <img src="logo.png" alt="Uniglobe IT Club" class="h-7 w-7 rounded-full border border-[#1f1a17]/15 bg-white p-0.5 object-contain" />
           <span>© 2027 Uniglobe IT Club · Kamaladi, Kathmandu</span>
         </div>
         <div class="flex flex-wrap items-center gap-4">
-          <a href="/hackathon/" class="hover:text-[#1f1a17] no-underline">Hackathon 3.0</a>
+          <a href="index.html" class="hover:text-[#1f1a17] no-underline">Home</a>
           <span>·</span>
-          <a href="/events.html" class="hover:text-[#1f1a17] no-underline">All Events</a>
+          <a href="events.html" class="hover:text-[#1f1a17] no-underline">All Events</a>
           <span>·</span>
           <button type="button" data-open-legal="terms-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-xs text-[#5c534b]">Terms &amp; Conditions</button>
           <span>·</span>
@@ -376,7 +271,7 @@
     </div>
   </footer>
 
-  <!-- UPDATE PAYMENT / RECEIPT MODAL (FOR STUDENTS) -->
+  <!-- UPDATE PAYMENT / RECEIPT MODAL -->
   <div id="update-payment-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="update-pay-title">
     <div class="w-full max-w-md rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 shadow-2xl sm:p-8 text-[#1f1a17]">
       <div class="mb-4 flex items-center justify-between border-b border-[#1f1a17]/12 pb-3">
@@ -448,25 +343,37 @@
   <!-- TOAST -->
   <div id="hub-toast" class="hidden fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 rounded-xl border border-[#f6be2c]/40 bg-[#1f1a17] px-5 py-3 text-xs font-semibold text-[#f4eadc] shadow-2xl" role="status" aria-live="polite"></div>
 
-  <!-- SUPABASE CONFIG -->
-  <script src="/supabase-config.js"></script>
-
-  <!-- MEMBER HUB & EXECUTIVE DESK LOGIC -->
   <script>
     (function () {
       "use strict";
 
+      // Legal Modals
+      document.addEventListener("click", (e) => {
+        const openBtn = e.target.closest("[data-open-legal]");
+        if (openBtn) {
+          e.preventDefault();
+          document.getElementById(openBtn.getAttribute("data-open-legal"))?.classList.remove("hidden");
+          return;
+        }
+        const closeBtn = e.target.closest("[data-close-legal]");
+        if (closeBtn) {
+          e.preventDefault();
+          document.getElementById(closeBtn.getAttribute("data-close-legal"))?.classList.add("hidden");
+          return;
+        }
+        if (e.target.id === "terms-modal" || e.target.id === "privacy-modal") {
+          e.target.classList.add("hidden");
+        }
+      });
+
       const MAX_TEAMS = 35;
-      let sb = null;
-      let currentUser = null;
+      let currentAuth = null;
       let activeTable = "event_registrations";
       let userRegistrations = [];
       let allRegistrations = [];
 
       const loadingEl = document.getElementById("hub-loading");
-      const authView = document.getElementById("auth-view");
       const memberView = document.getElementById("member-view");
-      const navSignoutBtn = document.getElementById("nav-signout-btn");
       const toastEl = document.getElementById("hub-toast");
 
       function showToast(msg) {
@@ -485,8 +392,6 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Parse serialized notes from hackathon/index.html:
-      // "Member 2: ... | Member 3: ... | Member 4: ... | Fee: NPR 1,500 | Method: ... | Txn ID: ... | Receipt: https://..."
       function parseRegistrationNotes(notesRaw) {
         const text = String(notesRaw || "");
         const getField = (label) => {
@@ -515,7 +420,6 @@
         return false;
       }
 
-      // Detect active registrations table name gracefully
       async function detectRegistrationsTable() {
         for (const candidate of ["event_registrations", "registrations"]) {
           const { error } = await sb.from(candidate).select("id").limit(1);
@@ -527,107 +431,11 @@
         return "event_registrations";
       }
 
-      // Auth Tab Switching
-      const tabSignin = document.getElementById("tab-signin");
-      const tabSignup = document.getElementById("tab-signup");
-      const signinForm = document.getElementById("signin-form");
-      const signupForm = document.getElementById("signup-form");
-
-      tabSignin?.addEventListener("click", () => {
-        tabSignin.className = "flex-1 rounded-lg bg-[#1f1a17] py-2 text-xs font-bold uppercase tracking-wider text-[#f4eadc] transition cursor-pointer";
-        tabSignup.className = "flex-1 rounded-lg py-2 text-xs font-bold uppercase tracking-wider text-[#5c534b] hover:text-[#1f1a17] transition cursor-pointer";
-        signinForm.classList.remove("hidden");
-        signupForm.classList.add("hidden");
-      });
-
-      tabSignup?.addEventListener("click", () => {
-        tabSignup.className = "flex-1 rounded-lg bg-[#1f1a17] py-2 text-xs font-bold uppercase tracking-wider text-[#f4eadc] transition cursor-pointer";
-        tabSignin.className = "flex-1 rounded-lg py-2 text-xs font-bold uppercase tracking-wider text-[#5c534b] hover:text-[#1f1a17] transition cursor-pointer";
-        signupForm.classList.remove("hidden");
-        signinForm.classList.add("hidden");
-      });
-
-      // Sign In Handler
-      signinForm?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = document.getElementById("signin-email").value.trim();
-        const password = document.getElementById("signin-password").value;
-        const btn = document.getElementById("signin-submit");
-        btn.disabled = true;
-        btn.textContent = "Signing in...";
-
-        const { error } = await sb.auth.signInWithPassword({ email, password });
-        btn.disabled = false;
-        btn.textContent = "Sign In to Member Hub →";
-
-        if (error) {
-          showToast(error.message);
-          return;
-        }
-        showToast("Signed in successfully.");
-      });
-
-      // Magic Link Handler
-      document.getElementById("magic-link-btn")?.addEventListener("click", async () => {
-        const email = document.getElementById("signin-email").value.trim();
-        if (!email) {
-          showToast("Enter your college email first.");
-          return;
-        }
-        const { error } = await sb.auth.signInWithOtp({
-          email,
-          options: { emailRedirectTo: window.location.href }
-        });
-        if (error) {
-          showToast(error.message);
-        } else {
-          showToast("Magic login link sent! Check your inbox.");
-        }
-      });
-
-      // Sign Up Handler
-      signupForm?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const fullName = document.getElementById("signup-name").value.trim();
-        const grade = document.getElementById("signup-grade").value;
-        const section = document.getElementById("signup-section").value.trim();
-        const email = document.getElementById("signup-email").value.trim();
-        const password = document.getElementById("signup-password").value;
-        const btn = document.getElementById("signup-submit");
-
-        btn.disabled = true;
-        btn.textContent = "Creating account...";
-
-        const { data, error } = await sb.auth.signUp({
-          email,
-          password,
-          options: {
-            data: { full_name: fullName, grade, section }
-          }
-        });
-
-        btn.disabled = false;
-        btn.textContent = "Create Member Account →";
-
-        if (error) {
-          showToast(error.message);
-          return;
-        }
-        if (data?.user && !data?.session) {
-          showToast("Account created! Check your email to confirm, then sign in.");
-          tabSignin?.click();
-        } else {
-          showToast("Welcome to Uniglobe IT Club!");
-        }
-      });
-
-      // Sign Out Handler
-      navSignoutBtn?.addEventListener("click", async () => {
+      document.getElementById("nav-signout-btn")?.addEventListener("click", async () => {
         await sb.auth.signOut();
-        showToast("Signed out.");
+        window.location.href = "index.html";
       });
 
-      // Panel Toggles (Student vs Executive Desk)
       const viewStudentBtn = document.getElementById("view-student-btn");
       const viewExecBtn = document.getElementById("view-exec-btn");
       const studentPanel = document.getElementById("student-panel");
@@ -648,7 +456,6 @@
         await loadAllExecRegistrations();
       });
 
-      // Render Student's Registrations
       function renderStudentRegistrations(rows) {
         const container = document.getElementById("my-registrations-list");
         const statusStat = document.getElementById("hub-user-status");
@@ -658,13 +465,13 @@
           container.innerHTML = `
             <div class="editorial-card p-8 sm:p-10 text-center space-y-4">
               <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f4eadc] border border-[#1f1a17]/15 font-editorial text-xl font-bold">00</div>
-              <h3 class="font-editorial text-2xl font-medium text-[#1f1a17]">No Hackathon Squad Found Yet</h3>
+              <h3 class="font-editorial text-2xl font-medium text-[#1f1a17]">No Event Registrations Yet</h3>
               <p class="text-xs sm:text-sm text-[#5c534b] max-w-md mx-auto leading-relaxed">
-                You haven't registered a team under <strong>${escapeHtml(currentUser.email)}</strong> yet. Gather 2–4 students and lock in your Uniglobe Seminar Hall slot.
+                You haven't registered a team under <strong>${escapeHtml(currentAuth.user.email)}</strong> yet. Explore upcoming club events to register.
               </p>
               <div>
-                <a href="/hackathon/" class="btn-gold px-6 py-3 text-xs uppercase tracking-widest no-underline">
-                  Register Squad (NPR 1,500) →
+                <a href="events.html" class="btn-gold px-6 py-3 text-xs uppercase tracking-widest no-underline">
+                  Explore Events →
                 </a>
               </div>
             </div>
@@ -683,8 +490,8 @@
           const parsed = parseRegistrationNotes(row.notes);
           const verified = isRowVerified(row);
           const teamName = row.team_name || row.team || "Uniglobe Squad";
-          const leaderName = row.full_name || row.name || currentUser.email;
-          const gradeSec = [row.grade, row.section].filter(Boolean).join(" · ") || "Uniglobe Student";
+          const leaderName = row.full_name || row.name || currentAuth.profile.full_name;
+          const gradeSec = [row.grade, row.section].filter(Boolean).join(" · ") || currentAuth.profile.department;
 
           const membersHtml = parsed.members.length
             ? parsed.members.map((m, i) => `
@@ -693,7 +500,7 @@
                   <span class="font-semibold text-[#1f1a17] ml-1">${escapeHtml(m)}</span>
                 </div>
               `).join("")
-            : `<div class="text-xs text-[#5c534b] italic">No additional teammates listed in notes.</div>`;
+            : `<div class="text-xs text-[#5c534b] italic">No additional teammates listed.</div>`;
 
           return `
             <article class="editorial-card p-6 sm:p-8 space-y-6">
@@ -730,7 +537,6 @@
               </div>
 
               <div class="grid gap-6 md:grid-cols-2">
-                <!-- Squad Roster -->
                 <div class="space-y-2.5">
                   <div class="text-[11px] font-bold uppercase tracking-widest text-[#1f1a17]">Squad Roster</div>
                   <div class="rounded-xl border border-[#1f1a17]/16 bg-white px-3.5 py-2.5 text-xs">
@@ -741,7 +547,6 @@
                   ${membersHtml}
                 </div>
 
-                <!-- Payment Details -->
                 <div class="space-y-2.5">
                   <div class="text-[11px] font-bold uppercase tracking-widest text-[#1f1a17]">NPR 1,500 Fee &amp; Verification</div>
                   <div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/75 p-4 space-y-2 text-xs">
@@ -770,7 +575,6 @@
           `;
         }).join("");
 
-        // Wire receipt lightbox & edit buttons
         container.querySelectorAll("[data-view-receipt]").forEach((btn) => {
           btn.addEventListener("click", () => openReceiptLightbox(btn.getAttribute("data-view-receipt")));
         });
@@ -779,29 +583,31 @@
         });
       }
 
-      // Load Current User's Data & Global Slot Telemetry
       async function loadMemberData() {
-        const meta = currentUser.user_metadata || {};
-        const displayName = meta.full_name || currentUser.email.split("@")[0];
-        document.getElementById("member-display-name").textContent = displayName;
-        document.getElementById("member-email-label").textContent = currentUser.email;
-        if (meta.grade || meta.section) {
-          document.getElementById("member-grade-badge").textContent = [meta.grade, meta.section].filter(Boolean).join(" · ");
+        const { user, profile } = currentAuth;
+
+        document.getElementById("member-display-name").textContent = profile.full_name || user.email.split("@")[0];
+        document.getElementById("member-email-label").textContent = user.email;
+        document.getElementById("member-role-badge").textContent = (profile.role || "student").replace("_", " ");
+        document.getElementById("member-dept-badge").textContent = profile.department || "Uniglobe";
+        document.getElementById("member-interest-badge").textContent = profile.interest || "General Tech";
+
+        // Show Executive Desk only to bod, president, or admin (rank >= 4)
+        if (hasMinRole(profile.role, "bod")) {
+          viewExecBtn?.classList.remove("hidden");
         }
 
-        // Fetch user's registrations
         const { data: myRows, error } = await sb
           .from(activeTable)
           .select("*")
-          .or(`email.eq.${currentUser.email},user_id.eq.${currentUser.id}`)
+          .or(`email.eq.${user.email},user_id.eq.${user.id}`)
           .order("created_at", { ascending: false });
 
         if (error) {
-          // Fallback query if user_id column doesn't exist
           const fallback = await sb
             .from(activeTable)
             .select("*")
-            .eq("email", currentUser.email)
+            .eq("email", user.email)
             .order("created_at", { ascending: false });
           userRegistrations = fallback.data || [];
         } else {
@@ -810,13 +616,11 @@
 
         renderStudentRegistrations(userRegistrations);
 
-        // Fetch total count for capacity display
         const { count } = await sb.from(activeTable).select("*", { count: "exact", head: true });
         const total = count ?? userRegistrations.length;
         document.getElementById("hub-capacity-stat").textContent = `${total} / ${MAX_TEAMS} Teams Registered`;
       }
 
-      // Executive Desk: Load All Teams
       async function loadAllExecRegistrations() {
         const listEl = document.getElementById("exec-registrations-list");
         listEl.innerHTML = `<div class="p-6 text-center text-xs text-[#5c534b]">Loading team registrations...</div>`;
@@ -829,7 +633,7 @@
         if (error) {
           listEl.innerHTML = `
             <div class="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-xs text-amber-900">
-              <strong>Access Restricted by Database Policy:</strong> ${escapeHtml(error.message)}. Ensure your account has executive SELECT/UPDATE permissions in Supabase RLS.
+              <strong>Access Restricted by Database Policy:</strong> ${escapeHtml(error.message)}.
             </div>
           `;
           return;
@@ -851,15 +655,8 @@
           if (!query) return true;
 
           const hay = [
-            row.team_name,
-            row.team,
-            row.full_name,
-            row.name,
-            row.email,
-            row.phone,
-            row.grade,
-            row.section,
-            row.notes
+            row.team_name, row.team, row.full_name, row.name,
+            row.email, row.phone, row.grade, row.section, row.notes
           ].join(" ").toLowerCase();
           return hay.includes(query);
         });
@@ -930,14 +727,14 @@
 
         listEl.querySelectorAll("[data-toggle-verify]").forEach((btn) => {
           btn.addEventListener("click", async () => {
-            const id = btn.getAttribute("data-toggle-verify");
-            const nextState = btn.getAttribute("data-next-state");
-            await toggleTeamVerification(id, nextState === "verified");
+            await toggleTeamVerification(
+              btn.getAttribute("data-toggle-verify"),
+              btn.getAttribute("data-next-state") === "verified"
+            );
           });
         });
       }
 
-      // Toggle Verification Status in Supabase (Supports both `status` column & `notes` fallback)
       async function toggleTeamVerification(id, makeVerified) {
         const row = allRegistrations.find((r) => String(r.id) === String(id));
         if (!row) return;
@@ -945,18 +742,13 @@
         const cleanNotes = String(row.notes || "").replace(/\s*\|\s*\[VERIFIED\]/g, "").replace(/\[VERIFIED\]/g, "").trim();
         const updatedNotes = makeVerified ? `${cleanNotes} | [VERIFIED]` : cleanNotes;
 
-        // First try updating `status` + `notes`
         let { error } = await sb
           .from(activeTable)
           .update({ status: makeVerified ? "verified" : "pending", notes: updatedNotes })
           .eq("id", id);
 
-        // Fallback if `status` column does not exist in schema
         if (error) {
-          const fallback = await sb
-            .from(activeTable)
-            .update({ notes: updatedNotes })
-            .eq("id", id);
+          const fallback = await sb.from(activeTable).update({ notes: updatedNotes }).eq("id", id);
           error = fallback.error;
         }
 
@@ -970,12 +762,10 @@
         await loadMemberData();
       }
 
-      // Search & Filter Listeners
       document.getElementById("exec-search-input")?.addEventListener("input", renderExecList);
       document.getElementById("exec-status-filter")?.addEventListener("change", renderExecList);
       document.getElementById("refresh-exec-btn")?.addEventListener("click", loadAllExecRegistrations);
 
-      // Export Check-In CSV
       document.getElementById("export-csv-btn")?.addEventListener("click", () => {
         if (!allRegistrations.length) {
           showToast("No registrations to export.");
@@ -1011,7 +801,6 @@
         URL.revokeObjectURL(url);
       });
 
-      // Student Update Payment Proof Modal
       const updatePayModal = document.getElementById("update-payment-modal");
       function openUpdatePaymentModal(regId) {
         const row = userRegistrations.find((r) => String(r.id) === String(regId));
@@ -1075,7 +864,6 @@
         await loadMemberData();
       });
 
-      // Receipt Lightbox
       const receiptLightbox = document.getElementById("receipt-lightbox");
       const receiptLightboxImg = document.getElementById("receipt-lightbox-img");
       function openReceiptLightbox(url) {
@@ -1088,50 +876,23 @@
         if (e.target === receiptLightbox) receiptLightbox.classList.add("hidden");
       });
 
-      // Legal Modals
-      document.querySelectorAll("[data-open-legal]").forEach((btn) => {
-        btn.addEventListener("click", () => document.getElementById(btn.getAttribute("data-open-legal"))?.classList.remove("hidden"));
-      });
-      document.querySelectorAll("[data-close-legal]").forEach((btn) => {
-        btn.addEventListener("click", () => document.getElementById(btn.getAttribute("data-close-legal"))?.classList.add("hidden"));
-      });
+      async function initDashboard() {
+        currentAuth = await getVerifiedProfile(true);
+        if (!currentAuth) return;
 
-      // Initialize Supabase & Auth Listener
-      async function initHub() {
-        if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) {
-          loadingEl.innerHTML = `<p class="text-sm text-red-700 font-semibold">Missing /supabase-config.js credentials.</p>`;
+        // First-time students who haven't completed Grade/Track go to portal.html first
+        if (!currentAuth.profile.department) {
+          window.location.replace("portal.html");
           return;
         }
 
-        sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
         await detectRegistrationsTable();
-
-        const { data: { session } } = await sb.auth.getSession();
-        handleAuthChange(session);
-
-        sb.auth.onAuthStateChange((_event, newSession) => {
-          handleAuthChange(newSession);
-        });
-      }
-
-      async function handleAuthChange(session) {
         loadingEl.classList.add("hidden");
-        if (!session?.user) {
-          currentUser = null;
-          authView.classList.remove("hidden");
-          memberView.classList.add("hidden");
-          navSignoutBtn.classList.add("hidden");
-          return;
-        }
-
-        currentUser = session.user;
-        authView.classList.add("hidden");
         memberView.classList.remove("hidden");
-        navSignoutBtn.classList.remove("hidden");
         await loadMemberData();
       }
 
-      initHub();
+      initDashboard();
     })();
   </script>
 </body>
