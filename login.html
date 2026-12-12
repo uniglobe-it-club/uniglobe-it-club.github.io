@@ -180,11 +180,33 @@
     "use strict";
 
     const ALLOWED_DOMAIN = "uniglobecollege.edu.np";
-    const sbClient = window.supabaseClient
-      || window.sb
-      || (window.SUPABASE_URL && window.SUPABASE_ANON_KEY
-        ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
-        : null);
+    const DASHBOARD_URL = new URL("dashboard.html", window.location.href).href;
+    const LOGIN_CALLBACK_URL = new URL("login.html", window.location.href).href;
+
+    // Resolve Supabase client whether supabase-config.js uses `window.*` or top-level `const`
+    function resolveSupabaseClient() {
+      if (window.supabaseClient) return window.supabaseClient;
+      if (typeof supabaseClient !== "undefined" && supabaseClient) return supabaseClient;
+      if (window.sb) return window.sb;
+      if (typeof sb !== "undefined" && sb) return sb;
+
+      const url = window.SUPABASE_URL
+        || (typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : "")
+        || window.supabaseUrl
+        || (typeof supabaseUrl !== "undefined" ? supabaseUrl : "");
+
+      const key = window.SUPABASE_ANON_KEY
+        || (typeof SUPABASE_ANON_KEY !== "undefined" ? SUPABASE_ANON_KEY : "")
+        || window.supabaseAnonKey
+        || (typeof supabaseAnonKey !== "undefined" ? supabaseAnonKey : "");
+
+      if (url && key && window.supabase?.createClient) {
+        return window.supabase.createClient(url, key);
+      }
+      return null;
+    }
+
+    const sbClient = resolveSupabaseClient();
 
     const alertBox = document.getElementById("auth-alert");
     const stepSso = document.getElementById("step-sso");
@@ -215,13 +237,17 @@
       }
     })();
 
+    let sessionHandled = false;
     async function handleActiveSession(session) {
-      if (!session || !session.user) return;
+      if (sessionHandled || !session || !session.user) return;
+      sessionHandled = true;
+
       const user = session.user;
       const email = (user.email || "").toLowerCase().trim();
 
       // Enforce @uniglobecollege.edu.np domain lock
       if (!isCampusEmail(email)) {
+        sessionHandled = false;
         await sbClient.auth.signOut();
         showAlert(`Access restricted: "${email}" is not an @${ALLOWED_DOMAIN} account. Please sign in with your college email.`, "error");
         return;
@@ -236,11 +262,11 @@
 
       if (!error && profile && profile.full_name && profile.grade) {
         showAlert("Signed in as " + email + ". Redirecting to Member Hub...", "success");
-        window.location.replace("portal.html");
+        window.location.replace(DASHBOARD_URL);
         return;
       }
 
-      // First-time login: reveal clean 1-step profile completion
+      // First-time login: reveal 1-step profile completion
       document.getElementById("auth-heading").textContent = "Complete Profile";
       document.getElementById("auth-subtext").textContent = "Signed in as " + email + ". Confirm your student details once to finish setup.";
       document.getElementById("onboard-name").value = user.user_metadata?.full_name || user.user_metadata?.name || "";
@@ -249,20 +275,18 @@
     }
 
     // Trigger Google Workspace OAuth
-    googleBtn.onclick = async () => {
+    googleBtn.addEventListener("click", async () => {
       if (!sbClient) {
-        showAlert("Supabase configuration missing. Check supabase-config.js.", "error");
+        showAlert("Supabase client failed to initialize. Check that supabase-config.js defines SUPABASE_URL and SUPABASE_ANON_KEY.", "error");
         return;
       }
       googleBtn.disabled = true;
       googleBtn.querySelector("span").textContent = "Connecting to Google...";
 
-      const redirectTo = window.location.origin + window.location.pathname.replace(/login\.html$/, "login.html");
-
-      const { error } = await sbClient.auth.signInWithOAuth({
+      const { data, error } = await sbClient.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: redirectTo,
+          redirectTo: LOGIN_CALLBACK_URL,
           queryParams: {
             hd: ALLOWED_DOMAIN,
             prompt: "select_account"
@@ -274,11 +298,16 @@
         googleBtn.disabled = false;
         googleBtn.querySelector("span").textContent = "Continue with College Google";
         showAlert("Sign-in error: " + error.message, "error");
+        return;
       }
-    };
 
-    // Save first-time student profile
-    stepOnboarding.onsubmit = async (e) => {
+      if (data?.url) {
+        window.location.assign(data.url);
+      }
+    });
+
+    // Save first-time student profile & forward to dashboard.html
+    stepOnboarding.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!sbClient) return;
 
@@ -313,13 +342,13 @@
         return;
       }
 
-      window.location.replace("portal.html");
-    };
+      window.location.replace(DASHBOARD_URL);
+    });
 
-    document.getElementById("btn-signout-switch").onclick = async () => {
+    document.getElementById("btn-signout-switch").addEventListener("click", async () => {
       if (sbClient) await sbClient.auth.signOut();
       window.location.reload();
-    };
+    });
 
     // Initialize session listener
     if (sbClient) {
@@ -329,6 +358,8 @@
       sbClient.auth.onAuthStateChange((_event, session) => {
         if (session) handleActiveSession(session);
       });
+    } else {
+      showAlert("Supabase configuration not detected. Verify supabase-config.js is loaded.", "error");
     }
   </script>
 </body>
