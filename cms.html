@@ -33,20 +33,66 @@
     }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; }
 
-    /* NATIVE TOP NAVBAR */
+    /* TOP NAVBAR */
     .top-header { position: sticky; top: 12px; z-index: 50; padding: 0 1.5rem; }
     .top-navbar {
       max-width: 80rem; margin: 0 auto;
-      background: rgba(250, 244, 235, 0.96); backdrop-filter: blur(12px);
+      background: rgba(250, 244, 235, 0.96); backdrop-filter: blur(14px);
       border: 1px solid var(--border-hairline); border-radius: 16px;
       padding: 0.65rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      box-shadow: 0 4px 16px -6px rgba(31, 26, 23, 0.1);
+      box-shadow: 0 10px 26px -10px rgba(31, 26, 23, 0.16);
     }
     .top-brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ink-espresso); }
     .top-brand img { width: 36px; height: 36px; border-radius: 9999px; object-fit: contain; border: 1px solid var(--border-hairline); background: #fff; padding: 2px; }
 
-    .editorial-card { background: var(--card-cream); border: 1px solid var(--border-hairline); border-radius: 20px; }
-    .editorial-subcard { background: rgba(255, 255, 255, 0.65); border: 1px solid var(--border-hairline); border-radius: 16px; }
+    /* EDITORIAL CARDS & INTERACTIVE HOVER */
+    .editorial-card {
+      background: var(--card-cream);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+    }
+    .editorial-subcard {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .editorial-subcard.is-hoverable:hover {
+      transform: translateY(-3px);
+      background-color: #fffdf9;
+      border-color: rgba(31, 26, 23, 0.4);
+      box-shadow: 0 16px 30px -16px rgba(31, 26, 23, 0.2);
+    }
+
+    .portal-chip {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+    }
+    .portal-chip::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1f1a17 0%, #f6be2c 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.28s ease;
+    }
+    .portal-chip:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink-espresso);
+      background-color: #fffdf9;
+      box-shadow: 0 14px 26px -14px rgba(31, 26, 23, 0.22);
+    }
+    .portal-chip:hover::before { transform: scaleX(1); }
+
     .field {
       width: 100%; background: #ffffff; border: 1px solid var(--border-hairline);
       border-radius: 10px; padding: 0.62rem 0.85rem; font-size: 0.8125rem;
@@ -57,7 +103,7 @@
     .btn-gold {
       background: var(--gold-cta); color: var(--ink-espresso); font-weight: 700;
       border-radius: 10px; transition: background-color 0.18s ease, transform 0.15s ease;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: none;
     }
     .btn-gold:hover:not(:disabled) { background: var(--gold-hover); transform: translateY(-1px); }
     .btn-outline {
@@ -77,6 +123,7 @@
       text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted);
       background: transparent; border: none; cursor: pointer; transition: all 0.15s ease;
     }
+    .tab-button:hover { color: var(--ink-espresso); }
     .tab-button[aria-selected="true"] { background: var(--ink-espresso); color: var(--bg-cream); }
     .hidden { display: none !important; }
   </style>
@@ -104,7 +151,9 @@
 
   <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-[#1f1a17] text-[#f4eadc] border border-[#f6be2c]/40 font-semibold text-xs shadow-2xl"></div>
 
-  <main class="max-w-7xl mx-auto px-6 pt-8">
+  <main class="max-w-7xl mx-auto px-6 pt-8 space-y-6">
+
+    <!-- HEADER & TABS -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#1f1a17]/15">
       <div>
         <p class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">No-Code Live Editor · Kamaladi, Kathmandu</p>
@@ -112,23 +161,43 @@
       </div>
 
       <nav class="tab-bar" role="tablist" aria-label="CMS sections">
-        <button class="tab-button" type="button" role="tab" aria-selected="true" data-tab="homepage">Homepage &amp; Tracks</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="true" data-tab="homepage">Homepage Text</button>
         <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="grievance">Grievance Office</button>
         <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="bod">BOD &amp; Dossiers</button>
-        <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="events">Events &amp; Workshops</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="events">Events &amp; Portals</button>
         <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="registrations">Registrations</button>
-        <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="inquiries">Inquiries &amp; Volunteers</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="inquiries">Inquiries</button>
       </nav>
     </div>
 
+    <!-- LIVE OVERVIEW STRIP -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Live CMS Metrics">
+      <button type="button" data-jump="events" class="editorial-subcard is-hoverable p-4 text-left cursor-pointer">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Published Events</span>
+        <div id="stat-events" class="font-editorial text-3xl font-semibold mt-1">—</div>
+      </button>
+      <button type="button" data-jump="bod" class="editorial-subcard is-hoverable p-4 text-left cursor-pointer">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Board Members</span>
+        <div id="stat-bod" class="font-editorial text-3xl font-semibold mt-1">—</div>
+      </button>
+      <button type="button" data-jump="registrations" class="editorial-subcard is-hoverable p-4 text-left cursor-pointer">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Total Registrations</span>
+        <div id="stat-regs" class="font-editorial text-3xl font-semibold mt-1">—</div>
+      </button>
+      <button type="button" data-jump="inquiries" class="editorial-subcard is-hoverable p-4 text-left cursor-pointer">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Pending Inquiries</span>
+        <div id="stat-inquiries" class="font-editorial text-3xl font-semibold mt-1">—</div>
+      </button>
+    </section>
+
     <!-- ========================================================= -->
-    <!-- SECTION 1: HERO, TRACKS & CONTACT TEXT                    -->
+    <!-- SECTION 1: HERO & HOMEPAGE COPY (NO TRACKS)               -->
     <!-- ========================================================= -->
-    <section id="tab-homepage" class="cms-panel editorial-card p-6 sm:p-8 mt-6">
+    <section id="tab-homepage" class="cms-panel editorial-card p-6 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h2 class="font-editorial text-2xl font-medium">1. Homepage Text &amp; Core Tracks</h2>
-          <p class="text-xs text-[#5c534b] mt-0.5">Edits row <code>id = 1</code> in <code>site_settings</code>.</p>
+          <h2 class="font-editorial text-2xl font-medium">1. Homepage Text &amp; Hero Settings</h2>
+          <p class="text-xs text-[#5c534b] mt-0.5">Synced live with row <code>id = 1</code> in <code>site_settings</code>. Hero headline appears as the opening slide on your full-screen hero.</p>
         </div>
         <button id="save-settings-btn" type="button" class="btn-gold px-5 py-2.5 text-xs uppercase tracking-wider">
           Save Homepage Changes →
@@ -138,42 +207,39 @@
       <div class="grid sm:grid-cols-2 gap-4">
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Campus Badge</label>
-          <input id="hero_badge" class="field" />
+          <input id="hero_badge" class="field" placeholder="Uniglobe Secondary School / College · Kathmandu" />
         </div>
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Footer Location</label>
-          <input id="footer_location" class="field" />
+          <input id="footer_location" class="field" placeholder="Uniglobe IT Club · Kamaladi, Kathmandu" />
         </div>
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Hero Headline (Line 1)</label>
-          <input id="hero_title_1" class="field" />
+          <input id="hero_title_1" class="field" placeholder="Engineering the next wave of" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Hero Headline (Highlight)</label>
-          <input id="hero_title_highlight" class="field" />
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Hero Headline (Italic Gold Highlight)</label>
+          <input id="hero_title_highlight" class="field" placeholder="student builders." />
         </div>
         <div class="sm:col-span-2">
           <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Hero Subtitle</label>
           <textarea id="hero_subtitle" rows="2" class="field"></textarea>
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Bottom CTA Title</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Bottom Contact Banner Title</label>
           <input id="cta_title" class="field" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Bottom CTA Subtitle</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Bottom Contact Banner Subtitle</label>
           <input id="cta_subtitle" class="field" />
         </div>
       </div>
-
-      <h3 class="text-xs font-bold uppercase tracking-widest text-[#5c534b] mt-7 mb-3">Core Division Cards</h3>
-      <div id="tracks-editor" class="grid md:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION 2: GRIEVANCE OFFICE CONTACT (site_settings id=1)  -->
+    <!-- SECTION 2: GRIEVANCE OFFICE CONTACT                       -->
     <!-- ========================================================= -->
-    <section id="tab-grievance" class="cms-panel hidden editorial-card p-6 sm:p-8 mt-6 max-w-3xl">
+    <section id="tab-grievance" class="cms-panel hidden editorial-card p-6 sm:p-8 max-w-3xl">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <h2 class="font-editorial text-2xl font-medium">2. Grievance Office Contact</h2>
@@ -199,7 +265,7 @@
         </div>
       </div>
 
-      <div id="grievance-sql-hint" class="hidden mt-5 rounded-xl border border-[#1f1a17]/15 bg-white/75 p-4 text-xs text-[#5c534b] space-y-2">
+      <div id="grievance-sql-hint" class="hidden mt-5 rounded-xl border border-[#1f1a17]/15 bg-white/80 p-4 text-xs text-[#5c534b] space-y-2">
         <p class="font-semibold text-[#1f1a17]">One-time Supabase column setup needed:</p>
         <p>Run this SQL once in your Supabase SQL Editor to add the Grievance Office columns to <code>site_settings</code>:</p>
         <pre class="overflow-x-auto rounded-lg bg-[#1f1a17] text-[#f4eadc] p-3 text-[11px]">ALTER TABLE site_settings
@@ -212,7 +278,7 @@
     <!-- ========================================================= -->
     <!-- SECTION 3: BOARD OF DIRECTORS + PORTRAIT UPLOAD           -->
     <!-- ========================================================= -->
-    <section id="tab-bod" class="cms-panel hidden editorial-card p-6 sm:p-8 mt-6">
+    <section id="tab-bod" class="cms-panel hidden editorial-card p-6 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <h2 class="font-editorial text-2xl font-medium">3. Board of Directors &amp; Dossiers</h2>
@@ -223,17 +289,47 @@
         </button>
       </div>
 
-      <div id="bod-editor-list" class="space-y-6"></div>
+      <div id="bod-editor-list" class="space-y-5"></div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION 4: EVENTS & WORKSHOPS                             -->
+    <!-- SECTION 4: EVENTS & SIGNATURE EVENT PORTALS               -->
     <!-- ========================================================= -->
-    <section id="tab-events" class="cms-panel hidden editorial-card p-6 sm:p-8 mt-6">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
-        <div>
-          <h2 class="font-editorial text-2xl font-medium">4. Events &amp; Workshops</h2>
-          <p class="mt-1 text-xs text-[#5c534b]">Manage event pages, registration status, live streams, previous winners, and photo galleries.</p>
+    <section id="tab-events" class="cms-panel hidden editorial-card p-6 sm:p-8 space-y-6">
+      <div>
+        <h2 class="font-editorial text-2xl font-medium">4. Events &amp; Signature Portals</h2>
+        <p class="mt-1 text-xs text-[#5c534b]">Publish upcoming events to the homepage or click a Signature Event Portal below to edit its dedicated page.</p>
+      </div>
+
+      <!-- 5 SIGNATURE PORTAL QUICK-EDIT CARDS -->
+      <div class="space-y-2">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Quick-Edit Signature Event Portals</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <button type="button" class="portal-chip" data-portal-slug="hackathon" data-portal-title="Uniglobe Hackathon" data-portal-cat="Hackathon">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b] block">01 · Build</span>
+            <span class="font-editorial text-lg font-medium block mt-0.5">Hackathon</span>
+            <span class="text-[10px] text-[#5c534b] mt-1 block">slug: <code>hackathon</code></span>
+          </button>
+          <button type="button" class="portal-chip" data-portal-slug="workshops" data-portal-title="Technical Workshops" data-portal-cat="Workshop">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b] block">02 · Learn</span>
+            <span class="font-editorial text-lg font-medium block mt-0.5">Workshops</span>
+            <span class="text-[10px] text-[#5c534b] mt-1 block">slug: <code>workshops</code></span>
+          </button>
+          <button type="button" class="portal-chip" data-portal-slug="bit-quiz" data-portal-title="BIT Quiz" data-portal-cat="Competition">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b] block">03 · Compete</span>
+            <span class="font-editorial text-lg font-medium block mt-0.5">BIT Quiz</span>
+            <span class="text-[10px] text-[#5c534b] mt-1 block">slug: <code>bit-quiz</code></span>
+          </button>
+          <button type="button" class="portal-chip" data-portal-slug="esports" data-portal-title="Esports Arena" data-portal-cat="Competition">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b] block">04 · Arena</span>
+            <span class="font-editorial text-lg font-medium block mt-0.5">Esports</span>
+            <span class="text-[10px] text-[#5c534b] mt-1 block">slug: <code>esports</code></span>
+          </button>
+          <button type="button" class="portal-chip" data-portal-slug="reel-making" data-portal-title="Reel Making Contest" data-portal-cat="Competition">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b] block">05 · Create</span>
+            <span class="font-editorial text-lg font-medium block mt-0.5">Reel Making</span>
+            <span class="text-[10px] text-[#5c534b] mt-1 block">slug: <code>reel-making</code></span>
+          </button>
         </div>
       </div>
 
@@ -282,7 +378,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p class="text-xs font-bold text-[#1f1a17]">Event Photo Dump</p>
-              <p class="mt-0.5 text-[11px] text-[#5c534b]">Upload images to the <code>site-assets</code> bucket. Changes save immediately to this event.</p>
+              <p class="mt-0.5 text-[11px] text-[#5c534b]">First uploaded photo is used as the cover image on the homepage. Uploads save immediately to <code>site-assets</code>.</p>
             </div>
             <label class="btn-outline px-4 py-2 text-[11px] uppercase tracking-wider">
               Upload Images
@@ -298,13 +394,13 @@
         </div>
       </form>
 
-      <div id="event-admin-list" class="mt-6 space-y-3 text-xs text-[#5c534b]"></div>
+      <div id="event-admin-list" class="space-y-3 text-xs text-[#5c534b]"></div>
     </section>
 
     <!-- ========================================================= -->
     <!-- SECTION 5: STUDENT REGISTRATIONS                          -->
     <!-- ========================================================= -->
-    <section id="tab-registrations" class="cms-panel hidden editorial-card p-6 sm:p-8 mt-6">
+    <section id="tab-registrations" class="cms-panel hidden editorial-card p-6 sm:p-8">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
         <div>
           <h2 class="font-editorial text-2xl font-medium">5. Student Registrations</h2>
@@ -340,11 +436,11 @@
     <!-- ========================================================= -->
     <!-- SECTION 6: INQUIRIES, VOLUNTEERS & EXPERT HELP            -->
     <!-- ========================================================= -->
-    <section id="tab-inquiries" class="cms-panel hidden editorial-card p-6 sm:p-8 mt-6">
+    <section id="tab-inquiries" class="cms-panel hidden editorial-card p-6 sm:p-8">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
         <div>
           <h2 class="font-editorial text-2xl font-medium">6. Inquiries, Volunteers &amp; Expert Help</h2>
-          <p class="mt-1 text-xs text-[#5c534b]">Review incoming student applications, volunteer sign-ups, and homepage contact messages.</p>
+          <p class="mt-1 text-xs text-[#5c534b]">Review incoming student applications, volunteer sign-ups, and homepage desk messages.</p>
         </div>
         <select id="inquiry-type-filter" class="field min-w-52">
           <option value="">All inquiry types</option>
@@ -363,16 +459,34 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 3200);
+      setTimeout(() => t.classList.add("hidden"), 3400);
     }
 
-    let currentTracks = [];
     let managedEvents = [];
     let managedRegistrations = [];
     let managedInquiries = [];
     let registrationsLoaded = false;
     let inquiriesLoaded = false;
     let eventSlugEdited = false;
+
+    async function switchTab(tabName) {
+      document.querySelectorAll(".tab-button").forEach((tab) => {
+        tab.setAttribute("aria-selected", String(tab.dataset.tab === tabName));
+      });
+      document.querySelectorAll(".cms-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+      if (tabName === "events") await loadManagedEvents();
+      if (tabName === "registrations") await loadManagedRegistrations();
+      if (tabName === "inquiries") await loadManagedInquiries();
+    }
+
+    document.querySelectorAll(".tab-button").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll("[data-jump]").forEach((card) => {
+      card.addEventListener("click", () => switchTab(card.dataset.jump));
+    });
 
     document.getElementById("event-slug").addEventListener("input", () => {
       eventSlugEdited = true;
@@ -388,15 +502,39 @@
       }
     });
 
-    document.querySelectorAll(".tab-button").forEach((button) => {
-      button.addEventListener("click", async () => {
-        document.querySelectorAll(".tab-button").forEach((tab) => tab.setAttribute("aria-selected", String(tab === button)));
-        document.querySelectorAll(".cms-panel").forEach((panel) => panel.classList.toggle("hidden", panel.id !== `tab-${button.dataset.tab}`));
-        if (button.dataset.tab === "events") await loadManagedEvents();
-        if (button.dataset.tab === "registrations") await loadManagedRegistrations();
-        if (button.dataset.tab === "inquiries") await loadManagedInquiries();
+    // Quick-Edit Signature Event Portal Chips
+    document.querySelectorAll("[data-portal-slug]").forEach((chip) => {
+      chip.addEventListener("click", async () => {
+        if (!managedEvents.length) await loadManagedEvents();
+        const slug = chip.dataset.portalSlug;
+        const existing = managedEvents.find((ev) => ev.slug === slug);
+        if (existing) {
+          editManagedEvent(existing);
+          showToast(`Loaded "${existing.title}" for editing.`);
+        } else {
+          resetEventForm();
+          document.getElementById("event-slug").value = slug;
+          eventSlugEdited = true;
+          document.getElementById("event-title").value = chip.dataset.portalTitle || "";
+          document.getElementById("event-category").value = chip.dataset.portalCat || "Competition";
+          document.getElementById("event-date").focus();
+          showToast(`Pre-filled new "${slug}" portal — add date & venue, then click Create Event.`);
+        }
       });
     });
+
+    async function refreshOverviewStats() {
+      const [evRes, bodRes, regRes, inqRes] = await Promise.all([
+        sb.from("club_events").select("id", { count: "exact", head: true }),
+        sb.from("bod_members").select("id", { count: "exact", head: true }),
+        sb.from("event_registrations").select("id", { count: "exact", head: true }),
+        sb.from("club_inquiries").select("id", { count: "exact", head: true }).neq("status", "resolved")
+      ]);
+      document.getElementById("stat-events").textContent = evRes.count ?? 0;
+      document.getElementById("stat-bod").textContent = bodRes.count ?? 0;
+      document.getElementById("stat-regs").textContent = regRes.count ?? 0;
+      document.getElementById("stat-inquiries").textContent = inqRes.count ?? 0;
+    }
 
     (async () => {
       const verified = await getVerifiedProfile(true);
@@ -407,8 +545,7 @@
       }
       document.getElementById("user-badge").textContent = verified.user.email;
 
-      // Load Site Settings (row id = 1)
-      const { data: settings, error: settingsError } = await sb.from("site_settings").select("*").eq("id", 1).single();
+      const { data: settings, error: settingsError } = await sb.from("site_settings").select("*").eq("id", 1).maybeSingle();
       if (settingsError) showToast("Could not load homepage settings: " + settingsError.message);
       if (settings) {
         ["hero_badge", "hero_title_1", "hero_title_highlight", "hero_subtitle", "cta_title", "cta_subtitle", "footer_location"].forEach(k => {
@@ -420,19 +557,59 @@
         if (!("grievance_email" in settings)) {
           document.getElementById("grievance-sql-hint").classList.remove("hidden");
         }
-        currentTracks = settings.tracks || [];
-        renderTracksEditor();
       }
 
-      loadBodEditor();
+      await Promise.all([loadBodEditor(), refreshOverviewStats()]);
     })();
 
     function setText(element, value) {
       element.textContent = value == null || value === "" ? "—" : String(value);
     }
 
+    // Safe site_settings update (avoids NOT NULL constraint issues on unused legacy columns)
+    async function saveSiteSettingsRow(fields) {
+      const payload = { ...fields, updated_at: new Date().toISOString() };
+      const { data, error } = await sb.from("site_settings").update(payload).eq("id", 1).select("id");
+      if (error) return { error };
+      if (!data || data.length === 0) {
+        return await sb.from("site_settings").upsert({ id: 1, ...payload });
+      }
+      return { error: null };
+    }
+
     // =========================================================
-    // EVENTS & WORKSHOPS
+    // HOMEPAGE & GRIEVANCE OFFICE SETTINGS (site_settings id=1)
+    // =========================================================
+    document.getElementById("save-settings-btn").onclick = async () => {
+      const { error } = await saveSiteSettingsRow({
+        hero_badge: document.getElementById("hero_badge").value.trim(),
+        hero_title_1: document.getElementById("hero_title_1").value.trim(),
+        hero_title_highlight: document.getElementById("hero_title_highlight").value.trim(),
+        hero_subtitle: document.getElementById("hero_subtitle").value.trim(),
+        cta_title: document.getElementById("cta_title").value.trim(),
+        cta_subtitle: document.getElementById("cta_subtitle").value.trim(),
+        footer_location: document.getElementById("footer_location").value.trim()
+      });
+      showToast(error ? "Error: " + error.message : "Homepage text updated live!");
+    };
+
+    document.getElementById("save-grievance-btn").onclick = async () => {
+      const { error } = await saveSiteSettingsRow({
+        grievance_email: document.getElementById("grievance_email").value.trim(),
+        president_name: document.getElementById("president_name").value.trim(),
+        president_phone: document.getElementById("president_phone").value.trim()
+      });
+      if (error) {
+        document.getElementById("grievance-sql-hint").classList.remove("hidden");
+        showToast("Run the SQL snippet shown below once, then click Save again.");
+        return;
+      }
+      document.getElementById("grievance-sql-hint").classList.add("hidden");
+      showToast("Grievance Office contact updated live!");
+    };
+
+    // =========================================================
+    // EVENTS & SIGNATURE PORTALS
     // =========================================================
     async function loadManagedEvents() {
       const { data, error } = await sb.from("club_events").select("*").order("created_at", { ascending: false });
@@ -442,6 +619,7 @@
         return;
       }
       managedEvents = data || [];
+      document.getElementById("stat-events").textContent = managedEvents.length;
       renderManagedEvents();
     }
 
@@ -449,12 +627,12 @@
       const list = document.getElementById("event-admin-list");
       list.replaceChildren();
       if (!managedEvents.length) {
-        list.textContent = "No events yet. Create one above.";
+        list.textContent = "No events yet. Create one above or click a Signature Portal chip.";
         return;
       }
       managedEvents.forEach((event) => {
         const row = document.createElement("article");
-        row.className = "flex flex-col gap-3 editorial-subcard p-4 sm:flex-row sm:items-center sm:justify-between";
+        row.className = "flex flex-col gap-3 editorial-subcard is-hoverable p-4 sm:flex-row sm:items-center sm:justify-between";
         const info = document.createElement("div");
         const title = document.createElement("h3");
         title.className = "text-sm font-bold text-[#1f1a17]";
@@ -475,7 +653,7 @@
           return el;
         };
         actions.append(
-          button(event.is_open ? "Live · Set Coming Soon" : "Coming Soon · Set Live", () => toggleManagedEvent(event), event.is_open ? "bg-emerald-100 border-emerald-700 text-emerald-950" : ""),
+          button(event.is_open ? "Live · Close RSVP" : "Closed · Open RSVP", () => toggleManagedEvent(event), event.is_open ? "bg-emerald-100 border-emerald-700 text-emerald-950" : ""),
           button("Edit", () => editManagedEvent(event)),
           button("Delete", () => deleteManagedEvent(event), "border-red-300 text-red-700 hover:bg-red-700 hover:text-white")
         );
@@ -551,7 +729,7 @@
         rules: document.getElementById("event-rules").value.split("\n").map((rule) => rule.trim()).filter(Boolean),
         workshop_topics: document.getElementById("event-workshop-topics").value.split(/[,\n]/).map((topic) => topic.trim()).filter(Boolean),
         previous_winners: winners,
-        photo_dump: id ? managedEvents.find((event) => event.id === id)?.photo_dump || [] : []
+        photo_dump: id ? managedEvents.find((ev) => ev.id === id)?.photo_dump || [] : []
       };
       const { error } = id
         ? await sb.from("club_events").update(payload).eq("id", id)
@@ -561,7 +739,7 @@
         return;
       }
       resetEventForm();
-      showToast(id ? "Event updated." : "Event created.");
+      showToast(id ? "Event updated live!" : "Event created live!");
       await loadManagedEvents();
       if (registrationsLoaded) await loadManagedRegistrations();
     });
@@ -621,11 +799,7 @@
       renderEventPhotos(event);
       const objectPath = eventPhotoObjectPath(publicUrl);
       if (objectPath?.startsWith(`events/${event.slug}/`)) {
-        const { error: storageError } = await sb.storage.from("site-assets").remove([objectPath]);
-        if (storageError) {
-          showToast("Photo removed from event, but storage cleanup failed: " + storageError.message);
-          return;
-        }
+        await sb.storage.from("site-assets").remove([objectPath]);
       }
       showToast("Event photo deleted.");
     }
@@ -636,18 +810,16 @@
       const event = managedEvents.find((item) => item.id === id);
       if (!files.length) return;
       if (!event) {
-        showToast("Save the event before uploading photos.");
+        showToast("Save the event first, then click Edit to upload photos.");
         inputEvent.target.value = "";
         return;
       }
       const upload = inputEvent.target;
       upload.disabled = true;
       let completed = 0;
-      let failed = false;
       for (const file of files) {
         if (!file.type.startsWith("image/")) {
           showToast(`${file.name} is not an image.`);
-          failed = true;
           continue;
         }
         const extension = file.name.match(/\.([a-z0-9]{1,8})$/i)?.[1]?.toLowerCase() || "jpg";
@@ -655,16 +827,14 @@
         const { error: uploadError } = await sb.storage.from("site-assets").upload(path, file, { upsert: false });
         if (uploadError) {
           showToast(`Upload failed for ${file.name}: ${uploadError.message}`);
-          failed = true;
           continue;
         }
         const { data } = sb.storage.from("site-assets").getPublicUrl(path);
         const photos = [...(event.photo_dump || []), data.publicUrl];
         const { error: saveError } = await sb.from("club_events").update({ photo_dump: photos }).eq("id", event.id);
         if (saveError) {
-          const { error: cleanupError } = await sb.storage.from("site-assets").remove([path]);
-          showToast(`Could not save ${file.name}: ${saveError.message}${cleanupError ? ` Storage cleanup failed: ${cleanupError.message}` : ""}`);
-          failed = true;
+          await sb.storage.from("site-assets").remove([path]);
+          showToast(`Could not save ${file.name}: ${saveError.message}`);
           continue;
         }
         event.photo_dump = photos;
@@ -673,7 +843,7 @@
       }
       upload.disabled = false;
       upload.value = "";
-      if (completed) showToast(`${completed} photo${completed === 1 ? "" : "s"} uploaded${failed ? "; some files failed." : "."}`);
+      if (completed) showToast(`${completed} photo${completed === 1 ? "" : "s"} uploaded!`);
     });
 
     async function toggleManagedEvent(event) {
@@ -683,7 +853,7 @@
         return;
       }
       await loadManagedEvents();
-      showToast(event.is_open ? "Event closed to registrations." : "Event opened for registrations.");
+      showToast(event.is_open ? "Registration closed." : "Registration opened.");
     }
 
     async function deleteManagedEvent(event) {
@@ -709,18 +879,12 @@
       if (eventsError || registrationsError) {
         const error = eventsError || registrationsError;
         showToast("Could not load registrations: " + error.message);
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-        cell.colSpan = 8;
-        cell.className = "p-4 text-red-700";
-        cell.textContent = error.message;
-        row.appendChild(cell);
-        document.getElementById("registration-list").replaceChildren(row);
         return;
       }
       managedEvents = events || [];
       managedRegistrations = registrations || [];
       registrationsLoaded = true;
+      document.getElementById("stat-regs").textContent = managedRegistrations.length;
       renderRegistrationFilters();
       renderManagedRegistrations();
     }
@@ -737,19 +901,19 @@
     function renderManagedRegistrations() {
       const filterId = document.getElementById("registration-event-filter").value;
       const counts = new Map();
-      managedRegistrations.forEach((registration) => counts.set(registration.event_id, (counts.get(registration.event_id) || 0) + 1));
+      managedRegistrations.forEach((r) => counts.set(r.event_id, (counts.get(r.event_id) || 0) + 1));
       const seatCounts = document.getElementById("registration-seat-counts");
       seatCounts.replaceChildren();
       managedEvents.forEach((event) => {
         const count = counts.get(event.id) || 0;
         const card = document.createElement("div");
-        card.className = "editorial-subcard p-3.5";
+        card.className = "editorial-subcard is-hoverable p-3.5";
         const name = document.createElement("p");
         name.className = "text-xs font-bold text-[#1f1a17]";
         setText(name, event.title);
         const total = document.createElement("p");
         total.className = "mt-1 text-[11px] text-[#5c534b]";
-        setText(total, `${count} registered${event.max_seats ? ` · ${Math.max(0, event.max_seats - count)} seats remaining of ${event.max_seats}` : " · Unlimited seats"}`);
+        setText(total, `${count} registered${event.max_seats ? ` · ${Math.max(0, event.max_seats - count)} seats left of ${event.max_seats}` : " · Unlimited seats"}`);
         card.append(name, total);
         seatCounts.appendChild(card);
       });
@@ -757,7 +921,7 @@
       const eventNames = new Map(managedEvents.map((event) => [event.id, event.title]));
       const rows = document.getElementById("registration-list");
       rows.replaceChildren();
-      const filtered = managedRegistrations.filter((registration) => !filterId || registration.event_id === filterId);
+      const filtered = managedRegistrations.filter((r) => !filterId || r.event_id === filterId);
       if (!filtered.length) {
         const empty = document.createElement("tr");
         const cell = document.createElement("td");
@@ -768,16 +932,16 @@
         rows.appendChild(empty);
         return;
       }
-      filtered.forEach((registration) => {
+      filtered.forEach((r) => {
         const row = document.createElement("tr");
         const values = [
-          eventNames.get(registration.event_id) || registration.event_title,
-          registration.full_name,
-          registration.email,
-          registration.phone,
-          [registration.grade, registration.stream, registration.section].filter(Boolean).join(" / "),
-          [registration.team_name, registration.extra_notes].filter(Boolean).join(" · "),
-          new Date(registration.created_at).toLocaleString()
+          eventNames.get(r.event_id) || r.event_title,
+          r.full_name,
+          r.email,
+          r.phone,
+          [r.grade, r.stream, r.section].filter(Boolean).join(" / "),
+          [r.team_name, r.extra_notes].filter(Boolean).join(" · "),
+          new Date(r.created_at).toLocaleString()
         ];
         values.forEach((value) => {
           const cell = document.createElement("td");
@@ -791,7 +955,7 @@
         remove.type = "button";
         remove.className = "text-red-700 font-semibold hover:underline cursor-pointer";
         remove.textContent = "Delete";
-        remove.addEventListener("click", () => deleteManagedRegistration(registration.id));
+        remove.addEventListener("click", () => deleteManagedRegistration(r.id));
         actions.appendChild(remove);
         row.appendChild(actions);
         rows.appendChild(row);
@@ -812,20 +976,10 @@
     document.getElementById("export-registrations").addEventListener("click", () => {
       const eventId = document.getElementById("registration-event-filter").value;
       const rows = managedRegistrations
-        .filter((registration) => !eventId || registration.event_id === eventId)
-        .map((registration) => [
-          registration.event_title,
-          registration.event_category,
-          registration.full_name,
-          registration.email,
-          registration.phone,
-          registration.grade,
-          registration.stream,
-          registration.class_timing,
-          registration.section,
-          registration.team_name,
-          registration.extra_notes,
-          registration.created_at
+        .filter((r) => !eventId || r.event_id === eventId)
+        .map((r) => [
+          r.event_title, r.event_category, r.full_name, r.email, r.phone,
+          r.grade, r.stream, r.class_timing, r.section, r.team_name, r.extra_notes, r.created_at
         ]);
       const headers = ["Event", "Category", "Full name", "Email", "Phone", "Grade", "Stream", "Class timing", "Section", "Team", "Notes", "Registered at"];
       const csv = [headers, ...rows].map((row) => row.map((value) => {
@@ -855,6 +1009,7 @@
       }
       managedInquiries = data || [];
       inquiriesLoaded = true;
+      document.getElementById("stat-inquiries").textContent = managedInquiries.filter((i) => i.status !== "resolved").length;
       renderManagedInquiries();
     }
 
@@ -874,7 +1029,7 @@
       }
       filtered.forEach((inquiry) => {
         const card = document.createElement("article");
-        card.className = "editorial-subcard p-4";
+        card.className = "editorial-subcard is-hoverable p-4";
         const top = document.createElement("div");
         top.className = "flex flex-wrap items-start justify-between gap-3";
         const heading = document.createElement("div");
@@ -928,74 +1083,17 @@
     }
 
     // =========================================================
-    // TRACKS, HOMEPAGE & GRIEVANCE OFFICE SETTINGS (site_settings id=1)
-    // =========================================================
-    function renderTracksEditor() {
-      const wrap = document.getElementById("tracks-editor");
-      wrap.innerHTML = "";
-      currentTracks.forEach((t, i) => {
-        const box = document.createElement("div");
-        box.className = "editorial-subcard p-4 space-y-2.5";
-        box.innerHTML = `
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Track 0${i + 1}</span>
-          <input data-idx="${i}" data-field="title" value="${(t.title || "").replace(/"/g, '&quot;')}" class="field track-input" placeholder="Title" />
-          <textarea data-idx="${i}" data-field="desc" rows="3" class="field track-input" placeholder="Description">${t.desc || ""}</textarea>
-        `;
-        wrap.appendChild(box);
-      });
-    }
-
-    document.getElementById("save-settings-btn").onclick = async () => {
-      document.querySelectorAll(".track-input").forEach(el => {
-        currentTracks[el.dataset.idx][el.dataset.field] = el.value;
-      });
-
-      const payload = {
-        id: 1,
-        hero_badge: document.getElementById("hero_badge").value,
-        hero_title_1: document.getElementById("hero_title_1").value,
-        hero_title_highlight: document.getElementById("hero_title_highlight").value,
-        hero_subtitle: document.getElementById("hero_subtitle").value,
-        cta_title: document.getElementById("cta_title").value,
-        cta_subtitle: document.getElementById("cta_subtitle").value,
-        footer_location: document.getElementById("footer_location").value,
-        tracks: currentTracks,
-        updated_at: new Date().toISOString()
-      };
-
-      const { error } = await sb.from("site_settings").upsert(payload);
-      showToast(error ? "Error: " + error.message : "Homepage updated live!");
-    };
-
-    document.getElementById("save-grievance-btn").onclick = async () => {
-      const payload = {
-        id: 1,
-        grievance_email: document.getElementById("grievance_email").value.trim(),
-        president_name: document.getElementById("president_name").value.trim(),
-        president_phone: document.getElementById("president_phone").value.trim(),
-        updated_at: new Date().toISOString()
-      };
-      const { error } = await sb.from("site_settings").upsert(payload);
-      if (error) {
-        document.getElementById("grievance-sql-hint").classList.remove("hidden");
-        showToast("Run the SQL snippet shown below once, then click Save again.");
-        return;
-      }
-      document.getElementById("grievance-sql-hint").classList.add("hidden");
-      showToast("Grievance Office contact updated live!");
-    };
-
-    // =========================================================
     // BOARD OF DIRECTORS & DOSSIERS (bod_members)
     // =========================================================
     async function loadBodEditor() {
       const list = document.getElementById("bod-editor-list");
       const { data: members } = await sb.from("bod_members").select("*").order("sort_order", { ascending: true });
+      document.getElementById("stat-bod").textContent = (members || []).length;
       list.innerHTML = "";
 
       (members || []).forEach(m => {
         const card = document.createElement("div");
-        card.className = "editorial-subcard p-5";
+        card.className = "editorial-subcard is-hoverable p-5";
         card.innerHTML = `
           <div class="grid md:grid-cols-4 gap-4">
             <div class="flex flex-col items-center gap-2">
