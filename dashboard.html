@@ -1,940 +1,1138 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Uniglobe IT Club Member Hub — Track your Uniglobe Hackathon 3.0 squad registration, NPR 1,500 payment verification, and club event passes." />
   <title>Member Hub — Uniglobe IT Club</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    :root {
+      --bg-cream: #f4eadc;
+      --card-cream: #faf4eb;
+      --ink-espresso: #1f1a17;
+      --ink-muted: #5c534b;
+      --gold-cta: #f6be2c;
+      --gold-hover: #e5ad1b;
+      --border-hairline: rgba(31, 26, 23, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #050507 !important;
-      color: #f5f5f7 !important;
+      margin: 0;
+      background-color: var(--bg-cream);
+      color: var(--ink-espresso);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
-    .ambient-canvas {
-      background:
-        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(255, 255, 255, 0.08), transparent 70%),
-        radial-gradient(circle at 85% 22%, rgba(118, 185, 0, 0.05), transparent 45%),
-        radial-gradient(circle at 15% 65%, rgba(255, 255, 255, 0.03), transparent 50%);
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.02em;
     }
 
-    .micro-grid {
-      background-size: 48px 48px;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, black 30%, transparent 100%);
+    .editorial-card {
+      background: var(--card-cream);
+      border: 1px solid var(--border-hairline);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px -20px rgba(31, 26, 23, 0.16);
     }
 
-    .glass-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(20px);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    .btn-gold {
+      background: var(--gold-cta);
+      color: var(--ink-espresso);
+      font-weight: 700;
+      border-radius: 11px;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
     }
 
-    .glass-card-hover:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.18);
+    .btn-espresso {
+      background: var(--ink-espresso);
+      color: var(--bg-cream);
+      font-weight: 700;
+      border-radius: 11px;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-espresso:hover:not(:disabled) {
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
-    .member-pass {
-      background:
-        radial-gradient(circle at 100% 0%, rgba(118, 185, 0, 0.12), transparent 55%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.018) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(20px);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    .btn-outline {
+      border: 1px solid var(--ink-espresso);
+      color: var(--ink-espresso);
+      background: transparent;
+      border-radius: 11px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--ink-espresso);
+      color: var(--bg-cream);
     }
 
-    .member-pass:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .obsidian-input {
-      background: rgba(10, 10, 13, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #f5f5f7;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .obsidian-input:focus {
+    .editorial-input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.875rem;
+      color: var(--ink-espresso);
       outline: none;
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-
-    select.obsidian-input {
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2386868b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.75rem center;
-      padding-right: 2.1rem;
-    }
-
-    /* Exact Scroll Reveal Choreography */
-    .scroll-reveal {
-      opacity: 0;
-      transform: translateY(28px) scale(0.985);
-      transition:
-        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .scroll-reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .delay-1 { transition-delay: 0.08s; }
-    .delay-2 { transition-delay: 0.16s; }
-    .delay-3 { transition-delay: 0.24s; }
-
-    @keyframes antigravityFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .logo-float {
-      animation: antigravityFloat 5.5s ease-in-out infinite;
-    }
-
-    #scroll-progress {
-      transform-origin: left;
-      transform: scaleX(0);
+    .editorial-input:focus {
+      border-color: var(--ink-espresso);
+      box-shadow: 0 0 0 3px rgba(246, 190, 44, 0.24);
     }
   </style>
 </head>
-<body class="bg-[#050507] text-[#f5f5f7] ambient-canvas min-h-screen flex flex-col selection:bg-white selection:text-black">
+<body class="min-h-screen flex flex-col bg-[#f4eadc] text-[#1f1a17] selection:bg-[#f6be2c] selection:text-[#1f1a17]">
 
-  <!-- Subtle Grid Overlay -->
-  <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
-
-  <!-- Top Scroll Completion Line -->
-  <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-zinc-400 via-white to-[#76b900] z-50"></div>
-
-  <!-- Minimal Frosted Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/80 backdrop-blur-xl">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3 group">
-        <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm transition group-hover:scale-105">
-          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
-        </div>
-        <span class="font-semibold text-sm tracking-tight text-white">Uniglobe IT Club</span>
+  <!-- TOP EDITORIAL NAVBAR -->
+  <header class="sticky top-0 z-40 px-4 pt-3 sm:px-6">
+    <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 rounded-2xl border border-[#1f1a17]/16 bg-[#faf4eb]/95 px-5 py-2.5 shadow-[0_12px_30px_-12px_rgba(31,26,23,0.2)] backdrop-blur-xl">
+      <a href="/" class="flex items-center gap-3 text-[#1f1a17] no-underline">
+        <img src="/logo.png" onerror="this.src='./logo.png'" alt="Uniglobe IT Club" class="h-9 w-9 rounded-full border border-[#1f1a17]/15 bg-white p-1 object-contain" />
+        <span class="font-editorial text-xl font-semibold tracking-tight">Uniglobe IT Club</span>
       </a>
-
-      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-[#86868b]">
-        <a href="#overview" class="hover:text-white transition">Member Pass</a>
-        <a href="#events" class="hover:text-white transition">Events &amp; Workshops</a>
-        <a href="events.html" class="hover:text-white transition">Events Hub ↗</a>
-        <a href="#inquiries" class="hover:text-white transition">Volunteer / Help</a>
-        <a href="#resources" class="hover:text-white transition">Notices</a>
-        <a id="nav-leadership-link" href="#leadership-console" class="hidden text-[#76b900] hover:text-white transition">Leadership Console</a>
-        <a href="index.html" class="hover:text-white transition">Official Web ↗</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <span id="header-role-badge" class="px-2.5 py-1 rounded-md text-[11px] font-medium uppercase tracking-widest bg-white/[0.06] text-zinc-300 border border-white/10">
-          ...
-        </span>
-        <button id="logout-btn"
-          class="px-4 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-200 transition cursor-pointer">
+      <nav class="flex items-center gap-3 sm:gap-5 text-[11px] font-bold uppercase tracking-widest text-[#5c534b]" aria-label="Main navigation">
+        <a class="transition hover:text-[#1f1a17] no-underline" href="/hackathon/">Hackathon 3.0</a>
+        <a class="transition hover:text-[#1f1a17] no-underline" href="/events.html">All Events</a>
+        <span class="rounded-full bg-[#1f1a17] px-3 py-1 text-[10px] text-[#f6be2c]">Member Hub</span>
+        <button id="nav-signout-btn" type="button" class="hidden btn-outline px-3 py-1.5 text-[10px] uppercase tracking-wider">
           Sign Out
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main id="top" class="relative z-10 flex-1">
+  <main class="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-6 sm:py-14">
 
-    <!-- Status Toast -->
-    <div class="max-w-5xl mx-auto px-6 pt-6">
-      <div id="status-toast" class="hidden p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md"></div>
+    <!-- LOADING STATE -->
+    <div id="hub-loading" class="editorial-card p-10 text-center space-y-3">
+      <div class="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#1f1a17] border-t-[#f6be2c]"></div>
+      <p class="text-sm font-semibold text-[#5c534b]">Connecting to Uniglobe Member Hub...</p>
     </div>
 
-    <!-- 1. HERO MEMBER STAGE & DIGITAL CREDENTIAL -->
-    <section id="overview" class="max-w-5xl mx-auto px-6 pt-12 pb-20 md:pt-20 md:pb-28">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
+    <!-- 1. UNAUTHENTICATED VIEW: SIGN IN / CREATE ACCOUNT -->
+    <section id="auth-view" class="hidden grid gap-8 lg:grid-cols-[1.1fr_1fr] items-stretch">
+      <!-- Left Editorial Welcome -->
+      <div class="rounded-3xl border border-[#1f1a17]/20 bg-[#1f1a17] p-8 sm:p-11 text-[#f4eadc] flex flex-col justify-between gap-8 shadow-2xl">
+        <div class="space-y-4">
+          <span class="inline-block rounded-full bg-[#f6be2c] px-3.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#1f1a17]">
+            Student &amp; Organizer Portal
+          </span>
+          <h1 class="font-editorial text-4xl sm:text-5xl font-medium leading-tight text-white">
+            Your Uniglobe <span class="italic text-[#f6be2c]">Member Hub</span>
+          </h1>
+          <p class="text-sm sm:text-base text-[#f4eadc]/80 leading-relaxed">
+            Sign in with your college email to track your <strong class="text-white">Uniglobe Hackathon 3.0 (2027)</strong> team registration, check your <strong class="text-[#f6be2c]">NPR 1,500</strong> payment verification status, and manage your squad roster.
+          </p>
+        </div>
 
-        <!-- Left: Greeting & Actions -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="scroll-reveal inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-zinc-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
-            Member Hub &middot; Verified Session
+        <div class="grid gap-3 sm:grid-cols-2 border-t border-white/15 pt-6 text-xs">
+          <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <div class="font-bold uppercase tracking-wider text-[#f6be2c]">For Teams (2–4)</div>
+            <p class="mt-1 text-[#f4eadc]/75 leading-relaxed">View squad members, upload or update payment receipts, and confirm your Seminar Hall slot.</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+            <div class="font-bold uppercase tracking-wider text-[#f6be2c]">For Club Heads</div>
+            <p class="mt-1 text-[#f4eadc]/75 leading-relaxed">Verify NPR 1,500 eSewa/Khalti receipts, track the 35-team limit, and export check-in sheets.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Form Card -->
+      <div class="editorial-card p-7 sm:p-10 flex flex-col justify-center">
+        <div class="flex gap-2 rounded-xl bg-[#f4eadc] p-1 mb-6 border border-[#1f1a17]/12">
+          <button type="button" id="tab-signin" class="flex-1 rounded-lg bg-[#1f1a17] py-2 text-xs font-bold uppercase tracking-wider text-[#f4eadc] transition cursor-pointer">
+            Sign In
+          </button>
+          <button type="button" id="tab-signup" class="flex-1 rounded-lg py-2 text-xs font-bold uppercase tracking-wider text-[#5c534b] hover:text-[#1f1a17] transition cursor-pointer">
+            Create Account
+          </button>
+        </div>
+
+        <!-- SIGN IN FORM -->
+        <form id="signin-form" class="space-y-4">
+          <div>
+            <h2 class="font-editorial text-2xl font-medium text-[#1f1a17]">Welcome Back</h2>
+            <p class="text-xs text-[#5c534b] mt-1">Use the same email you registered your Hackathon squad with.</p>
           </div>
 
-          <h1 class="scroll-reveal delay-1 text-4xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.08]">
-            Welcome back,<br />
-            <span id="hero-user-name" class="text-transparent bg-clip-text bg-gradient-to-b from-zinc-200 to-zinc-500">
-              Member
-            </span>
-          </h1>
+          <label class="block text-xs font-semibold text-[#5c534b]">College Email
+            <input id="signin-email" type="email" required placeholder="student@uniglobe.edu.np" class="editorial-input mt-1" />
+          </label>
 
-          <p class="scroll-reveal delay-2 text-sm sm:text-base text-[#86868b] max-w-lg leading-relaxed">
-            Your dedicated workspace for Uniglobe IT Club build labs, hackathon squad registrations, and club governance.
-          </p>
+          <label class="block text-xs font-semibold text-[#5c534b]">Password
+            <input id="signin-password" type="password" required placeholder="••••••••" class="editorial-input mt-1" />
+          </label>
 
-          <div class="scroll-reveal delay-3 pt-1 flex flex-wrap items-center gap-3.5">
-            <a href="#events"
-              class="px-7 py-3 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black text-center transition-all shadow-[0_0_30px_rgba(255,255,255,0.16)]">
-              Reserve Workshop Seats
-            </a>
-            <a id="hero-leadership-btn" href="#leadership-console"
-              class="hidden px-7 py-3 rounded-full bg-[#76b900]/15 hover:bg-[#76b900]/25 border border-[#76b900]/35 font-medium text-sm text-[#76b900] text-center transition">
-              Leadership Console ↓
-            </a>
-            <button id="open-edit-modal-btn" type="button"
-              class="px-6 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-medium text-sm text-zinc-200 transition cursor-pointer">
-              Update Track
+          <div class="pt-1 space-y-2.5">
+            <button type="submit" id="signin-submit" class="btn-gold w-full py-3 text-xs uppercase tracking-widest">
+              Sign In to Member Hub →
+            </button>
+            <button type="button" id="magic-link-btn" class="btn-outline w-full py-2.5 text-xs uppercase tracking-wider">
+              Email Me a One-Click Magic Link
+            </button>
+          </div>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form id="signup-form" class="hidden space-y-3.5">
+          <div>
+            <h2 class="font-editorial text-2xl font-medium text-[#1f1a17]">Student Registration</h2>
+            <p class="text-xs text-[#5c534b] mt-1">Create your Uniglobe IT Club account to register for events.</p>
+          </div>
+
+          <label class="block text-xs font-semibold text-[#5c534b]">Full Name
+            <input id="signup-name" required maxlength="120" placeholder="Aarav Sharma" class="editorial-input mt-1" />
+          </label>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block text-xs font-semibold text-[#5c534b]">Grade
+              <select id="signup-grade" required class="editorial-input mt-1">
+                <option value="">Select</option>
+                <option>Grade 11</option>
+                <option>Grade 12</option>
+              </select>
+            </label>
+            <label class="block text-xs font-semibold text-[#5c534b]">Section
+              <input id="signup-section" required maxlength="30" placeholder="e.g., S1" class="editorial-input mt-1" />
+            </label>
+          </div>
+
+          <label class="block text-xs font-semibold text-[#5c534b]">College Email
+            <input id="signup-email" type="email" required placeholder="student@uniglobe.edu.np" class="editorial-input mt-1" />
+          </label>
+
+          <label class="block text-xs font-semibold text-[#5c534b]">Password (min 6 chars)
+            <input id="signup-password" type="password" required minlength="6" placeholder="Create password" class="editorial-input mt-1" />
+          </label>
+
+          <button type="submit" id="signup-submit" class="btn-gold w-full py-3 text-xs uppercase tracking-widest mt-1">
+            Create Member Account →
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. AUTHENTICATED MEMBER HUB VIEW -->
+    <section id="member-view" class="hidden space-y-10">
+
+      <!-- TOP STUDENT HEADER & MODE SWITCHER -->
+      <div class="editorial-card p-6 sm:p-9">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-[#1f1a17] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#f6be2c]">
+                Verified Student Session
+              </span>
+              <span id="member-grade-badge" class="rounded-full bg-[#f4eadc] border border-[#1f1a17]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">
+                Uniglobe College
+              </span>
+            </div>
+            <h1 class="font-editorial text-3xl sm:text-5xl font-medium text-[#1f1a17]">
+              Welcome, <span id="member-display-name" class="italic text-[#b88414]">Builder</span>
+            </h1>
+            <p id="member-email-label" class="text-xs sm:text-sm text-[#5c534b]"></p>
+          </div>
+
+          <!-- VIEW TOGGLE: MY SQUAD VS EXECUTIVE DESK -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" id="view-student-btn" class="btn-espresso px-4 py-2.5 text-xs uppercase tracking-wider">
+              My Squad &amp; Passes
+            </button>
+            <button type="button" id="view-exec-btn" class="btn-outline px-4 py-2.5 text-xs uppercase tracking-wider">
+              Executive Desk · Verify Payments
             </button>
           </div>
         </div>
 
-        <!-- Right: Digital Member Pass -->
-        <div class="lg:col-span-5 scroll-reveal delay-2">
-          <div class="member-pass rounded-3xl p-7 relative overflow-hidden">
-            <div class="flex items-center justify-between mb-7">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-white p-1.5 flex items-center justify-center logo-float">
-                  <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
-                </div>
-                <div>
-                  <span class="text-xs font-semibold text-white block leading-none">UNIGLOBE IT CLUB</span>
-                  <span class="text-[10px] text-[#86868b] tracking-wider uppercase mt-1 block">Verified Member Pass</span>
-                </div>
-              </div>
-              <span id="pass-role-badge" class="px-2.5 py-1 rounded-md text-[10px] font-semibold uppercase tracking-widest bg-white/[0.06] text-zinc-300 border border-white/10">
-                STUDENT
+        <!-- LIVE HACKATHON 3.0 TELEMETRY BAR -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5 border-t border-[#1f1a17]/12 pt-5">
+          <div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/80 px-4 py-3">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Hackathon 3.0 Capacity</div>
+            <div id="hub-capacity-stat" class="mt-1 font-editorial text-xl font-semibold text-[#1f1a17]">Loading slots...</div>
+          </div>
+          <div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/80 px-4 py-3">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Venue &amp; Entry Fee</div>
+            <div class="mt-1 font-editorial text-xl font-semibold text-[#1f1a17]">Seminar Hall <span class="font-sans text-xs font-semibold text-[#5c534b]">· NPR 1,500 / Team</span></div>
+          </div>
+          <div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/80 px-4 py-3">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Your Squad Status</div>
+            <div id="hub-user-status" class="mt-1 font-editorial text-xl font-semibold text-[#1f1a17]">Checking...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL A: MY REGISTRATIONS & SQUAD ROSTER -->
+      <div id="student-panel" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Active Registrations</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1f1a17]">Your Squads &amp; Event Passes</h2>
+          </div>
+          <a href="/hackathon/" class="btn-gold px-4 py-2.5 text-xs uppercase tracking-wider no-underline self-start sm:self-auto">
+            + Register Hackathon 3.0 Squad
+          </a>
+        </div>
+
+        <div id="my-registrations-list" class="space-y-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- PANEL B: EXECUTIVE ORGANIZER DESK (PAYMENT VERIFICATION & TEAM ROSTER) -->
+      <div id="exec-panel" class="hidden space-y-6">
+        <div class="editorial-card p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1f1a17]/12 pb-5">
+            <div>
+              <span class="inline-block rounded-full bg-[#f6be2c] px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#1f1a17]">
+                Organizer Control · Hackathon 3.0
               </span>
+              <h2 class="font-editorial mt-1.5 text-2xl sm:text-3xl font-medium text-[#1f1a17]">
+                Team Registrations &amp; NPR 1,500 Payment Desk
+              </h2>
+              <p class="text-xs text-[#5c534b] mt-1">
+                Verify eSewa / Khalti / Fonepay receipts to lock in teams toward the 35-squad capacity.
+              </p>
             </div>
 
-            <div class="space-y-1 mb-7">
-              <p class="text-[11px] uppercase tracking-wider text-[#86868b]">Member Identity</p>
-              <p id="pass-name" class="text-xl font-semibold text-white tracking-tight">—</p>
-              <p id="pass-email" class="text-xs text-[#86868b] truncate">—</p>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/[0.08] text-xs">
-              <div>
-                <span class="text-[10px] uppercase tracking-wider text-[#86868b] block">Cohort</span>
-                <span id="pass-grade" class="font-medium text-white mt-0.5 block">—</span>
-              </div>
-              <div>
-                <span class="text-[10px] uppercase tracking-wider text-[#86868b] block">Focus Track</span>
-                <span id="pass-interest" class="font-medium text-[#76b900] mt-0.5 block truncate">—</span>
-              </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" id="refresh-exec-btn" class="btn-outline px-4 py-2 text-xs uppercase tracking-wider">
+                ↻ Refresh
+              </button>
+              <button type="button" id="export-csv-btn" class="btn-espresso px-4 py-2 text-xs uppercase tracking-wider">
+                Export Check-In CSV ↓
+              </button>
             </div>
           </div>
-        </div>
 
+          <!-- SEARCH & FILTER BAR -->
+          <div class="grid gap-3 sm:grid-cols-[1fr_200px]">
+            <input id="exec-search-input" type="search" placeholder="Search by team name, leader, grade/section, or Transaction ID..." class="editorial-input" />
+            <select id="exec-status-filter" class="editorial-input">
+              <option value="all">All Teams</option>
+              <option value="pending">Pending Verification</option>
+              <option value="verified">Verified / Confirmed</option>
+            </select>
+          </div>
+
+          <!-- EXEC REGISTRATIONS CONTAINER -->
+          <div id="exec-registrations-list" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
       </div>
+
     </section>
-
-    <!-- 2. UPCOMING WORKSHOPS & ONE-CLICK RSVPS -->
-    <section id="events" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 scroll-reveal">
-        <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Live Schedule</p>
-          <h2 class="text-3xl font-semibold tracking-tight text-white">Workshops, Bootcamps &amp; Sprints</h2>
-        </div>
-        <p class="text-xs text-[#86868b] max-w-xs">
-          Browse open events, check live seat availability, and submit your registration.
-        </p>
-      </div>
-
-      <div id="events-loading" class="rounded-2xl border border-white/10 p-6 text-sm text-[#86868b]">Loading upcoming events...</div>
-      <div id="event-cards" class="hidden grid md:grid-cols-3 gap-5"></div>
-      <p id="events-empty" class="hidden rounded-2xl border border-white/10 p-6 text-sm text-[#86868b]">There are no events to display right now. Check back soon.</p>
-    </section>
-
-    <section id="inquiries" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-      <div class="mb-10 scroll-reveal">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Get Involved</p>
-        <h2 class="text-3xl font-semibold tracking-tight text-white">Volunteer or get coding help</h2>
-        <p class="mt-2 max-w-2xl text-sm text-[#86868b]">Help run club events or ask an experienced member for guidance on a coding project.</p>
-      </div>
-      <div class="grid lg:grid-cols-2 gap-6">
-        <form id="volunteer-form" data-inquiry-type="volunteer" class="glass-card rounded-3xl p-6 space-y-4 scroll-reveal">
-          <div>
-            <p class="text-sm font-semibold text-white">Event / Club Volunteer</p>
-            <p class="mt-1 text-xs text-[#86868b]">Tell us what you would like to help with and when you are available.</p>
-          </div>
-          <label class="block text-xs text-zinc-400">Area of interest
-            <input name="interest_area" required maxlength="120" class="obsidian-input mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Event setup, media, logistics..." />
-          </label>
-          <label class="block text-xs text-zinc-400">Experience and availability
-            <textarea name="request_details" required maxlength="3000" rows="4" class="obsidian-input mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Share relevant experience and when you can volunteer."></textarea>
-          </label>
-          <button class="rounded-full bg-[#76b900] px-5 py-2.5 text-xs font-semibold text-black transition hover:bg-[#8ad000]" type="submit">Send Volunteer Application</button>
-        </form>
-
-        <form id="expert-form" data-inquiry-type="coding_expert" class="glass-card rounded-3xl p-6 space-y-4 scroll-reveal delay-1">
-          <div>
-            <p class="text-sm font-semibold text-white">Contact a Coding Expert</p>
-            <p class="mt-1 text-xs text-[#86868b]">Describe the project or coding problem where you need guidance.</p>
-          </div>
-          <label class="block text-xs text-zinc-400">Project or topic
-            <input name="interest_area" required maxlength="160" class="obsidian-input mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Web app, Python, data science..." />
-          </label>
-          <label class="block text-xs text-zinc-400">How can we help?
-            <textarea name="request_details" required maxlength="3000" rows="4" class="obsidian-input mt-1.5 w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="Describe your question, what you tried, and what you hope to learn."></textarea>
-          </label>
-          <button class="rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black transition hover:bg-zinc-200" type="submit">Request Expert Help</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- 3. NOTICEBOARD & PUBLIC WEB BRIDGE -->
-    <section id="resources" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-      <div class="mb-12 scroll-reveal">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Club Feed</p>
-        <h2 class="text-3xl font-semibold tracking-tight text-white">Notices &amp; Campus Directory</h2>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="glass-card rounded-3xl p-7 scroll-reveal">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-sm font-semibold text-white">2026 Cohort Onboarding Live</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#76b900]/15 text-[#76b900] border border-[#76b900]/30">
-              Active
-            </span>
-          </div>
-          <p class="text-xs text-[#86868b] leading-relaxed">
-            Welcome to all newly verified Grade 11 and Grade 12 members. Reserve your seat for this week's lab session above or update your focus track anytime.
-          </p>
-        </div>
-
-        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between scroll-reveal delay-1">
-          <div>
-            <span class="text-sm font-semibold text-white block">Event Broadcasts &amp; BOD Contacts</span>
-            <p class="text-xs text-[#86868b] mt-2 leading-relaxed">
-              Watch event highlights, check aftermovies, or reach the President and Board of Directors directly on the official public page.
-            </p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-white/[0.06] flex items-center gap-5 text-xs font-medium">
-            <a href="index.html#broadcast" class="text-white hover:underline">Event Media →</a>
-            <a href="index.html#bod" class="text-[#86868b] hover:text-white transition">Meet the BOD →</a>
-            <a href="index.html#contact" class="text-[#86868b] hover:text-white transition">Contact →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. LEADERSHIP CONSOLE (Visible ONLY to logged-in BOD, President & Admin) -->
-    <section id="leadership-console" class="hidden max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-      <div class="glass-card rounded-3xl p-7 md:p-10 scroll-reveal">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#76b900] mb-2">Leadership Console</p>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Member Directory &amp; Access Control</h2>
-            <p class="text-xs text-[#86868b] mt-1.5">
-              Executive roster view for BOD, President, and Admin accounts.
-            </p>
-          </div>
-          <span id="member-count-pill" class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs text-zinc-300 self-start sm:self-auto">
-            Syncing roster...
-          </span>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="border-b border-white/[0.08] text-[#86868b] text-[11px] uppercase tracking-wider">
-              <tr>
-                <th class="py-3.5 px-4 font-medium">Member</th>
-                <th class="py-3.5 px-4 font-medium">Email</th>
-                <th class="py-3.5 px-4 font-medium">Grade / Role</th>
-                <th class="py-3.5 px-4 font-medium">Focus Track</th>
-                <th class="py-3.5 px-4 font-medium">Tier</th>
-                <th id="role-action-header" class="py-3.5 px-4 font-medium hidden">Assign Tier</th>
-              </tr>
-            </thead>
-            <tbody id="members-table-body" class="divide-y divide-white/[0.05]">
-              <tr>
-                <td colspan="6" class="py-8 text-center text-[#86868b] text-xs">Loading member directory...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Minimal Footer -->
-  <footer class="relative z-10 border-t border-white/[0.08] py-8">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868b]">
-      <div class="flex items-center gap-2.5">
-        <div class="w-5 h-5 rounded bg-white p-0.5 flex items-center justify-center">
-          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
+  <!-- EDITORIAL FOOTER -->
+  <footer class="border-t border-[#1f1a17]/16 bg-[#faf4eb] text-[#1f1a17]">
+    <div class="mx-auto max-w-6xl px-5 py-10 sm:px-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5c534b]">
+        <div class="flex items-center gap-2.5">
+          <img src="/logo.png" onerror="this.src='./logo.png'" alt="Uniglobe IT Club" class="h-7 w-7 rounded-full border border-[#1f1a17]/15 bg-white p-0.5 object-contain" />
+          <span>© 2027 Uniglobe IT Club · Kamaladi, Kathmandu</span>
         </div>
-        <span>Uniglobe IT Club &middot; Kamaladi, Kathmandu</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/hackathon/" class="hover:text-[#1f1a17] no-underline">Hackathon 3.0</a>
+          <span>·</span>
+          <a href="/events.html" class="hover:text-[#1f1a17] no-underline">All Events</a>
+          <span>·</span>
+          <button type="button" data-open-legal="terms-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-xs text-[#5c534b]">Terms &amp; Conditions</button>
+          <span>·</span>
+          <button type="button" data-open-legal="privacy-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-xs text-[#5c534b]">Privacy Policy</button>
+        </div>
       </div>
-      <a href="index.html" class="hover:text-white transition">← Return to Official Web</a>
     </div>
   </footer>
 
-  <!-- Lightweight Track / Cohort Update Modal (No portal redirect needed) -->
-  <div id="edit-track-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
-    <div class="w-full max-w-md rounded-3xl bg-[#0b0b0f] border border-white/[0.12] p-7 shadow-2xl">
-      <div class="flex items-center justify-between mb-5">
-        <h3 class="text-lg font-semibold text-white">Update Cohort &amp; Track</h3>
-        <button id="close-edit-modal-btn" type="button" class="text-[#86868b] hover:text-white text-sm cursor-pointer">✕</button>
+  <!-- UPDATE PAYMENT / RECEIPT MODAL (FOR STUDENTS) -->
+  <div id="update-payment-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="update-pay-title">
+    <div class="w-full max-w-md rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 shadow-2xl sm:p-8 text-[#1f1a17]">
+      <div class="mb-4 flex items-center justify-between border-b border-[#1f1a17]/12 pb-3">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">NPR 1,500 Team Entry Fee</p>
+          <h2 id="update-pay-title" class="font-editorial text-2xl font-medium">Update Payment Proof</h2>
+        </div>
+        <button type="button" id="close-update-pay" class="rounded-lg border border-[#1f1a17]/20 px-2.5 py-1 text-xs font-bold hover:bg-[#1f1a17] hover:text-[#f4eadc] cursor-pointer">✕</button>
       </div>
-      <form id="quick-edit-form" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Display Name</label>
-          <input type="text" id="edit-full-name" required class="obsidian-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Grade / Role</label>
-          <select id="edit-department" class="obsidian-input w-full px-3.5 py-2.5 rounded-xl text-sm cursor-pointer">
-            <option value="Grade 11">Grade 11</option>
-            <option value="Grade 12">Grade 12</option>
-            <option value="Staff / Faculty">Staff / Faculty</option>
+
+      <form id="update-payment-form" class="space-y-3.5">
+        <input type="hidden" id="edit-reg-id" />
+        <label class="block text-xs font-semibold text-[#5c534b]">Payment Method *
+          <select id="edit-pay-method" required class="editorial-input mt-1">
+            <option value="eSewa">eSewa</option>
+            <option value="Khalti">Khalti</option>
+            <option value="Fonepay / Bank Transfer">Fonepay / Bank Transfer</option>
+            <option value="Cash at IT Club Desk">Cash at IT Club Desk</option>
           </select>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Primary Focus Track</label>
-          <select id="edit-interest" class="obsidian-input w-full px-3.5 py-2.5 rounded-xl text-sm cursor-pointer">
-            <option value="Web & App Development">Web &amp; App Development</option>
-            <option value="AI & Data Science">AI &amp; Data Science</option>
-            <option value="Cybersecurity & Networking">Cybersecurity &amp; Networking</option>
-            <option value="UI/UX & Graphic Design">UI/UX &amp; Graphic Design</option>
-            <option value="Event Management & Media">Event Management &amp; Media</option>
-          </select>
-        </div>
-        <div class="pt-2 flex justify-end gap-2.5">
-          <button type="button" id="cancel-edit-btn" class="px-4 py-2 rounded-full bg-white/[0.06] text-xs text-zinc-300 hover:bg-white/[0.1] cursor-pointer">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-full bg-white text-black font-medium text-xs hover:bg-zinc-200 cursor-pointer">Save Changes</button>
+        </label>
+        <label class="block text-xs font-semibold text-[#5c534b]">Transaction ID / Reference *
+          <input id="edit-pay-txn" required maxlength="80" placeholder="e.g., 08ABC123" class="editorial-input mt-1" />
+        </label>
+        <label class="block text-xs font-semibold text-[#5c534b]">Upload New Receipt Screenshot (Optional)
+          <input id="edit-pay-file" type="file" accept="image/*" class="mt-1 block w-full text-xs text-[#5c534b] file:mr-3 file:rounded-lg file:border-0 file:bg-[#1f1a17] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#f4eadc] cursor-pointer" />
+        </label>
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#1f1a17]/12">
+          <button type="button" id="cancel-update-pay" class="btn-outline px-4 py-2 text-xs uppercase tracking-wider">Cancel</button>
+          <button type="submit" id="save-update-pay" class="btn-gold px-5 py-2 text-xs uppercase tracking-wider">Save Proof →</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div id="event-registration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
-    <div class="w-full max-w-lg rounded-3xl border border-white/[0.12] bg-[#0b0b0f] p-6 shadow-2xl sm:p-8">
-      <div class="mb-5 flex items-center justify-between gap-4">
-        <div>
-          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#76b900]">Event Registration</p>
-          <h3 id="registration-event-title" class="mt-1 text-lg font-semibold text-white"></h3>
-        </div>
-        <button id="close-registration-modal" type="button" class="text-sm text-[#86868b] hover:text-white" aria-label="Close">✕</button>
+  <!-- RECEIPT IMAGE LIGHTBOX -->
+  <div id="receipt-lightbox" class="hidden fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#1f1a17]/92 p-4 backdrop-blur-md">
+    <button id="close-receipt-lightbox" type="button" class="btn-gold mb-4 px-4 py-2 text-xs uppercase tracking-wider">Close Receipt ✕</button>
+    <img id="receipt-lightbox-img" src="" alt="Payment Receipt Screenshot" class="max-h-[82vh] max-w-[92vw] rounded-2xl border border-white/20 object-contain shadow-2xl bg-white" />
+  </div>
+
+  <!-- TERMS & PRIVACY MODALS -->
+  <div id="terms-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 sm:p-8 text-[#1f1a17] shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-[#1f1a17]/12 pb-3">
+        <h2 class="font-editorial text-2xl font-medium">Terms &amp; Conditions</h2>
+        <button type="button" data-close-legal="terms-modal" class="rounded-lg border border-[#1f1a17]/20 px-3 py-1 text-xs font-bold cursor-pointer">✕</button>
       </div>
-      <form id="event-registration-form" class="grid sm:grid-cols-2 gap-3">
-        <input id="registration-event-id" type="hidden" />
-        <label class="text-xs text-zinc-400">Full name
-          <input id="registration-name" required maxlength="120" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
-        </label>
-        <label class="text-xs text-zinc-400">College email
-          <input id="registration-email" type="email" readonly class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm opacity-70" />
-        </label>
-        <label class="text-xs text-zinc-400">Phone
-          <input id="registration-phone" required maxlength="40" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
-        </label>
-        <label class="text-xs text-zinc-400">Grade
-          <select id="registration-grade" required class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm">
-            <option value="">Select grade</option><option>Grade 11</option><option>Grade 12</option>
-          </select>
-        </label>
-        <label class="text-xs text-zinc-400">Stream
-          <input id="registration-stream" maxlength="80" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
-        </label>
-        <label class="text-xs text-zinc-400">Class timing
-          <input id="registration-class-timing" maxlength="80" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
-        </label>
-        <label class="text-xs text-zinc-400">Section
-          <input id="registration-section" maxlength="40" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
-        </label>
-        <label id="registration-team-wrap" class="hidden text-xs text-zinc-400">Team name
-          <input id="registration-team" maxlength="120" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
-        </label>
-        <label class="sm:col-span-2 text-xs text-zinc-400">Additional notes (optional)
-          <textarea id="registration-notes" maxlength="1000" rows="2" class="obsidian-input mt-1 w-full rounded-xl px-3 py-2.5 text-sm"></textarea>
-        </label>
-        <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
-          <button id="cancel-registration" type="button" class="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300">Cancel</button>
-          <button id="registration-submit" type="submit" class="rounded-full bg-[#76b900] px-5 py-2 text-xs font-semibold text-black">Confirm Registration</button>
-        </div>
-      </form>
+      <div class="space-y-3 text-xs sm:text-sm text-[#5c534b] leading-relaxed">
+        <p><strong class="text-[#1f1a17]">1. Squad Eligibility:</strong> Open to Uniglobe students in teams of 2–4 members across any grade, section, or faculty (~30–35 teams max).</p>
+        <p><strong class="text-[#1f1a17]">2. Entry Fee:</strong> NPR 1,500 per team. Slots at Uniglobe Seminar Hall are confirmed once payment receipts are verified by club organizers.</p>
+        <p><strong class="text-[#1f1a17]">3. Sprint &amp; Pitch:</strong> All builds must be created during the ~10-hour Day 1 window and submitted before leaving. Day 2 pitches are 8 minutes presentation + 2 minutes Q&amp;A.</p>
+      </div>
     </div>
   </div>
 
-  <script src="supabase-config.js"></script>
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 sm:p-8 text-[#1f1a17] shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-[#1f1a17]/12 pb-3">
+        <h2 class="font-editorial text-2xl font-medium">Privacy Policy</h2>
+        <button type="button" data-close-legal="privacy-modal" class="rounded-lg border border-[#1f1a17]/20 px-3 py-1 text-xs font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-[#5c534b] leading-relaxed">
+        <p><strong class="text-[#1f1a17]">1. Data Collected:</strong> Student names, college emails, phone numbers, grade/section, team roster, and NPR 1,500 payment receipt proofs.</p>
+        <p><strong class="text-[#1f1a17]">2. Usage &amp; Security:</strong> Used strictly for event verification, Seminar Hall seating, and certificates. Stored in Supabase with Row Level Security enabled.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="hub-toast" class="hidden fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 rounded-xl border border-[#f6be2c]/40 bg-[#1f1a17] px-5 py-3 text-xs font-semibold text-[#f4eadc] shadow-2xl" role="status" aria-live="polite"></div>
+
+  <!-- SUPABASE CONFIG -->
+  <script src="/supabase-config.js"></script>
+
+  <!-- MEMBER HUB & EXECUTIVE DESK LOGIC -->
   <script>
-    let currentAuth = null;
+    (function () {
+      "use strict";
 
-    // 1. Scroll Reveal Observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+      const MAX_TEAMS = 35;
+      let sb = null;
+      let currentUser = null;
+      let activeTable = "event_registrations";
+      let userRegistrations = [];
+      let allRegistrations = [];
+
+      const loadingEl = document.getElementById("hub-loading");
+      const authView = document.getElementById("auth-view");
+      const memberView = document.getElementById("member-view");
+      const navSignoutBtn = document.getElementById("nav-signout-btn");
+      const toastEl = document.getElementById("hub-toast");
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 4000);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Parse serialized notes from hackathon/index.html:
+      // "Member 2: ... | Member 3: ... | Member 4: ... | Fee: NPR 1,500 | Method: ... | Txn ID: ... | Receipt: https://..."
+      function parseRegistrationNotes(notesRaw) {
+        const text = String(notesRaw || "");
+        const getField = (label) => {
+          const rx = new RegExp(`${label}:\\s*([^|]+)`, "i");
+          const m = text.match(rx);
+          return m ? m[1].trim() : "";
+        };
+
+        const m2 = getField("Member 2");
+        const m3 = getField("Member 3");
+        const m4 = getField("Member 4");
+        const method = getField("Method");
+        const txnId = getField("Txn ID");
+        const receiptMatch = text.match(/Receipt:\s*(https?:\/\/\S+)/i);
+        const receiptUrl = receiptMatch ? receiptMatch[1].replace(/\|$/, "").trim() : "";
+
+        const members = [m2, m3, m4].filter((m) => m && m.toUpperCase() !== "N/A");
+        return { members, method, txnId, receiptUrl, raw: text };
+      }
+
+      function isRowVerified(row) {
+        const status = String(row.status || "").toLowerCase();
+        if (row.payment_verified === true) return true;
+        if (["verified", "approved", "confirmed", "paid"].includes(status)) return true;
+        if (String(row.notes || "").includes("[VERIFIED]")) return true;
+        return false;
+      }
+
+      // Detect active registrations table name gracefully
+      async function detectRegistrationsTable() {
+        for (const candidate of ["event_registrations", "registrations"]) {
+          const { error } = await sb.from(candidate).select("id").limit(1);
+          if (!error) {
+            activeTable = candidate;
+            return candidate;
+          }
         }
+        return "event_registrations";
+      }
+
+      // Auth Tab Switching
+      const tabSignin = document.getElementById("tab-signin");
+      const tabSignup = document.getElementById("tab-signup");
+      const signinForm = document.getElementById("signin-form");
+      const signupForm = document.getElementById("signup-form");
+
+      tabSignin?.addEventListener("click", () => {
+        tabSignin.className = "flex-1 rounded-lg bg-[#1f1a17] py-2 text-xs font-bold uppercase tracking-wider text-[#f4eadc] transition cursor-pointer";
+        tabSignup.className = "flex-1 rounded-lg py-2 text-xs font-bold uppercase tracking-wider text-[#5c534b] hover:text-[#1f1a17] transition cursor-pointer";
+        signinForm.classList.remove("hidden");
+        signupForm.classList.add("hidden");
       });
-    }, { threshold: 0.12 });
 
-    document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
+      tabSignup?.addEventListener("click", () => {
+        tabSignup.className = "flex-1 rounded-lg bg-[#1f1a17] py-2 text-xs font-bold uppercase tracking-wider text-[#f4eadc] transition cursor-pointer";
+        tabSignin.className = "flex-1 rounded-lg py-2 text-xs font-bold uppercase tracking-wider text-[#5c534b] hover:text-[#1f1a17] transition cursor-pointer";
+        signupForm.classList.remove("hidden");
+        signinForm.classList.add("hidden");
+      });
 
-    // 2. Top Scroll Completion Line
-    window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-      document.getElementById("scroll-progress").style.transform = `scaleX(${progress})`;
-    }, { passive: true });
+      // Sign In Handler
+      signinForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("signin-email").value.trim();
+        const password = document.getElementById("signin-password").value;
+        const btn = document.getElementById("signin-submit");
+        btn.disabled = true;
+        btn.textContent = "Signing in...";
 
-    // 3. Toast Helper
-    function showToast(msg, isError = false) {
-      const toast = document.getElementById("status-toast");
-      toast.textContent = msg;
-      toast.className = `p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md ${
-        isError
-          ? "bg-red-500/10 border-red-500/25 text-red-300"
-          : "bg-white/[0.05] border-white/15 text-zinc-200"
-      }`;
-      toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), 4000);
-    }
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        btn.disabled = false;
+        btn.textContent = "Sign In to Member Hub →";
 
-    // 4. Live event schedule and seat availability
-    let hubEvents = [];
-    const registeredEventIds = new Set();
-    const registrationModal = document.getElementById("event-registration-modal");
+        if (error) {
+          showToast(error.message);
+          return;
+        }
+        showToast("Signed in successfully.");
+      });
 
-    function closeRegistrationModal() {
-      registrationModal.classList.add("hidden");
-    }
-
-    document.getElementById("close-registration-modal").addEventListener("click", closeRegistrationModal);
-    document.getElementById("cancel-registration").addEventListener("click", closeRegistrationModal);
-    registrationModal.addEventListener("click", (event) => {
-      if (event.target === registrationModal) closeRegistrationModal();
-    });
-
-    async function loadOpenEvents() {
-      const loading = document.getElementById("events-loading");
-      const cards = document.getElementById("event-cards");
-      const empty = document.getElementById("events-empty");
-      loading.classList.remove("hidden");
-      cards.classList.add("hidden");
-      empty.classList.add("hidden");
-
-      const [{ data: events, error: eventsError }, { data: countRows, error: countsError }, { data: registrations, error: registrationsError }] = await Promise.all([
-        sb.from("club_events").select("*").order("event_date", { ascending: true }),
-        sb.rpc("get_event_registration_counts"),
-        sb.from("event_registrations").select("event_id")
-      ]);
-      if (eventsError || countsError || registrationsError) {
-        const error = eventsError || countsError || registrationsError;
-        loading.textContent = "Unable to load events: " + error.message;
-        return;
-      }
-
-      hubEvents = events || [];
-      registeredEventIds.clear();
-      (registrations || []).forEach((registration) => registeredEventIds.add(registration.event_id));
-      const counts = new Map((countRows || []).map((item) => [item.event_id, Number(item.registered_count)]));
-      loading.classList.add("hidden");
-      if (!hubEvents.length) {
-        empty.classList.remove("hidden");
-        return;
-      }
-
-      cards.replaceChildren();
-      hubEvents.forEach((event, index) => {
-        const count = counts.get(event.id) || 0;
-        const remaining = event.max_seats == null ? null : Math.max(0, event.max_seats - count);
-        const alreadyRegistered = registeredEventIds.has(event.id);
-        const full = remaining === 0;
-        const card = document.createElement("article");
-        card.className = `glass-card glass-card-hover relative rounded-3xl p-7 flex flex-col justify-between scroll-reveal ${index ? `delay-${Math.min(index, 3)}` : ""}`;
-        const body = document.createElement("div");
-        const meta = document.createElement("div");
-        meta.className = "flex flex-wrap items-center justify-between gap-2 mb-5";
-        const category = document.createElement("span");
-        category.className = "px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10";
-        category.textContent = event.category;
-        const status = document.createElement("span");
-        status.className = event.is_open
-          ? "rounded-full border border-[#76b900]/45 bg-[#76b900]/15 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#a6e34a]"
-          : "rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-semibold tracking-wider text-zinc-400";
-        status.textContent = event.is_open ? "LIVE NOW" : "COMING SOON";
-        const seats = document.createElement("span");
-        seats.className = "text-[11px] text-[#86868b]";
-        seats.textContent = event.is_open
-          ? (remaining == null ? "Unlimited seats" : `${remaining} seat${remaining === 1 ? "" : "s"} remaining`)
-          : "Registration opens soon";
-        meta.append(category, status, seats);
-        const title = document.createElement("h3");
-        title.className = "text-base font-semibold text-white";
-        title.textContent = event.title;
-        const details = document.createElement("p");
-        details.className = "mt-2 text-xs text-[#86868b] leading-relaxed";
-        details.textContent = `${event.event_date} · ${event.venue}${event.is_team_event ? " · Team event" : ""}`;
-        body.append(meta, title, details);
-
-        const breakdown = document.createElement("details");
-        breakdown.className = "hidden";
-        const summary = document.createElement("summary");
-        summary.className = "cursor-pointer text-xs font-medium text-zinc-200";
-        summary.textContent = event.is_open ? "View objective, rules & details" : "Registration Opens Soon — View Rules & Past Winners";
-        breakdown.appendChild(summary);
-        const content = document.createElement("div");
-        content.className = "mt-4 space-y-4";
-        const objective = document.createElement("section");
-        const objectiveHeading = document.createElement("h4");
-        objectiveHeading.className = "mb-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]";
-        objectiveHeading.textContent = "Objective";
-        const objectiveText = document.createElement("p");
-        objectiveText.className = "text-xs leading-relaxed text-zinc-300";
-        objectiveText.textContent = event.objective || "Details will be announced soon.";
-        objective.append(objectiveHeading, objectiveText);
-        content.appendChild(objective);
-
-        const rulesSection = document.createElement("section");
-        const rulesHeading = document.createElement("h4");
-        rulesHeading.className = "mb-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]";
-        rulesHeading.textContent = "Rules & Regulations";
-        const rulesList = document.createElement("ul");
-        rulesList.className = "space-y-1.5 text-xs leading-relaxed text-zinc-300";
-        (event.rules || []).forEach((rule) => {
-          const item = document.createElement("li");
-          item.className = "flex gap-2";
-          const marker = document.createElement("span");
-          marker.className = "text-[#76b900]";
-          marker.textContent = "•";
-          const text = document.createElement("span");
-          text.textContent = rule;
-          item.append(marker, text);
-          rulesList.appendChild(item);
+      // Magic Link Handler
+      document.getElementById("magic-link-btn")?.addEventListener("click", async () => {
+        const email = document.getElementById("signin-email").value.trim();
+        if (!email) {
+          showToast("Enter your college email first.");
+          return;
+        }
+        const { error } = await sb.auth.signInWithOtp({
+          email,
+          options: { emailRedirectTo: window.location.href }
         });
-        if (!event.rules?.length) {
-          const empty = document.createElement("li");
-          empty.className = "text-[#86868b]";
-          empty.textContent = "Rules will be published soon.";
-          rulesList.appendChild(empty);
-        }
-        rulesSection.append(rulesHeading, rulesList);
-        content.appendChild(rulesSection);
-
-        if (event.workshop_topics?.length) {
-          const topicsSection = document.createElement("section");
-          const topicsHeading = document.createElement("h4");
-          topicsHeading.className = "mb-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]";
-          topicsHeading.textContent = "Workshop Topics";
-          const topics = document.createElement("div");
-          topics.className = "flex flex-wrap gap-1.5";
-          event.workshop_topics.forEach((topic) => {
-            const pill = document.createElement("span");
-            pill.className = "rounded-full border border-[#76b900]/25 bg-[#76b900]/[0.08] px-2.5 py-1 text-[10px] text-zinc-200";
-            pill.textContent = topic;
-            topics.appendChild(pill);
-          });
-          topicsSection.append(topicsHeading, topics);
-          content.appendChild(topicsSection);
-        }
-
-        const winnersSection = document.createElement("section");
-        const winnersHeading = document.createElement("h4");
-        winnersHeading.className = "mb-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76b900]";
-        winnersHeading.textContent = "Previous Winners";
-        winnersSection.appendChild(winnersHeading);
-        if (event.previous_winners?.length) {
-          event.previous_winners.forEach((winner) => {
-            const badge = document.createElement("div");
-            badge.className = "mb-2 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3";
-            const year = document.createElement("p");
-            year.className = "text-[10px] font-semibold uppercase text-[#a6e34a]";
-            year.textContent = String(winner.year);
-            const team = document.createElement("p");
-            team.className = "mt-1 text-xs font-semibold text-white";
-            team.textContent = winner.team;
-            const project = document.createElement("p");
-            project.className = "mt-1 text-[11px] text-[#86868b]";
-            project.textContent = winner.project;
-            badge.append(year, team, project);
-            winnersSection.appendChild(badge);
-          });
+        if (error) {
+          showToast(error.message);
         } else {
-          const empty = document.createElement("p");
-          empty.className = "text-xs text-[#86868b]";
-          empty.textContent = "Past winners will be celebrated here.";
-          winnersSection.appendChild(empty);
+          showToast("Magic login link sent! Check your inbox.");
         }
-        content.appendChild(winnersSection);
-        breakdown.appendChild(content);
-        body.appendChild(breakdown);
+      });
 
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "relative z-20 mt-7 w-full py-2.5 px-4 rounded-full font-medium text-xs transition";
-        if (!event.is_open) {
-          button.disabled = true;
-          button.textContent = "Registration Opens Soon";
-          button.className += " bg-white/[0.05] text-[#86868b] cursor-not-allowed";
-        } else if (alreadyRegistered) {
-          button.disabled = true;
-          button.textContent = "✓ Registered";
-          button.className += " bg-[#76b900]/20 border border-[#76b900]/40 text-[#76b900] cursor-not-allowed";
-        } else if (full) {
-          button.disabled = true;
-          button.textContent = "Event Full";
-          button.className += " bg-white/[0.05] text-[#86868b] cursor-not-allowed";
+      // Sign Up Handler
+      signupForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById("signup-name").value.trim();
+        const grade = document.getElementById("signup-grade").value;
+        const section = document.getElementById("signup-section").value.trim();
+        const email = document.getElementById("signup-email").value.trim();
+        const password = document.getElementById("signup-password").value;
+        const btn = document.getElementById("signup-submit");
+
+        btn.disabled = true;
+        btn.textContent = "Creating account...";
+
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { full_name: fullName, grade, section }
+          }
+        });
+
+        btn.disabled = false;
+        btn.textContent = "Create Member Account →";
+
+        if (error) {
+          showToast(error.message);
+          return;
+        }
+        if (data?.user && !data?.session) {
+          showToast("Account created! Check your email to confirm, then sign in.");
+          tabSignin?.click();
         } else {
-          button.textContent = "Register";
-          button.className += " bg-white hover:bg-zinc-200 text-black cursor-pointer";
-          button.addEventListener("click", () => openRegistrationForm(event));
+          showToast("Welcome to Uniglobe IT Club!");
         }
-        const pageSlug = ({
-          "esports-tournament": "esports",
-          "reel-making-competition": "reel-making"
-        })[event.slug] || event.slug;
-        const cardLink = document.createElement("a");
-        cardLink.href = `/${pageSlug}/`;
-        cardLink.className = "absolute inset-0 z-10 rounded-3xl";
-        cardLink.setAttribute("aria-label", `Open ${event.title} event page`);
-        card.append(body, button, cardLink);
-        cards.appendChild(card);
-        observer.observe(card);
-      });
-      cards.classList.remove("hidden");
-    }
-
-    function openRegistrationForm(event) {
-      document.getElementById("event-registration-form").reset();
-      document.getElementById("registration-event-id").value = event.id;
-      document.getElementById("registration-event-title").textContent = event.title;
-      document.getElementById("registration-name").value = currentAuth.profile.full_name || "";
-      document.getElementById("registration-email").value = currentAuth.user.email;
-      document.getElementById("registration-grade").value = ["Grade 11", "Grade 12"].includes(currentAuth.profile.department) ? currentAuth.profile.department : "";
-      document.getElementById("registration-team-wrap").classList.toggle("hidden", !event.is_team_event);
-      document.getElementById("registration-team").required = Boolean(event.is_team_event);
-      registrationModal.classList.remove("hidden");
-    }
-
-    document.getElementById("event-registration-form").addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const button = document.getElementById("registration-submit");
-      button.disabled = true;
-      button.textContent = "Submitting...";
-      const { error } = await sb.rpc("register_for_club_event", {
-        p_event_id: document.getElementById("registration-event-id").value,
-        p_full_name: document.getElementById("registration-name").value.trim(),
-        p_phone: document.getElementById("registration-phone").value.trim(),
-        p_grade: document.getElementById("registration-grade").value,
-        p_stream: document.getElementById("registration-stream").value.trim(),
-        p_class_timing: document.getElementById("registration-class-timing").value.trim(),
-        p_section: document.getElementById("registration-section").value.trim(),
-        p_team_name: document.getElementById("registration-team").value.trim(),
-        p_extra_notes: document.getElementById("registration-notes").value.trim()
-      });
-      button.disabled = false;
-      button.textContent = "Confirm Registration";
-      if (error) {
-        showToast("Registration failed: " + error.message, true);
-        return;
-      }
-      closeRegistrationModal();
-      showToast("Registration confirmed.");
-      await loadOpenEvents();
-    });
-
-    async function submitInquiry(form) {
-      if (!currentAuth) return;
-      const formData = new FormData(form);
-      const inquiryType = form.dataset.inquiryType;
-      const interest = String(formData.get("interest_area") || "").trim();
-      const details = String(formData.get("request_details") || "").trim();
-      const submitButton = form.querySelector('button[type="submit"]');
-      submitButton.disabled = true;
-      const originalLabel = submitButton.textContent;
-      submitButton.textContent = "Sending...";
-      const { error } = await sb.from("club_inquiries").insert({
-        inquiry_type: inquiryType,
-        full_name: currentAuth.profile.full_name || currentAuth.user.email.split("@")[0],
-        email: currentAuth.user.email,
-        grade: currentAuth.profile.department,
-        interest_area: interest,
-        request_details: details
-      });
-      submitButton.disabled = false;
-      submitButton.textContent = originalLabel;
-      if (error) {
-        showToast("Could not send request: " + error.message, true);
-        return;
-      }
-      form.reset();
-      showToast(inquiryType === "volunteer" ? "Volunteer application sent." : "Expert help request sent.");
-    }
-
-    document.querySelectorAll("#volunteer-form, #expert-form").forEach((form) => {
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        submitInquiry(form);
-      });
-    });
-
-    // 5. Load Verified Member Profile & Conditional Leadership Console
-    async function initDashboard() {
-      currentAuth = await getVerifiedProfile(true);
-      if (!currentAuth) return;
-
-      const { user, profile } = currentAuth;
-
-      // Only unregistered first-time users without a cohort go to portal.html
-      if (!profile.department) {
-        window.location.href = "portal.html";
-        return;
-      }
-
-      const displayName = profile.full_name || user.email.split("@")[0];
-      const role = profile.role || "student";
-
-      document.getElementById("hero-user-name").textContent = displayName;
-      document.getElementById("pass-name").textContent = displayName;
-      document.getElementById("pass-email").textContent = user.email;
-      document.getElementById("pass-grade").textContent = profile.department;
-      document.getElementById("pass-interest").textContent = profile.interest || "General Tech";
-      document.getElementById("pass-role-badge").textContent = role.replace("_", " ");
-      document.getElementById("header-role-badge").textContent = role.replace("_", " ");
-
-      // Prefill quick-edit modal
-      document.getElementById("edit-full-name").value = displayName;
-      document.getElementById("edit-department").value = profile.department;
-      if (profile.interest) document.getElementById("edit-interest").value = profile.interest;
-
-      // Show Leadership Console ONLY to logged-in BOD, President, and Admin
-      if (hasMinRole(role, "bod")) {
-        const consoleSection = document.getElementById("leadership-console");
-        const navLink = document.getElementById("nav-leadership-link");
-        const heroBtn = document.getElementById("hero-leadership-btn");
-
-        consoleSection.classList.remove("hidden");
-        navLink.classList.remove("hidden");
-        heroBtn.classList.remove("hidden");
-        consoleSection.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
-
-        await loadMembersDirectory(role);
-      }
-
-      await loadOpenEvents();
-    }
-
-    // 6. Leadership Directory Loader & Role Assignment
-    async function loadMembersDirectory(viewerRole) {
-      const canEditRoles = hasMinRole(viewerRole, "president");
-      if (canEditRoles) {
-        document.getElementById("role-action-header").classList.remove("hidden");
-      }
-
-      const { data: members, error } = await sb
-        .from("profiles")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      const tbody = document.getElementById("members-table-body");
-      const countPill = document.getElementById("member-count-pill");
-
-      if (error || !members) {
-        countPill.textContent = "RLS policy required";
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-red-400 text-xs">Unable to load directory (run the RLS policy SQL in Supabase).</td></tr>`;
-        return;
-      }
-
-      countPill.textContent = `${members.length} Registered Member${members.length === 1 ? "" : "s"}`;
-      const roles = ["student", "club_member", "staff", "bod", "president", "admin"];
-
-      tbody.innerHTML = members.map(m => `
-        <tr class="hover:bg-white/[0.02] transition-colors">
-          <td class="py-3.5 px-4 font-medium text-white">${m.full_name || "—"}</td>
-          <td class="py-3.5 px-4 text-[#86868b] text-xs">${m.email}</td>
-          <td class="py-3.5 px-4 text-zinc-300 text-xs">${m.department || "—"}</td>
-          <td class="py-3.5 px-4 text-[#86868b] text-xs">${m.interest || "—"}</td>
-          <td class="py-3.5 px-4">
-            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.06] text-zinc-300 border border-white/10">
-              ${m.role}
-            </span>
-          </td>
-          ${canEditRoles ? `
-            <td class="py-3.5 px-4">
-              <select onchange="updateUserRole('${m.id}', this.value)"
-                class="obsidian-input rounded-lg px-2.5 py-1 text-xs text-zinc-200 cursor-pointer">
-                ${roles.map(r => `<option value="${r}" ${m.role === r ? "selected" : ""}>${r}</option>`).join("")}
-              </select>
-            </td>
-          ` : ""}
-        </tr>
-      `).join("");
-    }
-
-    window.updateUserRole = async function(targetUserId, newRole) {
-      const { error } = await sb
-        .from("profiles")
-        .update({ role: newRole })
-        .eq("id", targetUserId);
-
-      if (error) {
-        showToast("Role update blocked by security policy: " + error.message, true);
-      } else {
-        showToast(`Member tier updated to ${newRole}.`);
-      }
-    };
-
-    // 7. Quick-Edit Modal Handlers
-    const editModal = document.getElementById("edit-track-modal");
-    document.getElementById("open-edit-modal-btn").addEventListener("click", () => editModal.classList.remove("hidden"));
-    document.getElementById("close-edit-modal-btn").addEventListener("click", () => editModal.classList.add("hidden"));
-    document.getElementById("cancel-edit-btn").addEventListener("click", () => editModal.classList.add("hidden"));
-
-    document.getElementById("quick-edit-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentAuth) return;
-
-      const updatedName = document.getElementById("edit-full-name").value.trim();
-      const updatedDept = document.getElementById("edit-department").value;
-      const updatedInterest = document.getElementById("edit-interest").value;
-
-      const { error } = await sb.from("profiles").upsert({
-        id: currentAuth.user.id,
-        email: currentAuth.user.email,
-        full_name: updatedName,
-        department: updatedDept,
-        interest: updatedInterest,
-        user_type: updatedDept === "Staff / Faculty" ? "staff" : "student",
-        updated_at: new Date().toISOString()
       });
 
-      editModal.classList.add("hidden");
-      if (error) {
-        showToast("Update failed: " + error.message, true);
-      } else {
-        document.getElementById("hero-user-name").textContent = updatedName;
-        document.getElementById("pass-name").textContent = updatedName;
-        document.getElementById("pass-grade").textContent = updatedDept;
-        document.getElementById("pass-interest").textContent = updatedInterest;
-        showToast("Member pass updated.");
-        if (hasMinRole(currentAuth.profile.role, "bod")) {
-          await loadMembersDirectory(currentAuth.profile.role);
+      // Sign Out Handler
+      navSignoutBtn?.addEventListener("click", async () => {
+        await sb.auth.signOut();
+        showToast("Signed out.");
+      });
+
+      // Panel Toggles (Student vs Executive Desk)
+      const viewStudentBtn = document.getElementById("view-student-btn");
+      const viewExecBtn = document.getElementById("view-exec-btn");
+      const studentPanel = document.getElementById("student-panel");
+      const execPanel = document.getElementById("exec-panel");
+
+      viewStudentBtn?.addEventListener("click", () => {
+        viewStudentBtn.className = "btn-espresso px-4 py-2.5 text-xs uppercase tracking-wider";
+        viewExecBtn.className = "btn-outline px-4 py-2.5 text-xs uppercase tracking-wider";
+        studentPanel.classList.remove("hidden");
+        execPanel.classList.add("hidden");
+      });
+
+      viewExecBtn?.addEventListener("click", async () => {
+        viewExecBtn.className = "btn-espresso px-4 py-2.5 text-xs uppercase tracking-wider";
+        viewStudentBtn.className = "btn-outline px-4 py-2.5 text-xs uppercase tracking-wider";
+        execPanel.classList.remove("hidden");
+        studentPanel.classList.add("hidden");
+        await loadAllExecRegistrations();
+      });
+
+      // Render Student's Registrations
+      function renderStudentRegistrations(rows) {
+        const container = document.getElementById("my-registrations-list");
+        const statusStat = document.getElementById("hub-user-status");
+
+        if (!rows || rows.length === 0) {
+          if (statusStat) statusStat.textContent = "No Squad Registered";
+          container.innerHTML = `
+            <div class="editorial-card p-8 sm:p-10 text-center space-y-4">
+              <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f4eadc] border border-[#1f1a17]/15 font-editorial text-xl font-bold">00</div>
+              <h3 class="font-editorial text-2xl font-medium text-[#1f1a17]">No Hackathon Squad Found Yet</h3>
+              <p class="text-xs sm:text-sm text-[#5c534b] max-w-md mx-auto leading-relaxed">
+                You haven't registered a team under <strong>${escapeHtml(currentUser.email)}</strong> yet. Gather 2–4 students and lock in your Uniglobe Seminar Hall slot.
+              </p>
+              <div>
+                <a href="/hackathon/" class="btn-gold px-6 py-3 text-xs uppercase tracking-widest no-underline">
+                  Register Squad (NPR 1,500) →
+                </a>
+              </div>
+            </div>
+          `;
+          return;
         }
+
+        const primaryVerified = isRowVerified(rows[0]);
+        if (statusStat) {
+          statusStat.innerHTML = primaryVerified
+            ? `<span class="text-emerald-700">✓ Verified &amp; Locked In</span>`
+            : `<span class="text-[#b88414]">⏳ Pending Verification</span>`;
+        }
+
+        container.innerHTML = rows.map((row) => {
+          const parsed = parseRegistrationNotes(row.notes);
+          const verified = isRowVerified(row);
+          const teamName = row.team_name || row.team || "Uniglobe Squad";
+          const leaderName = row.full_name || row.name || currentUser.email;
+          const gradeSec = [row.grade, row.section].filter(Boolean).join(" · ") || "Uniglobe Student";
+
+          const membersHtml = parsed.members.length
+            ? parsed.members.map((m, i) => `
+                <div class="rounded-xl border border-[#1f1a17]/12 bg-[#f4eadc]/65 px-3.5 py-2.5 text-xs">
+                  <span class="font-bold text-[#b88414]">Member 0${i + 2}:</span>
+                  <span class="font-semibold text-[#1f1a17] ml-1">${escapeHtml(m)}</span>
+                </div>
+              `).join("")
+            : `<div class="text-xs text-[#5c534b] italic">No additional teammates listed in notes.</div>`;
+
+          return `
+            <article class="editorial-card p-6 sm:p-8 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1f1a17]/12 pb-5">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-full bg-[#1f1a17] px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#f6be2c]">
+                      Uniglobe Hackathon 3.0 · 2027
+                    </span>
+                    <span class="rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest ${
+                      verified
+                        ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
+                        : "bg-amber-100 text-amber-900 border border-amber-300"
+                    }">
+                      ${verified ? "✓ Payment Verified · Slot Confirmed" : "⏳ Pending Payment Review"}
+                    </span>
+                  </div>
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1f1a17]">
+                    Team ${escapeHtml(teamName)}
+                  </h3>
+                  <p class="text-xs text-[#5c534b]">Venue: <strong class="text-[#1f1a17]">Uniglobe Seminar Hall</strong> · 10-Hour Day 1 Sprint + 10-Min Day 2 Jury Pitch</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  ${parsed.receiptUrl ? `
+                    <button type="button" data-view-receipt="${escapeHtml(parsed.receiptUrl)}" class="btn-outline px-3.5 py-2 text-xs uppercase tracking-wider">
+                      View Receipt ↗
+                    </button>
+                  ` : ""}
+                  <button type="button" data-edit-payment="${escapeHtml(row.id)}" class="btn-gold px-4 py-2 text-xs uppercase tracking-wider">
+                    Update Payment Proof
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid gap-6 md:grid-cols-2">
+                <!-- Squad Roster -->
+                <div class="space-y-2.5">
+                  <div class="text-[11px] font-bold uppercase tracking-widest text-[#1f1a17]">Squad Roster</div>
+                  <div class="rounded-xl border border-[#1f1a17]/16 bg-white px-3.5 py-2.5 text-xs">
+                    <span class="font-bold text-[#1f1a17]">Leader (01):</span>
+                    <span class="font-semibold text-[#1f1a17] ml-1">${escapeHtml(leaderName)}</span>
+                    <span class="text-[#5c534b] ml-1">(${escapeHtml(gradeSec)})</span>
+                  </div>
+                  ${membersHtml}
+                </div>
+
+                <!-- Payment Details -->
+                <div class="space-y-2.5">
+                  <div class="text-[11px] font-bold uppercase tracking-widest text-[#1f1a17]">NPR 1,500 Fee &amp; Verification</div>
+                  <div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/75 p-4 space-y-2 text-xs">
+                    <div class="flex justify-between">
+                      <span class="text-[#5c534b]">Entry Fee:</span>
+                      <span class="font-bold text-[#1f1a17]">NPR 1,500 (Per Team)</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-[#5c534b]">Payment Method:</span>
+                      <span class="font-semibold text-[#1f1a17]">${escapeHtml(parsed.method || "Not specified")}</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-[#5c534b]">Transaction ID:</span>
+                      <span class="font-mono font-bold text-[#1f1a17]">${escapeHtml(parsed.txnId || "Missing")}</span>
+                    </div>
+                    <div class="flex justify-between">
+                      <span class="text-[#5c534b]">Receipt Screenshot:</span>
+                      <span class="font-semibold ${parsed.receiptUrl ? "text-emerald-700" : "text-amber-700"}">
+                        ${parsed.receiptUrl ? "Attached ✓" : "Not uploaded yet"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        // Wire receipt lightbox & edit buttons
+        container.querySelectorAll("[data-view-receipt]").forEach((btn) => {
+          btn.addEventListener("click", () => openReceiptLightbox(btn.getAttribute("data-view-receipt")));
+        });
+        container.querySelectorAll("[data-edit-payment]").forEach((btn) => {
+          btn.addEventListener("click", () => openUpdatePaymentModal(btn.getAttribute("data-edit-payment")));
+        });
       }
-    });
 
-    document.getElementById("logout-btn").addEventListener("click", async () => {
-      await sb.auth.signOut();
-      window.location.href = "index.html";
-    });
+      // Load Current User's Data & Global Slot Telemetry
+      async function loadMemberData() {
+        const meta = currentUser.user_metadata || {};
+        const displayName = meta.full_name || currentUser.email.split("@")[0];
+        document.getElementById("member-display-name").textContent = displayName;
+        document.getElementById("member-email-label").textContent = currentUser.email;
+        if (meta.grade || meta.section) {
+          document.getElementById("member-grade-badge").textContent = [meta.grade, meta.section].filter(Boolean).join(" · ");
+        }
 
-    initDashboard();
+        // Fetch user's registrations
+        const { data: myRows, error } = await sb
+          .from(activeTable)
+          .select("*")
+          .or(`email.eq.${currentUser.email},user_id.eq.${currentUser.id}`)
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          // Fallback query if user_id column doesn't exist
+          const fallback = await sb
+            .from(activeTable)
+            .select("*")
+            .eq("email", currentUser.email)
+            .order("created_at", { ascending: false });
+          userRegistrations = fallback.data || [];
+        } else {
+          userRegistrations = myRows || [];
+        }
+
+        renderStudentRegistrations(userRegistrations);
+
+        // Fetch total count for capacity display
+        const { count } = await sb.from(activeTable).select("*", { count: "exact", head: true });
+        const total = count ?? userRegistrations.length;
+        document.getElementById("hub-capacity-stat").textContent = `${total} / ${MAX_TEAMS} Teams Registered`;
+      }
+
+      // Executive Desk: Load All Teams
+      async function loadAllExecRegistrations() {
+        const listEl = document.getElementById("exec-registrations-list");
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-[#5c534b]">Loading team registrations...</div>`;
+
+        const { data, error } = await sb
+          .from(activeTable)
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          listEl.innerHTML = `
+            <div class="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-xs text-amber-900">
+              <strong>Access Restricted by Database Policy:</strong> ${escapeHtml(error.message)}. Ensure your account has executive SELECT/UPDATE permissions in Supabase RLS.
+            </div>
+          `;
+          return;
+        }
+
+        allRegistrations = data || [];
+        renderExecList();
+      }
+
+      function renderExecList() {
+        const listEl = document.getElementById("exec-registrations-list");
+        const query = (document.getElementById("exec-search-input")?.value || "").toLowerCase().trim();
+        const statusFilter = document.getElementById("exec-status-filter")?.value || "all";
+
+        const filtered = allRegistrations.filter((row) => {
+          const verified = isRowVerified(row);
+          if (statusFilter === "verified" && !verified) return false;
+          if (statusFilter === "pending" && verified) return false;
+          if (!query) return true;
+
+          const hay = [
+            row.team_name,
+            row.team,
+            row.full_name,
+            row.name,
+            row.email,
+            row.phone,
+            row.grade,
+            row.section,
+            row.notes
+          ].join(" ").toLowerCase();
+          return hay.includes(query);
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/50 p-8 text-center text-xs text-[#5c534b]">No matching teams found.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((row) => {
+          const parsed = parseRegistrationNotes(row.notes);
+          const verified = isRowVerified(row);
+          const teamName = row.team_name || row.team || "Unnamed Squad";
+          const leader = row.full_name || row.name || "Unknown Leader";
+          const gradeSec = [row.grade, row.section, row.stream].filter(Boolean).join(" · ");
+
+          return `
+            <div class="rounded-2xl border border-[#1f1a17]/16 bg-white p-5 space-y-4">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-editorial text-xl font-bold text-[#1f1a17]">${escapeHtml(teamName)}</span>
+                    <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                      verified ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"
+                    }">
+                      ${verified ? "✓ Verified" : "⏳ Pending"}
+                    </span>
+                  </div>
+                  <div class="text-xs text-[#5c534b]">
+                    <strong class="text-[#1f1a17]">Leader:</strong> ${escapeHtml(leader)} · ${escapeHtml(gradeSec)} · <span class="font-mono">${escapeHtml(row.phone || "No phone")}</span>
+                  </div>
+                  <div class="text-xs text-[#5c534b]">
+                    <strong class="text-[#1f1a17]">Squad:</strong> ${parsed.members.length ? escapeHtml(parsed.members.join(" | ")) : "Solo / Not listed"}
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  ${parsed.receiptUrl ? `
+                    <button type="button" data-exec-receipt="${escapeHtml(parsed.receiptUrl)}" class="btn-outline px-3 py-1.5 text-[11px] uppercase tracking-wider">
+                      Receipt ↗
+                    </button>
+                  ` : `<span class="text-[11px] text-[#5c534b] px-2">No image</span>`}
+
+                  ${verified ? `
+                    <button type="button" data-toggle-verify="${escapeHtml(row.id)}" data-next-state="pending" class="btn-outline px-3 py-1.5 text-[11px] uppercase tracking-wider">
+                      Mark Pending
+                    </button>
+                  ` : `
+                    <button type="button" data-toggle-verify="${escapeHtml(row.id)}" data-next-state="verified" class="btn-gold px-3.5 py-1.5 text-[11px] uppercase tracking-wider">
+                      ✓ Verify NPR 1,500
+                    </button>
+                  `}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 border-t border-[#1f1a17]/10 pt-3 text-[11px] text-[#5c534b]">
+                <span><strong>Method:</strong> ${escapeHtml(parsed.method || "N/A")}</span>
+                <span><strong>Txn ID:</strong> <code class="font-mono font-bold text-[#1f1a17]">${escapeHtml(parsed.txnId || "N/A")}</code></span>
+                <span><strong>Email:</strong> ${escapeHtml(row.email || "")}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-exec-receipt]").forEach((btn) => {
+          btn.addEventListener("click", () => openReceiptLightbox(btn.getAttribute("data-exec-receipt")));
+        });
+
+        listEl.querySelectorAll("[data-toggle-verify]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-toggle-verify");
+            const nextState = btn.getAttribute("data-next-state");
+            await toggleTeamVerification(id, nextState === "verified");
+          });
+        });
+      }
+
+      // Toggle Verification Status in Supabase (Supports both `status` column & `notes` fallback)
+      async function toggleTeamVerification(id, makeVerified) {
+        const row = allRegistrations.find((r) => String(r.id) === String(id));
+        if (!row) return;
+
+        const cleanNotes = String(row.notes || "").replace(/\s*\|\s*\[VERIFIED\]/g, "").replace(/\[VERIFIED\]/g, "").trim();
+        const updatedNotes = makeVerified ? `${cleanNotes} | [VERIFIED]` : cleanNotes;
+
+        // First try updating `status` + `notes`
+        let { error } = await sb
+          .from(activeTable)
+          .update({ status: makeVerified ? "verified" : "pending", notes: updatedNotes })
+          .eq("id", id);
+
+        // Fallback if `status` column does not exist in schema
+        if (error) {
+          const fallback = await sb
+            .from(activeTable)
+            .update({ notes: updatedNotes })
+            .eq("id", id);
+          error = fallback.error;
+        }
+
+        if (error) {
+          showToast(`Update failed: ${error.message}`);
+          return;
+        }
+
+        showToast(makeVerified ? "✓ Team payment verified & slot locked!" : "Status reverted to pending.");
+        await loadAllExecRegistrations();
+        await loadMemberData();
+      }
+
+      // Search & Filter Listeners
+      document.getElementById("exec-search-input")?.addEventListener("input", renderExecList);
+      document.getElementById("exec-status-filter")?.addEventListener("change", renderExecList);
+      document.getElementById("refresh-exec-btn")?.addEventListener("click", loadAllExecRegistrations);
+
+      // Export Check-In CSV
+      document.getElementById("export-csv-btn")?.addEventListener("click", () => {
+        if (!allRegistrations.length) {
+          showToast("No registrations to export.");
+          return;
+        }
+        const headers = ["Team Name", "Leader", "Email", "Phone", "Grade", "Section", "Members", "Payment Method", "Txn ID", "Verified", "Receipt URL"];
+        const csvRows = [headers.join(",")];
+
+        allRegistrations.forEach((r) => {
+          const p = parseRegistrationNotes(r.notes);
+          const vals = [
+            r.team_name || r.team || "",
+            r.full_name || r.name || "",
+            r.email || "",
+            r.phone || "",
+            r.grade || "",
+            r.section || "",
+            p.members.join("; "),
+            p.method,
+            p.txnId,
+            isRowVerified(r) ? "YES" : "PENDING",
+            p.receiptUrl
+          ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
+          csvRows.push(vals.join(","));
+        });
+
+        const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `uniglobe-hackathon-3-teams-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Student Update Payment Proof Modal
+      const updatePayModal = document.getElementById("update-payment-modal");
+      function openUpdatePaymentModal(regId) {
+        const row = userRegistrations.find((r) => String(r.id) === String(regId));
+        if (!row) return;
+        const parsed = parseRegistrationNotes(row.notes);
+        document.getElementById("edit-reg-id").value = row.id;
+        if (parsed.method) document.getElementById("edit-pay-method").value = parsed.method;
+        document.getElementById("edit-pay-txn").value = parsed.txnId || "";
+        updatePayModal.classList.remove("hidden");
+      }
+
+      document.getElementById("close-update-pay")?.addEventListener("click", () => updatePayModal.classList.add("hidden"));
+      document.getElementById("cancel-update-pay")?.addEventListener("click", () => updatePayModal.classList.add("hidden"));
+
+      document.getElementById("update-payment-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const regId = document.getElementById("edit-reg-id").value;
+        const row = userRegistrations.find((r) => String(r.id) === String(regId));
+        if (!row) return;
+
+        const method = document.getElementById("edit-pay-method").value;
+        const txnId = document.getElementById("edit-pay-txn").value.trim();
+        const file = document.getElementById("edit-pay-file").files?.[0];
+        const saveBtn = document.getElementById("save-update-pay");
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+
+        const parsed = parseRegistrationNotes(row.notes);
+        let receiptUrl = parsed.receiptUrl;
+
+        if (file) {
+          const ext = (file.name.split(".").pop() || "png").replace(/[^a-zA-Z0-9]/g, "");
+          const path = `hackathon-3/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+          const { error: upErr } = await sb.storage.from("payment-proofs").upload(path, file, { upsert: true });
+          if (!upErr) {
+            const { data } = sb.storage.from("payment-proofs").getPublicUrl(path);
+            receiptUrl = data?.publicUrl || receiptUrl;
+          }
+        }
+
+        const rebuiltNotes = [
+          parsed.members[0] ? `Member 2: ${parsed.members[0]}` : null,
+          parsed.members[1] ? `Member 3: ${parsed.members[1]}` : null,
+          parsed.members[2] ? `Member 4: ${parsed.members[2]}` : null,
+          `Fee: NPR 1,500 | Method: ${method} | Txn ID: ${txnId}`,
+          receiptUrl ? `Receipt: ${receiptUrl}` : null
+        ].filter(Boolean).join(" | ").slice(0, 1000);
+
+        const { error } = await sb.from(activeTable).update({ notes: rebuiltNotes }).eq("id", regId);
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Proof →";
+
+        if (error) {
+          showToast(error.message);
+          return;
+        }
+
+        updatePayModal.classList.add("hidden");
+        showToast("✓ Payment proof updated!");
+        await loadMemberData();
+      });
+
+      // Receipt Lightbox
+      const receiptLightbox = document.getElementById("receipt-lightbox");
+      const receiptLightboxImg = document.getElementById("receipt-lightbox-img");
+      function openReceiptLightbox(url) {
+        if (!url) return;
+        receiptLightboxImg.src = url;
+        receiptLightbox.classList.remove("hidden");
+      }
+      document.getElementById("close-receipt-lightbox")?.addEventListener("click", () => receiptLightbox.classList.add("hidden"));
+      receiptLightbox?.addEventListener("click", (e) => {
+        if (e.target === receiptLightbox) receiptLightbox.classList.add("hidden");
+      });
+
+      // Legal Modals
+      document.querySelectorAll("[data-open-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => document.getElementById(btn.getAttribute("data-open-legal"))?.classList.remove("hidden"));
+      });
+      document.querySelectorAll("[data-close-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => document.getElementById(btn.getAttribute("data-close-legal"))?.classList.add("hidden"));
+      });
+
+      // Initialize Supabase & Auth Listener
+      async function initHub() {
+        if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) {
+          loadingEl.innerHTML = `<p class="text-sm text-red-700 font-semibold">Missing /supabase-config.js credentials.</p>`;
+          return;
+        }
+
+        sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+        await detectRegistrationsTable();
+
+        const { data: { session } } = await sb.auth.getSession();
+        handleAuthChange(session);
+
+        sb.auth.onAuthStateChange((_event, newSession) => {
+          handleAuthChange(newSession);
+        });
+      }
+
+      async function handleAuthChange(session) {
+        loadingEl.classList.add("hidden");
+        if (!session?.user) {
+          currentUser = null;
+          authView.classList.remove("hidden");
+          memberView.classList.add("hidden");
+          navSignoutBtn.classList.add("hidden");
+          return;
+        }
+
+        currentUser = session.user;
+        authView.classList.add("hidden");
+        memberView.classList.remove("hidden");
+        navSignoutBtn.classList.remove("hidden");
+        await loadMemberData();
+      }
+
+      initHub();
+    })();
   </script>
 </body>
 </html>
