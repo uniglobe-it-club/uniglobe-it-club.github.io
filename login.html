@@ -106,10 +106,9 @@
         <img src="logo.png" onerror="this.src='/logo.png'" alt="Uniglobe IT Club" class="h-9 w-9 rounded-full object-contain border border-[#1f1a17]/15 bg-white p-1">
         <span class="font-editorial text-xl font-semibold tracking-tight">Uniglobe IT Club</span>
       </a>
-      <div class="flex items-center gap-4 text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">
-        <a href="hackathon/index.html" class="hover:text-[#1f1a17] no-underline transition hidden sm:inline">Hackathon 3.0</a>
-        <a href="index.html" class="hover:text-[#1f1a17] no-underline transition">← Home</a>
-      </div>
+      <a href="index.html" class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b] hover:text-[#1f1a17] no-underline transition">
+        ← Home
+      </a>
     </nav>
   </header>
 
@@ -215,7 +214,7 @@
     </div>
   </main>
 
-  <!-- FULL EDITORIAL FOOTER -->
+  <!-- FULL EDITORIAL FOOTER (NO HACKATHON 3.0 LINKS) -->
   <footer class="border-t border-[#1f1a17]/16 bg-[#faf4eb] text-[#1f1a17]">
     <div class="mx-auto max-w-5xl px-5 py-10 sm:px-6">
       <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 pb-8 border-b border-[#1f1a17]/12">
@@ -233,7 +232,6 @@
           <div class="text-[10px] font-bold uppercase tracking-widest text-[#1f1a17]">Navigation</div>
           <ul class="space-y-1.5 text-xs text-[#5c534b] list-none p-0 m-0">
             <li><a href="index.html" class="hover:text-[#1f1a17] no-underline">Club Home</a></li>
-            <li><a href="hackathon/index.html" class="hover:text-[#1f1a17] no-underline">Hackathon 3.0 (2027)</a></li>
             <li><a href="events.html" class="hover:text-[#1f1a17] no-underline">All Events</a></li>
             <li><a href="dashboard.html" class="hover:text-[#1f1a17] no-underline">Member Hub</a></li>
           </ul>
@@ -243,12 +241,12 @@
           <div class="text-[10px] font-bold uppercase tracking-widest text-[#1f1a17]">Policies</div>
           <ul class="space-y-1.5 text-xs text-[#5c534b] list-none p-0 m-0">
             <li>
-              <button type="button" data-open-legal="terms-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-xs text-[#5c534b]">
+              <button type="button" data-open-legal="terms-modal" class="hover:text-[#1f1a17] underline-offset-4 hover:underline cursor-pointer bg-transparent border-0 p-0 text-xs text-[#5c534b]">
                 Terms &amp; Conditions
               </button>
             </li>
             <li>
-              <button type="button" data-open-legal="privacy-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-xs text-[#5c534b]">
+              <button type="button" data-open-legal="privacy-modal" class="hover:text-[#1f1a17] underline-offset-4 hover:underline cursor-pointer bg-transparent border-0 p-0 text-xs text-[#5c534b]">
                 Privacy Policy
               </button>
             </li>
@@ -259,38 +257,52 @@
       <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#5c534b]">
         <span>© 2027 Uniglobe IT Club · @uniglobecollege.edu.np</span>
         <div class="flex items-center gap-3">
-          <button type="button" data-open-legal="terms-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-[11px] text-[#5c534b]">Terms</button>
+          <button type="button" data-open-legal="terms-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-[11px] text-[#5c534b]">Terms &amp; Conditions</button>
           <span>·</span>
-          <button type="button" data-open-legal="privacy-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-[11px] text-[#5c534b]">Privacy</button>
+          <button type="button" data-open-legal="privacy-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-[11px] text-[#5c534b]">Privacy Policy</button>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- TERMS & CONDITIONS MODAL -->
-  <div id="terms-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
+  <div id="terms-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
     <div class="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 sm:p-8 text-[#1f1a17] shadow-2xl">
       <div class="mb-4 flex items-center justify-between border-b border-[#1f1a17]/12 pb-3">
-        <h2 class="font-editorial text-2xl font-medium">Terms &amp; Conditions</h2>
-        <button type="button" data-close-legal="terms-modal" class="rounded-lg border border-[#1f1a17]/20 px-3 py-1 text-xs font-bold cursor-pointer">✕</button>
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Uniglobe IT Club · Portal Terms</p>
+          <h2 id="terms-modal-title" class="font-editorial text-2xl font-medium mt-0.5">Terms &amp; Conditions</h2>
+        </div>
+        <button type="button" data-close-legal="terms-modal" class="rounded-lg border border-[#1f1a17]/20 px-3 py-1.5 text-xs font-bold hover:bg-[#1f1a17] hover:text-[#f4eadc] transition cursor-pointer">✕</button>
       </div>
       <div class="space-y-3 text-xs sm:text-sm text-[#5c534b] leading-relaxed">
-        <p><strong class="text-[#1f1a17]">1. Campus Account Access:</strong> Only verified students and faculty with an active <strong>@uniglobecollege.edu.np</strong> Google Workspace email may access the Member Hub and register for events.</p>
-        <p><strong class="text-[#1f1a17]">2. Event Registration &amp; Conduct:</strong> Participants must provide accurate grade, section, and squad details and follow Uniglobe IT Club event rules and campus code of conduct.</p>
+        <p><strong class="text-[#1f1a17]">1. Verified Campus Access:</strong> Sign-in is restricted exclusively to active students, faculty, and staff holding an official <strong>@uniglobecollege.edu.np</strong> Google Workspace email address.</p>
+        <p><strong class="text-[#1f1a17]">2. Accurate Student Profile:</strong> Members agree to provide accurate full name, grade, and section details during onboarding for club event verification and certificate issuance.</p>
+        <p><strong class="text-[#1f1a17]">3. Acceptable Use:</strong> Portal credentials and event passes are personal to the signed-in student and must not be shared or used to submit false registrations.</p>
+      </div>
+      <div class="mt-5 flex justify-end border-t border-[#1f1a17]/12 pt-4">
+        <button type="button" data-close-legal="terms-modal" class="btn-gold px-5 py-2 text-xs uppercase tracking-wider cursor-pointer">Close</button>
       </div>
     </div>
   </div>
 
   <!-- PRIVACY POLICY MODAL -->
-  <div id="privacy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
     <div class="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 sm:p-8 text-[#1f1a17] shadow-2xl">
       <div class="mb-4 flex items-center justify-between border-b border-[#1f1a17]/12 pb-3">
-        <h2 class="font-editorial text-2xl font-medium">Privacy Policy</h2>
-        <button type="button" data-close-legal="privacy-modal" class="rounded-lg border border-[#1f1a17]/20 px-3 py-1 text-xs font-bold cursor-pointer">✕</button>
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Uniglobe IT Club · Data Protection</p>
+          <h2 id="privacy-modal-title" class="font-editorial text-2xl font-medium mt-0.5">Privacy Policy</h2>
+        </div>
+        <button type="button" data-close-legal="privacy-modal" class="rounded-lg border border-[#1f1a17]/20 px-3 py-1.5 text-xs font-bold hover:bg-[#1f1a17] hover:text-[#f4eadc] transition cursor-pointer">✕</button>
       </div>
       <div class="space-y-3 text-xs sm:text-sm text-[#5c534b] leading-relaxed">
-        <p><strong class="text-[#1f1a17]">1. Information Collected:</strong> Your @uniglobecollege.edu.np email, name, grade, section, selected tech interests, and event registration records.</p>
-        <p><strong class="text-[#1f1a17]">2. Storage &amp; Security:</strong> Stored securely in Supabase with Row Level Security (RLS) enabled and used exclusively for Uniglobe IT Club events and workshops.</p>
+        <p><strong class="text-[#1f1a17]">1. Information Collected via Google SSO:</strong> When you sign in with Google Workspace, we receive your <strong>@uniglobecollege.edu.np</strong> email address and display name, along with the grade, section, and tech interests you select.</p>
+        <p><strong class="text-[#1f1a17]">2. How Data Is Used:</strong> Your profile is used solely to personalize your Member Hub, verify student eligibility for Uniglobe IT Club workshops/competitions, and issue participation certificates.</p>
+        <p><strong class="text-[#1f1a17]">3. Storage &amp; Protection:</strong> All records are stored in Supabase with Row Level Security (RLS) enabled and are never sold or shared outside Uniglobe IT Club coordinators.</p>
+      </div>
+      <div class="mt-5 flex justify-end border-t border-[#1f1a17]/12 pt-4">
+        <button type="button" data-close-legal="privacy-modal" class="btn-gold px-5 py-2 text-xs uppercase tracking-wider cursor-pointer">Close</button>
       </div>
     </div>
   </div>
@@ -298,43 +310,40 @@
   <script>
     "use strict";
 
+    // 1. LEGAL MODALS FIRST (Event delegation so Terms & Privacy ALWAYS work even if Supabase keys are missing)
+    document.addEventListener("click", (e) => {
+      const openTrigger = e.target.closest("[data-open-legal]");
+      if (openTrigger) {
+        e.preventDefault();
+        const modal = document.getElementById(openTrigger.getAttribute("data-open-legal"));
+        if (modal) modal.classList.remove("hidden");
+        return;
+      }
+
+      const closeTrigger = e.target.closest("[data-close-legal]");
+      if (closeTrigger) {
+        e.preventDefault();
+        const modal = document.getElementById(closeTrigger.getAttribute("data-close-legal"));
+        if (modal) modal.classList.add("hidden");
+        return;
+      }
+
+      if (e.target.id === "terms-modal" || e.target.id === "privacy-modal") {
+        e.target.classList.add("hidden");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("terms-modal")?.classList.add("hidden");
+        document.getElementById("privacy-modal")?.classList.add("hidden");
+      }
+    });
+
+    // 2. SUPABASE CLIENT & API KEY VALIDATION
     const ALLOWED_DOMAIN = "uniglobecollege.edu.np";
     const DASHBOARD_URL = new URL("dashboard.html", window.location.href).href;
-    // Exact current page URL (works whether hosted at /login.html or clean URL /login)
     const OAUTH_REDIRECT_URL = window.location.origin + window.location.pathname;
-
-    // Resolve Supabase client across all possible supabase-config.js variable conventions
-    function resolveSupabaseClient() {
-      if (window.supabaseClient?.auth) return window.supabaseClient;
-      if (typeof supabaseClient !== "undefined" && supabaseClient?.auth) return supabaseClient;
-      if (window.sb?.auth) return window.sb;
-      if (typeof sb !== "undefined" && sb?.auth) return sb;
-      if (window.supabase?.auth) return window.supabase;
-      if (typeof supabase !== "undefined" && supabase?.auth) return supabase;
-
-      const cfg = window.SUPABASE_CONFIG || window.supabaseConfig || {};
-      const url = cfg.url || cfg.SUPABASE_URL
-        || window.SUPABASE_URL || (typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : "")
-        || window.supabaseUrl || (typeof supabaseUrl !== "undefined" ? supabaseUrl : "");
-
-      const key = cfg.anonKey || cfg.SUPABASE_ANON_KEY
-        || window.SUPABASE_ANON_KEY || (typeof SUPABASE_ANON_KEY !== "undefined" ? SUPABASE_ANON_KEY : "")
-        || window.supabaseAnonKey || (typeof supabaseAnonKey !== "undefined" ? supabaseAnonKey : "");
-
-      const createFn = window.supabase?.createClient || (typeof supabase !== "undefined" ? supabase?.createClient : null);
-      if (url && key && typeof createFn === "function") {
-        return createFn(url, key, {
-          auth: {
-            detectSessionInUrl: true,
-            persistSession: true,
-            autoRefreshToken: true
-          }
-        });
-      }
-      return null;
-    }
-
-    const sbClient = resolveSupabaseClient();
 
     const alertBox = document.getElementById("auth-alert");
     const stepVerifying = document.getElementById("step-verifying");
@@ -351,6 +360,77 @@
         alertBox.classList.add("bg-red-50", "border-red-300", "text-red-900");
       }
       alertBox.textContent = message;
+    }
+
+    function initSupabaseSafe() {
+      // Check if an already-initialized client was exported by supabase-config.js
+      const existingCandidates = [
+        window.supabaseClient,
+        typeof supabaseClient !== "undefined" ? supabaseClient : null,
+        window.sb,
+        typeof sb !== "undefined" ? sb : null,
+        window.supabase?.auth ? window.supabase : null,
+        typeof supabase !== "undefined" && supabase?.auth ? supabase : null
+      ];
+      for (const candidate of existingCandidates) {
+        if (candidate && typeof candidate.auth?.signInWithOAuth === "function") {
+          return { client: candidate, error: null };
+        }
+      }
+
+      // Otherwise extract URL and Anon Key from supabase-config.js
+      const cfg = window.SUPABASE_CONFIG || window.supabaseConfig || {};
+      const rawUrl = String(
+        cfg.url || cfg.SUPABASE_URL
+        || window.SUPABASE_URL || (typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : "")
+        || window.supabaseUrl || (typeof supabaseUrl !== "undefined" ? supabaseUrl : "")
+      ).trim();
+
+      const rawKey = String(
+        cfg.anonKey || cfg.SUPABASE_ANON_KEY
+        || window.SUPABASE_ANON_KEY || (typeof SUPABASE_ANON_KEY !== "undefined" ? SUPABASE_ANON_KEY : "")
+        || window.supabaseAnonKey || (typeof supabaseAnonKey !== "undefined" ? supabaseAnonKey : "")
+      ).trim();
+
+      if (!rawUrl || !/^https?:\/\/.+\..+/.test(rawUrl) || rawUrl.includes("YOUR_")) {
+        return {
+          client: null,
+          error: "Missing or invalid SUPABASE_URL in supabase-config.js. Set window.SUPABASE_URL = 'https://<your-project>.supabase.co'."
+        };
+      }
+
+      if (!rawKey || rawKey.length < 20 || rawKey.includes("YOUR_")) {
+        return {
+          client: null,
+          error: "Missing or invalid SUPABASE_ANON_KEY in supabase-config.js. Paste your Supabase anon public key."
+        };
+      }
+
+      const createFn = window.supabase?.createClient || (typeof supabase !== "undefined" ? supabase?.createClient : null);
+      if (typeof createFn !== "function") {
+        return {
+          client: null,
+          error: "Supabase JS SDK failed to load from CDN. Check your internet connection."
+        };
+      }
+
+      try {
+        const client = createFn(rawUrl, rawKey, {
+          auth: {
+            detectSessionInUrl: true,
+            persistSession: true,
+            autoRefreshToken: true
+          }
+        });
+        return { client, error: null };
+      } catch (err) {
+        return { client: null, error: "Supabase init error: " + err.message };
+      }
+    }
+
+    const { client: sbClient, error: sbInitError } = initSupabaseSafe();
+    if (sbInitError) {
+      showAlert(sbInitError, "error");
     }
 
     function isCampusEmail(email) {
@@ -385,7 +465,7 @@
 
     if (incomingErr) {
       showAlert(decodeURIComponent(incomingErr.replace(/\+/g, " ")), "error");
-    } else if (hasOAuthCallback) {
+    } else if (hasOAuthCallback && sbClient) {
       stepSso.classList.add("hidden");
       stepVerifying.classList.remove("hidden");
     }
@@ -411,7 +491,7 @@
         return;
       }
 
-      // 2. Check if student already completed Grade & Interests onboarding
+      // 2. If student already completed Grade & Interests onboarding, go straight to dashboard.html
       const meta = user.user_metadata || {};
       const hasCompletedMetadata = Boolean(meta.onboarded && meta.grade && Array.isArray(meta.interests) && meta.interests.length > 0);
 
@@ -436,7 +516,7 @@
     // Trigger Google Workspace OAuth
     googleBtn.addEventListener("click", async () => {
       if (!sbClient) {
-        showAlert("Supabase config not loaded. Check that supabase-config.js is in the same folder as login.html.", "error");
+        showAlert(sbInitError || "Supabase client is not configured. Check supabase-config.js.", "error");
         return;
       }
 
@@ -455,19 +535,17 @@
           }
         });
 
-        if (error) {
-          throw error;
-        }
+        if (error) throw error;
 
         if (data?.url) {
           window.location.assign(data.url);
         } else {
-          throw new Error("No OAuth redirect URL returned. Verify Google provider is enabled in Supabase Authentication.");
+          throw new Error("Supabase did not return a Google OAuth URL. Ensure Google provider is enabled in Supabase Authentication → Providers.");
         }
       } catch (err) {
         googleBtn.disabled = false;
         googleBtn.querySelector("span").textContent = "Continue with College Google";
-        showAlert(`Google Auth failed: ${err.message}. Ensure "${OAUTH_REDIRECT_URL}" is added to Supabase → Authentication → URL Configuration → Redirect URLs.`, "error");
+        showAlert(`Google Sign-In Error: ${err.message}`, "error");
       }
     });
 
@@ -498,7 +576,6 @@
         return;
       }
 
-      // 1. Save to Supabase Auth user_metadata (always succeeds for authenticated users)
       const { error: metaError } = await sbClient.auth.updateUser({
         data: {
           full_name: fullName,
@@ -516,7 +593,6 @@
         return;
       }
 
-      // 2. Best-effort sync to public.profiles table (non-blocking if schema differs)
       try {
         await sbClient.from("profiles").upsert({
           id: session.user.id,
@@ -527,21 +603,12 @@
         });
       } catch (_ignore) {}
 
-      // 3. Forward directly to dashboard.html
       window.location.replace(DASHBOARD_URL);
     });
 
     document.getElementById("btn-signout-switch").addEventListener("click", async () => {
       if (sbClient) await sbClient.auth.signOut();
       window.location.replace(OAUTH_REDIRECT_URL);
-    });
-
-    // Legal Modals
-    document.querySelectorAll("[data-open-legal]").forEach((btn) => {
-      btn.addEventListener("click", () => document.getElementById(btn.getAttribute("data-open-legal"))?.classList.remove("hidden"));
-    });
-    document.querySelectorAll("[data-close-legal]").forEach((btn) => {
-      btn.addEventListener("click", () => document.getElementById(btn.getAttribute("data-close-legal"))?.classList.add("hidden"));
     });
 
     // Initialize session & OAuth state listener
@@ -558,11 +625,8 @@
       sbClient.auth.onAuthStateChange((_event, session) => {
         if (session) handleActiveSession(session);
       });
-    } else {
-      stepVerifying.classList.add("hidden");
-      stepSso.classList.remove("hidden");
-      showAlert("Supabase config missing: verify supabase-config.js is loaded.", "error");
     }
   </script>
 </body>
 </html>
+
