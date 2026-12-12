@@ -229,7 +229,38 @@
   </style>
 </head>
 <body class="bg-[#050507] text-[#f5f5f7] ambient-canvas min-h-screen flex flex-col selection:bg-white selection:text-black">
+<!-- EDITORIAL CURTAIN PRELOADER -->
+<div id="editorial-loader" aria-hidden="true">
+  <div class="loader-crest-wrap">
+    <svg viewBox="0 0 140 140" class="loader-ring-spin w-full h-full text-[#1f1a17]/40">
+      <defs>
+        <path id="loaderRingPath" d="M 70, 70 m -54, 0 a 54,54 0 1,1 108,0 a 54,54 0 1,1 -108,0" />
+      </defs>
+      <circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" />
+      <text fill="currentColor" font-size="7.5" font-weight="700" letter-spacing="2.8">
+        <textPath href="#loaderRingPath" startOffset="2%">
+          UNIGLOBE IT CLUB · KATHMANDU ·
+        </textPath>
+      </text>
+    </svg>
+    <img src="logo.png" alt="Uniglobe IT Club" class="loader-logo-pulse">
+  </div>
 
+  <div class="text-center space-y-1.5">
+    <div class="loader-title-mask">
+      <div class="loader-title-reveal font-editorial text-2xl sm:text-3xl font-semibold text-[#1f1a17]">
+        Uniglobe IT Club
+      </div>
+    </div>
+    <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#5c534b]">
+      Innovation · Code · Community
+    </div>
+  </div>
+
+  <div class="loader-progress-track">
+    <div class="loader-progress-fill"></div>
+  </div>
+</div>
   <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
   <div id="scroll-progress" class="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-zinc-400 via-white to-[#76b900] z-50"></div>
 
