@@ -578,9 +578,10 @@
         this.textContent = hidden ? "Show Less ↑" : "View All →";
       };
 
-      function formatDate(dStr) {
+    function formatDate(dStr) {
         if (!dStr) return { day: "TBA", month: "" };
-        const d = new Date(dStr);
+        const datePart = String(dStr).split(",")[0].trim();
+        const d = new Date(datePart);
         if (Number.isNaN(d.getTime())) return { day: "TBA", month: "" };
         return { day: String(d.getDate()).padStart(2, "0"), month: d.toLocaleString("en-US", { month: "short" }) };
       }
@@ -593,9 +594,10 @@
         }
         grid.innerHTML = events.slice(0, 6).map(ev => {
           const { day, month } = formatDate(ev.event_date || ev.date);
-          const img = ev.cover_image || ev.image_url || "";
+          const img = (Array.isArray(ev.photo_dump) && ev.photo_dump[0]) || ev.cover_image || ev.image_url || "";
+          const desc = ev.objective || ev.description || "";
           const venue = ev.venue || ev.location || "";
-          const time = ev.time_slot || ev.event_time || "";
+          const time = ev.time_slot || (String(ev.event_date || "").includes(",") ? String(ev.event_date).split(",").slice(1).join(",").trim() : "");
           const seats = ev.max_seats || ev.seats || ev.capacity || "";
           const open = ev.is_open !== false;
           return `
@@ -603,8 +605,9 @@
               <div>
                 ${img ? `<div class="h-52 w-full overflow-hidden bg-[#1f1a17]/10"><img src="${esc(img)}" alt="${esc(ev.title)}" class="w-full h-full object-cover"></div>` : ""}
                 <div class="p-6 pb-3">
+                  ${ev.category ? `<span class="inline-block text-[10px] font-bold uppercase tracking-widest text-[#5c534b] mb-1">${esc(ev.category)}</span>` : ""}
                   <h3 class="text-lg font-bold leading-snug">${esc(ev.title)}</h3>
-                  ${ev.description ? `<p class="text-xs text-[#5c534b] mt-2 leading-relaxed">${esc(ev.description)}</p>` : ""}
+                  ${desc ? `<p class="text-xs text-[#5c534b] mt-2 leading-relaxed">${esc(desc)}</p>` : ""}
                 </div>
               </div>
               <div class="px-6 pb-6 pt-2 space-y-4">
@@ -619,7 +622,7 @@
                     ${seats ? `<div class="truncate"><strong>Seats:</strong> ${esc(seats)}</div>` : ""}
                   </div>
                 </div>
-                <button type="button" data-rsvp-id="${esc(ev.id)}" data-rsvp-title="${esc(ev.title)}" ${!open ? "disabled" : ""} class="btn-outline w-full py-2.5 text-xs uppercase tracking-widest cursor-pointer">
+                <button type="button" data-rsvp-id="${esc(ev.id)}" data-rsvp-title="${esc(ev.title)}" data-rsvp-cat="${esc(ev.category || "Event")}" ${!open ? "disabled" : ""} class="btn-outline w-full py-2.5 text-xs uppercase tracking-widest cursor-pointer">
                   ${open ? "RSVP" : "Registration Closed"}
                 </button>
               </div>
@@ -628,7 +631,10 @@
 
         grid.querySelectorAll("[data-rsvp-id]").forEach(btn => {
           btn.onclick = () => {
-            document.getElementById("modal-event-id").value = btn.dataset.rsvpId;
+            const idInput = document.getElementById("modal-event-id");
+            idInput.value = btn.dataset.rsvpId;
+            idInput.dataset.title = btn.dataset.rsvpTitle;
+            idInput.dataset.category = btn.dataset.rsvpCat;
             document.getElementById("modal-event-title").textContent = btn.dataset.rsvpTitle;
             document.getElementById("modal-rsvp-msg").classList.add("hidden");
             document.getElementById("rsvp-modal").classList.remove("hidden");
@@ -643,17 +649,17 @@
           return;
         }
         grid.innerHTML = members.map(m => {
-          const name = m.full_name || m.name || "Board Member";
-          const role = m.role || m.position || m.title || "Executive";
-          const grade = m.grade || m.batch || "";
-          const photo = m.photo_url || m.avatar_url || m.image_url || "./logo.png";
+          const name = m.name || m.full_name || "Board Member";
+          const role = m.role || m.position || "Executive";
+          const photo = m.photo || m.photo_url || "./logo.png";
+          const quote = m.quote || "";
           return `
             <article class="editorial-card p-5 flex flex-col items-center text-center gap-3">
-              <img src="${esc(photo)}" alt="${esc(name)}" class="w-20 h-20 rounded-full object-cover border border-[#1f1a17]/15 bg-white">
+              <img src="${esc(photo)}" onerror="this.src='./logo.png'" alt="${esc(name)}" class="w-24 h-24 rounded-full object-cover border border-[#1f1a17]/15 bg-white">
               <div>
                 <h3 class="font-editorial text-xl font-semibold leading-tight">${esc(name)}</h3>
                 <p class="text-xs font-bold uppercase tracking-wider text-[#5c534b] mt-1">${esc(role)}</p>
-                ${grade ? `<p class="text-[11px] text-[#5c534b] mt-0.5">${esc(grade)}</p>` : ""}
+                ${quote ? `<p class="text-[11px] italic text-[#5c534b] mt-2 leading-relaxed">“${esc(quote)}”</p>` : ""}
               </div>
             </article>`;
         }).join("");
@@ -661,18 +667,10 @@
 
       function applySiteSettings(rows) {
         if (!rows || rows.length === 0) return;
-        const map = {};
-        rows.forEach(r => {
-          if (r.key) map[r.key] = r.value;
-          if (r.setting_key) map[r.setting_key] = r.setting_value;
-          if (r.club_email) map.club_email = r.club_email;
-          if (r.grievance_email) map.grievance_email = r.grievance_email;
-          if (r.president_name) map.president_name = r.president_name;
-          if (r.president_phone) map.president_phone = r.president_phone;
-        });
-        grievance.email = map.grievance_email || map.club_email || grievance.email;
-        grievance.presidentName = map.president_name || grievance.presidentName;
-        grievance.presidentPhone = map.president_phone || map.grievance_phone || grievance.presidentPhone;
+        const s = rows[0];
+        grievance.email = s.grievance_email || s.club_email || grievance.email;
+        grievance.presidentName = s.president_name || grievance.presidentName;
+        grievance.presidentPhone = s.president_phone || grievance.presidentPhone;
 
         const emailEl = document.getElementById("grievance-email");
         emailEl.href = "mailto:" + grievance.email;
@@ -696,31 +694,15 @@
             document.getElementById("rsvp-email").value = session.user.email || "";
           }
 
-          const [evRes, bodRes, goalsRes, galRes, setRes] = await Promise.all([
-            sbClient.from("club_events").select("*").order("event_date", { ascending: true }),
-            sbClient.from("bod_members").select("*").order("display_order", { ascending: true }),
-            sbClient.from("club_goals").select("*").order("display_order", { ascending: true }),
-            sbClient.from("gallery_posts").select("*").order("created_at", { ascending: false }).limit(6),
-            sbClient.from("site_settings").select("*")
+          const [evRes, bodRes, setRes] = await Promise.all([
+            sbClient.from("club_events").select("*").order("created_at", { ascending: false }),
+            sbClient.from("bod_members").select("*").order("sort_order", { ascending: true }),
+            sbClient.from("site_settings").select("*").eq("id", 1)
           ]);
 
           renderEvents(evRes.data || []);
           renderBOD(bodRes.data || []);
           applySiteSettings(setRes.data || []);
-
-          if (goalsRes.data?.length) {
-            document.getElementById("goals-pills").innerHTML = goalsRes.data.map(g =>
-              `<span class="px-3 py-1 rounded-full bg-[#faf4eb] border border-[#1f1a17]/15 text-xs font-semibold">${esc(g.title || g.goal_title)}</span>`
-            ).join("");
-          }
-
-          if (galRes.data?.length >= 6) {
-            const spans = ["md:col-span-3", "md:col-span-6", "md:col-span-3", "md:col-span-3", "md:col-span-3", "md:col-span-6"];
-            document.getElementById("gallery-masonry").innerHTML = galRes.data.slice(0, 6).map((p, i) => `
-              <div class="${spans[i]} h-60 rounded-2xl overflow-hidden border border-[#1f1a17]/15 cursor-pointer" onclick="document.getElementById('lightbox-img').src='${esc(p.image_url)}';document.getElementById('gallery-lightbox').classList.remove('hidden');">
-                <img src="${esc(p.image_url)}" alt="${esc(p.caption || "Club Gallery")}" class="w-full h-full object-cover">
-              </div>`).join("");
-          }
         } catch (err) {
           console.warn("Supabase fetch notice:", err);
           renderEvents([]);
@@ -735,9 +717,12 @@
         if (!sbClient) return;
         const btn = document.getElementById("modal-rsvp-submit");
         const msg = document.getElementById("modal-rsvp-msg");
+        const idInput = document.getElementById("modal-event-id");
         btn.disabled = true;
         const { error } = await sbClient.from("event_registrations").insert({
-          event_id: document.getElementById("modal-event-id").value,
+          event_id: idInput.value,
+          event_title: idInput.dataset.title || "Event",
+          event_category: idInput.dataset.category || "Event",
           full_name: document.getElementById("rsvp-full-name").value.trim(),
           email: document.getElementById("rsvp-email").value.trim().toLowerCase(),
           grade: document.getElementById("rsvp-grade").value.trim()
@@ -771,7 +756,12 @@
 
         try {
           const { error } = await sbClient.from("club_inquiries").insert({
-            full_name: fullName, email, subject: "Campus & Club Inquiry", message, status: "pending"
+            full_name: fullName,
+            email,
+            inquiry_type: "general",
+            interest_area: "Homepage Desk",
+            request_details: message,
+            status: "pending"
           });
           if (error) throw error;
 
