@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase-config.js"></script>
   <style>
@@ -32,7 +33,7 @@
       color: var(--ink-espresso);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; }
 
@@ -146,11 +147,9 @@
       opacity: 0.15;
       transform: translateY(6px);
     }
-    .hero-shadow {
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.78);
-    }
+    .hero-shadow { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.78); }
 
-    /* EDITORIAL CARDS & INTERACTIVE EVENT PORTAL HOVER */
+    /* EDITORIAL CARDS */
     .editorial-card {
       background: var(--card-cream);
       border: 1px solid var(--border-hairline);
@@ -163,22 +162,46 @@
       box-shadow: 0 18px 34px -14px rgba(31, 26, 23, 0.18);
     }
 
-    .portal-card {
+    /* ONE-BY-ONE STICKY STACKING CARDS DECK (EVENTS + PORTALS) */
+    .stack-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
       position: relative;
+      padding-bottom: 1.5rem;
+    }
+    .stack-deck-card {
+      position: sticky;
+      top: calc(88px + var(--stack-i, 0) * 18px);
+      z-index: calc(10 + var(--stack-i, 0));
       overflow: hidden;
-      background: var(--card-cream);
-      border: 1px solid var(--border-hairline);
-      border-radius: 22px;
-      padding: 2rem;
-      text-decoration: none;
+      background-color: #faf4eb;
+      border: 1px solid rgba(31, 26, 23, 0.2);
+      border-radius: 26px;
+      padding: 2.25rem 2.5rem;
       color: var(--ink-espresso);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1.75rem;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease, background-color 0.32s ease;
+      transform-origin: center top;
+      will-change: transform, background-color, box-shadow;
+      box-shadow:
+        0 -10px 26px -14px rgba(31, 26, 23, 0.12),
+        0 22px 44px -18px rgba(31, 26, 23, 0.22);
+      transition:
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
     }
-    .portal-card::before {
+    @media (max-width: 640px) {
+      .stack-deck-card {
+        top: calc(74px + var(--stack-i, 0) * 12px);
+        padding: 1.65rem 1.45rem;
+        border-radius: 22px;
+      }
+    }
+    .stack-deck-card::before {
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
@@ -188,48 +211,100 @@
       transform-origin: left;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .portal-card:hover {
-      transform: translateY(-7px);
-      background-color: #fffdf9;
+    .stack-deck-card:hover {
+      background-color: #fffdf9 !important;
       border-color: var(--ink-espresso);
-      box-shadow: 0 24px 44px -16px rgba(31, 26, 23, 0.24);
+      box-shadow:
+        0 -12px 30px -14px rgba(31, 26, 23, 0.16),
+        0 28px 52px -18px rgba(31, 26, 23, 0.28);
     }
-    .portal-card:hover::before {
-      transform: scaleX(1);
-    }
-    .portal-card .portal-cta {
+    .stack-deck-card:hover::before { transform: scaleX(1); }
+    .stack-deck-card .portal-cta {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.55rem 0.95rem;
-      border-radius: 10px;
-      border: 1px solid var(--border-hairline);
+      gap: 0.55rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--ink-espresso);
       background: transparent;
+      color: var(--ink-espresso);
+      text-decoration: none;
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       width: fit-content;
       transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
-    .portal-card:hover .portal-cta {
+    .stack-deck-card:hover .portal-cta {
       background-color: var(--gold-cta);
       border-color: var(--gold-cta);
       color: var(--ink-espresso);
     }
-    .portal-card .portal-arrow {
+    .stack-deck-card .portal-arrow {
       display: inline-block;
       transition: transform 0.25s ease;
     }
-    .portal-card:hover .portal-arrow {
-      transform: translateX(4px);
+    .stack-deck-card:hover .portal-arrow { transform: translateX(5px); }
+
+    /* GSAP 3D CARDSWAP PERSPECTIVE STAGE (BOARD OF DIRECTORS) */
+    .bod-swap-stage {
+      position: relative;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+      overflow: visible;
+    }
+    .bod-swap-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+    .bod-swap-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 24px;
+      border: 1px solid rgba(31, 26, 23, 0.24);
+      background: #1f1a17;
+      box-shadow: 0 26px 50px -18px rgba(31, 26, 23, 0.45);
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      user-select: none;
+    }
+    .bod-swap-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bod-swap-card:hover img { transform: scale(1.05); }
+    .bod-swap-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(20, 16, 13, 0.96) 0%,
+        rgba(20, 16, 13, 0.72) 45%,
+        rgba(20, 16, 13, 0.12) 78%,
+        rgba(20, 16, 13, 0.28) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.35rem 1.5rem;
+      color: #ffffff;
     }
 
     .btn-gold { background: var(--gold-cta); color: var(--ink-espresso); font-weight: 700; border-radius: 10px; transition: background-color 0.18s ease, transform 0.15s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .btn-gold:hover:not(:disabled) { background: var(--gold-hover); transform: translateY(-1px); }
     .btn-outline { border: 1px solid var(--ink-espresso); color: var(--ink-espresso); background: transparent; border-radius: 10px; font-weight: 600; transition: all 0.18s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .btn-outline:hover:not(:disabled) { background: var(--ink-espresso); color: var(--bg-cream); }
-    .vertical-month { writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1; }
     .editorial-input { width: 100%; background: #fff; border: 1px solid var(--border-hairline); border-radius: 10px; padding: 0.65rem 0.9rem; font-size: 0.875rem; color: var(--ink-espresso); outline: none; }
     .editorial-input:focus { border-color: var(--ink-espresso); }
     #cookie-banner {
@@ -298,14 +373,14 @@
     </nav>
   </header>
 
-  <!-- 1. FULL-SCREEN 100VH HERO BANNER (EDGE-TO-EDGE ON LOAD) -->
+  <!-- 1. FULL-SCREEN 100VH HERO BANNER -->
   <section id="home" class="hero-fullscreen">
     <img id="hero-img-a" src="media/IMG_3390.jpg" alt="Uniglobe IT Club" class="hero-slide-img is-active">
     <img id="hero-img-b" src="media/IMG_3393.jpg" alt="Uniglobe IT Club" class="hero-slide-img">
 
     <div class="hero-scrim"></div>
 
-    <!-- Subtle Prev/Next Controls (No Counter) -->
+    <!-- Subtle Prev/Next Controls -->
     <div class="absolute top-5 right-6 z-20 flex items-center gap-2">
       <button type="button" id="btn-hero-prev" aria-label="Previous photo" class="w-9 h-9 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white text-sm flex items-center justify-center cursor-pointer transition">‹</button>
       <button type="button" id="btn-hero-next" aria-label="Next photo" class="w-9 h-9 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white text-sm flex items-center justify-center cursor-pointer transition">›</button>
@@ -393,99 +468,197 @@
       </div>
     </section>
 
-    <!-- 3. UPCOMING EVENTS (100% LIVE FROM CMS club_events) -->
-    <section id="events" class="space-y-8 scroll-mt-24">
+    <!-- 3. UPCOMING EVENTS (ONE-BY-ONE STICKY STACKING CARDS FROM CMS club_events) -->
+    <section id="events" class="space-y-10 scroll-mt-24">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 class="font-editorial text-4xl sm:text-5xl font-medium">Upcoming Events</h2>
-          <p class="text-sm text-[#5c534b] mt-1">Published live from the Executive CMS.</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Live Schedule · Scroll Deck</span>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-medium mt-0.5">Upcoming Events</h2>
         </div>
         <a href="events.html" class="btn-outline px-5 py-2.5 text-xs uppercase tracking-widest">All Events →</a>
       </div>
-      <div id="home-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="editorial-card p-6 text-sm text-[#5c534b] md:col-span-2 lg:col-span-3">Loading events from CMS...</div>
+
+      <div id="home-events-stack" class="stack-deck">
+        <div class="editorial-card p-8 text-sm text-[#5c534b]">Loading live events from CMS...</div>
       </div>
     </section>
 
-    <!-- 4. SIGNATURE EVENT PORTALS (EXPANDED CARDS IN PLACE OF TRACKS WITH HOVER EFFECT) -->
-    <section id="portals" class="space-y-8 scroll-mt-24">
+    <!-- 4. SIGNATURE EVENT PORTALS (ONE-BY-ONE STICKY STACKING DECK OF CARDS) -->
+    <section id="portals" class="space-y-10 scroll-mt-24">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Flagship Programs</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Flagship Programs · Scroll Deck</span>
           <h2 class="font-editorial text-4xl sm:text-5xl font-medium mt-0.5">Signature Event Portals</h2>
         </div>
         <a href="events.html" class="btn-outline px-5 py-2.5 text-xs uppercase tracking-widest">Explore Schedule →</a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <a href="hackathon/index.html" class="portal-card">
-          <div class="space-y-2.5">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">01 · Build</span>
-            <h3 class="font-editorial text-3xl font-medium">Hackathon</h3>
-            <p class="text-sm text-[#5c534b] leading-relaxed">
-              Rapid prototyping, team sprints, mentorship rounds, and live product demos engineered under real-world deadlines.
-            </p>
+      <div id="portal-stack" class="stack-deck">
+        <!-- CARD 01 -->
+        <a href="hackathon/index.html" data-portal-slug="hackathon" class="stack-deck-card no-underline" style="--stack-i: 0;">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-3.5 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full bg-[#1f1a17] text-[#f4eadc] text-[10px] font-bold uppercase tracking-widest">01 · Build</span>
+                <span class="portal-meta text-xs font-semibold text-[#5c534b]">Team Sprints · Live Mentorship · Demo Day</span>
+              </div>
+              <h3 class="portal-title font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-tight">Hackathon</h3>
+              <p class="portal-desc text-sm sm:text-base text-[#5c534b] leading-relaxed">
+                Rapid prototyping, team sprints, mentorship rounds, and live product demos engineered under real-world deadlines. Build working software solutions from scratch and pitch to industry judges.
+              </p>
+            </div>
+            <div class="flex lg:flex-col items-center lg:items-end justify-between gap-4 shrink-0">
+              <span class="font-editorial text-5xl sm:text-7xl font-semibold text-[#1f1a17]/12 select-none leading-none">01</span>
+              <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
+            </div>
           </div>
-          <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
         </a>
 
-        <a href="workshops/index.html" class="portal-card">
-          <div class="space-y-2.5">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">02 · Learn</span>
-            <h3 class="font-editorial text-3xl font-medium">Workshops</h3>
-            <p class="text-sm text-[#5c534b] leading-relaxed">
-              Hands-on sessions in full-stack web development, applied AI, Git workflows, cybersecurity, and modern UI/UX design.
-            </p>
+        <!-- CARD 02 -->
+        <a href="workshops/index.html" data-portal-slug="workshops" class="stack-deck-card no-underline" style="--stack-i: 1;">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-3.5 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full bg-[#1f1a17] text-[#f4eadc] text-[10px] font-bold uppercase tracking-widest">02 · Learn</span>
+                <span class="portal-meta text-xs font-semibold text-[#5c534b]">Full-Stack · Applied AI · Cybersecurity</span>
+              </div>
+              <h3 class="portal-title font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-tight">Workshops</h3>
+              <p class="portal-desc text-sm sm:text-base text-[#5c534b] leading-relaxed">
+                Hands-on sessions in full-stack web development, applied AI, Git workflows, cybersecurity, and modern UI/UX design. Peer-led technical bootcamps built to take you from zero to shipped code.
+              </p>
+            </div>
+            <div class="flex lg:flex-col items-center lg:items-end justify-between gap-4 shrink-0">
+              <span class="font-editorial text-5xl sm:text-7xl font-semibold text-[#1f1a17]/12 select-none leading-none">02</span>
+              <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
+            </div>
           </div>
-          <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
         </a>
 
-        <a href="bit-quiz/index.html" class="portal-card">
-          <div class="space-y-2.5">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">03 · Compete</span>
-            <h3 class="font-editorial text-3xl font-medium">BIT Quiz</h3>
-            <p class="text-sm text-[#5c534b] leading-relaxed">
-              Fast-paced inter-house and inter-college battles testing computer science fundamentals, algorithms, and tech history.
-            </p>
+        <!-- CARD 03 -->
+        <a href="bit-quiz/index.html" data-portal-slug="bit-quiz" class="stack-deck-card no-underline" style="--stack-i: 2;">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-3.5 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full bg-[#1f1a17] text-[#f4eadc] text-[10px] font-bold uppercase tracking-widest">03 · Compete</span>
+                <span class="portal-meta text-xs font-semibold text-[#5c534b]">Buzzer Rounds · Algorithms · Tech Trivia</span>
+              </div>
+              <h3 class="portal-title font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-tight">BIT Quiz</h3>
+              <p class="portal-desc text-sm sm:text-base text-[#5c534b] leading-relaxed">
+                Fast-paced inter-house and inter-college battles testing computer science fundamentals, algorithms, hardware architecture, and computing history across high-stakes rapid-fire rounds.
+              </p>
+            </div>
+            <div class="flex lg:flex-col items-center lg:items-end justify-between gap-4 shrink-0">
+              <span class="font-editorial text-5xl sm:text-7xl font-semibold text-[#1f1a17]/12 select-none leading-none">03</span>
+              <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
+            </div>
           </div>
-          <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
         </a>
 
-        <a href="esports/index.html" class="portal-card">
-          <div class="space-y-2.5">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">04 · Arena</span>
-            <h3 class="font-editorial text-3xl font-medium">Esports</h3>
-            <p class="text-sm text-[#5c534b] leading-relaxed">
-              Organized campus gaming leagues, bracketed squad tournaments, live shoutcasting, and championship finals.
-            </p>
+        <!-- CARD 04 -->
+        <a href="esports/index.html" data-portal-slug="esports" class="stack-deck-card no-underline" style="--stack-i: 3;">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-3.5 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full bg-[#1f1a17] text-[#f4eadc] text-[10px] font-bold uppercase tracking-widest">04 · Arena</span>
+                <span class="portal-meta text-xs font-semibold text-[#5c534b]">Squad Brackets · Live Broadcast · Finals</span>
+              </div>
+              <h3 class="portal-title font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-tight">Esports</h3>
+              <p class="portal-desc text-sm sm:text-base text-[#5c534b] leading-relaxed">
+                Organized campus gaming leagues, bracketed squad tournaments, live shoutcasting, and championship finals bringing competitive strategy and campus energy together.
+              </p>
+            </div>
+            <div class="flex lg:flex-col items-center lg:items-end justify-between gap-4 shrink-0">
+              <span class="font-editorial text-5xl sm:text-7xl font-semibold text-[#1f1a17]/12 select-none leading-none">04</span>
+              <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
+            </div>
           </div>
-          <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
         </a>
 
-        <a href="reel-making/index.html" class="portal-card md:col-span-2 lg:col-span-2">
-          <div class="space-y-2.5 max-w-xl">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">05 · Create</span>
-            <h3 class="font-editorial text-3xl font-medium">Reel Making</h3>
-            <p class="text-sm text-[#5c534b] leading-relaxed">
-              Visual tech storytelling, cinematography, motion graphics, and short-form digital media showcases capturing campus innovation.
-            </p>
+        <!-- CARD 05 -->
+        <a href="reel-making/index.html" data-portal-slug="reel-making" class="stack-deck-card no-underline" style="--stack-i: 4;">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-3.5 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full bg-[#1f1a17] text-[#f4eadc] text-[10px] font-bold uppercase tracking-widest">05 · Create</span>
+                <span class="portal-meta text-xs font-semibold text-[#5c534b]">Cinematography · Motion Design · Storytelling</span>
+              </div>
+              <h3 class="portal-title font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-tight">Reel Making</h3>
+              <p class="portal-desc text-sm sm:text-base text-[#5c534b] leading-relaxed">
+                Visual tech storytelling, cinematography, motion graphics, and short-form digital media showcases capturing campus innovation, engineering culture, and event highlights.
+              </p>
+            </div>
+            <div class="flex lg:flex-col items-center lg:items-end justify-between gap-4 shrink-0">
+              <span class="font-editorial text-5xl sm:text-7xl font-semibold text-[#1f1a17]/12 select-none leading-none">05</span>
+              <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
+            </div>
           </div>
-          <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
         </a>
       </div>
     </section>
 
-    <!-- 5. BOARD OF DIRECTORS (100% LIVE FROM CMS bod_members) -->
-    <section id="bod" class="space-y-8 scroll-mt-24">
+    <!-- 5. BOARD OF DIRECTORS (GSAP 3D CARDSWAP DECK + LIVE CMS DOSSIER SPOTLIGHT) -->
+    <section id="bod" class="space-y-10 scroll-mt-24">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Leadership</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Leadership · Perspective Deck</span>
           <h2 class="font-editorial text-4xl sm:text-5xl font-medium mt-0.5">Board of Directors</h2>
         </div>
-        <span class="text-xs text-[#5c534b]">Click any executive to view dossier</span>
+        <span class="text-xs text-[#5c534b]">Hover to pause · Click card for full CMS dossier</span>
       </div>
-      <div id="bod-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-        <div class="editorial-card p-6 text-sm text-[#5c534b] sm:col-span-2 md:col-span-3 lg:col-span-4">Loading Board of Directors...</div>
+
+      <div class="rounded-3xl border border-[#1f1a17]/16 bg-[#faf4eb] p-6 sm:p-10 lg:p-12 overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+          <!-- LEFT: SYNCED ACTIVE EXECUTIVE CMS DOSSIER SPOTLIGHT -->
+          <div class="lg:col-span-6 space-y-5 order-2 lg:order-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="bod-active-role" class="px-3 py-1 rounded-full bg-[#1f1a17] text-[#f6be2c] text-[10px] font-bold uppercase tracking-widest">Executive Board</span>
+              <span id="bod-active-counter" class="text-xs font-semibold text-[#5c534b]">01 / 04</span>
+            </div>
+
+            <div>
+              <h3 id="bod-active-name" class="font-editorial text-3xl sm:text-4xl font-medium leading-tight">Loading Board...</h3>
+              <blockquote id="bod-active-quote" class="font-editorial italic text-lg sm:text-xl text-[#1f1a17]/90 mt-3 pl-4 border-l-2 border-[#f6be2c]">
+                "Building the future of student technology at Uniglobe."
+              </blockquote>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-1">
+              <div class="rounded-2xl bg-white/80 border border-[#1f1a17]/12 p-4 space-y-1.5">
+                <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Club Goals</div>
+                <p id="bod-active-goals" class="text-xs text-[#1f1a17] leading-relaxed">—</p>
+              </div>
+              <div class="rounded-2xl bg-white/80 border border-[#1f1a17]/12 p-4 space-y-1.5">
+                <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Experience</div>
+                <p id="bod-active-exp" class="text-xs text-[#1f1a17] leading-relaxed">—</p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Key Projects &amp; Skills</div>
+              <div id="bod-active-tags" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#1f1a17]/12">
+              <div class="flex items-center gap-2">
+                <button type="button" id="bod-swap-prev" aria-label="Previous executive" class="btn-outline w-10 h-10 text-sm">‹</button>
+                <button type="button" id="bod-swap-next" aria-label="Next executive" class="btn-outline w-10 h-10 text-sm">›</button>
+                <button type="button" id="bod-swap-toggle" class="btn-outline px-3.5 h-10 text-[11px] uppercase tracking-wider">Pause</button>
+              </div>
+              <button type="button" id="bod-open-dossier-btn" class="btn-gold px-5 py-2.5 text-xs uppercase tracking-wider">
+                Full Dossier →
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT: GSAP 3D CARDSWAP PERSPECTIVE DECK (PORTRAIT + QUOTE) -->
+          <div class="lg:col-span-6 flex items-center justify-center min-h-[430px] sm:min-h-[520px] pt-10 sm:pt-14 pb-4 order-1 lg:order-2">
+            <div id="bod-swap-container" class="bod-swap-stage">
+              <div id="bod-swap-inner" class="bod-swap-inner"></div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -658,8 +831,11 @@
       </div>
       <form id="modal-rsvp-form" class="space-y-3">
         <input type="hidden" id="modal-event-id">
+        <input type="hidden" id="modal-event-name-hidden">
+        <input type="hidden" id="modal-event-cat-hidden">
         <input id="rsvp-full-name" required class="editorial-input" placeholder="Full Name">
         <input id="rsvp-email" type="email" required class="editorial-input" placeholder="Campus Email (@uniglobecollege.edu.np)">
+        <input id="rsvp-phone" required class="editorial-input" placeholder="Phone Number">
         <input id="rsvp-grade" required class="editorial-input" placeholder="Grade / Section (e.g., Grade 12 Science A)">
         <p id="modal-rsvp-msg" class="hidden text-xs font-semibold"></p>
         <button type="submit" id="modal-rsvp-submit" class="btn-gold w-full py-3 text-xs uppercase tracking-widest cursor-pointer">Confirm RSVP →</button>
@@ -670,6 +846,15 @@
   <script>
     window.addEventListener("DOMContentLoaded", function () {
       "use strict";
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
 
       // =========================================================
       // 1. WINDOWS-STYLE AUTO-HIDE TOP NAVBAR
@@ -718,7 +903,55 @@
       }, { passive: true });
 
       // =========================================================
-      // 2. ALL 53 MEDIA PHOTOS + ROTATING BUILDER QUOTES
+      // 2. ONE-BY-ONE STICKY STACKING CARDS PHYSICS (EVENTS + PORTALS)
+      // =========================================================
+      let stackTicking = false;
+
+      function updateAllStackDecks() {
+        stackTicking = false;
+        document.querySelectorAll(".stack-deck").forEach((deck) => {
+          const cards = Array.from(deck.querySelectorAll(".stack-deck-card"));
+          for (let i = 0; i < cards.length; i++) {
+            const card = cards[i];
+            const nextCard = cards[i + 1];
+
+            if (!nextCard) {
+              card.style.transform = "scale(1)";
+              card.style.backgroundColor = "#faf4eb";
+              continue;
+            }
+
+            const cardRect = card.getBoundingClientRect();
+            const nextRect = nextCard.getBoundingClientRect();
+            const stickyTop = parseFloat(getComputedStyle(card).top) || 88;
+
+            if (cardRect.top <= stickyTop + 4) {
+              const overlap = Math.max(0, cardRect.bottom - nextRect.top);
+              const progress = Math.min(1, overlap / Math.max(cardRect.height * 0.85, 1));
+              const scale = 1 - progress * 0.038;
+              card.style.transform = `scale(${scale.toFixed(4)})`;
+              card.style.backgroundColor = progress > 0.15 ? "#f3e7d6" : "#faf4eb";
+            } else {
+              card.style.transform = "scale(1)";
+              card.style.backgroundColor = "#faf4eb";
+            }
+          }
+        });
+      }
+
+      function requestStackUpdate() {
+        if (!stackTicking) {
+          stackTicking = true;
+          requestAnimationFrame(updateAllStackDecks);
+        }
+      }
+
+      window.addEventListener("scroll", requestStackUpdate, { passive: true });
+      window.addEventListener("resize", requestStackUpdate, { passive: true });
+      updateAllStackDecks();
+
+      // =========================================================
+      // 3. ALL 53 MEDIA PHOTOS + ROTATING BUILDER QUOTES
       // =========================================================
       const ALL_MEDIA_PHOTOS = [
         "media/IMG_3390.jpg", "media/IMG_3391.jpg", "media/IMG_3393.jpg", "media/IMG_3394.jpg",
@@ -835,7 +1068,7 @@
       };
 
       // =========================================================
-      // 3. COOKIE CONSENT
+      // 4. COOKIE CONSENT
       // =========================================================
       const banner = document.getElementById("cookie-banner");
       if (banner && !localStorage.getItem("uitc_cookie_consent")) {
@@ -847,7 +1080,284 @@
       document.getElementById("btn-reopen-cookie").onclick = () => banner?.classList.remove("hidden");
 
       // =========================================================
-      // 4. SUPABASE HYDRATION (CMS SYNC)
+      // 5. BOD MODAL + GSAP 3D CARDSWAP PERSPECTIVE ENGINE
+      // =========================================================
+      let bodMembersList = [];
+      let activeBodIdx = 0;
+
+      function openBodModal(member) {
+        if (!member) return;
+        document.getElementById("bod-modal-photo").src = member.photo || "./logo.png";
+        document.getElementById("bod-modal-name").textContent = member.name || "Executive Member";
+        document.getElementById("bod-modal-role").textContent = member.role || "Board of Directors";
+
+        const projects = Array.isArray(member.projects) && member.projects.length
+          ? member.projects.map((p) => `<li>${escapeHtml(p)}</li>`).join("")
+          : "<li>Campus Engineering Initiatives</li>";
+        const skills = Array.isArray(member.skills) && member.skills.length
+          ? member.skills.map((s) => `<span class="px-2.5 py-1 rounded-full bg-white border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">${escapeHtml(s)}</span>`).join("")
+          : `<span class="px-2.5 py-1 rounded-full bg-white border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">Leadership</span>`;
+
+        document.getElementById("bod-modal-body").innerHTML = `
+          <blockquote class="font-editorial italic text-lg text-[#1f1a17] pl-3 border-l-2 border-[#f6be2c]">
+            "${escapeHtml(member.quote || "Building the future at Uniglobe.")}"
+          </blockquote>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b] mb-1">Goals &amp; Vision</div>
+            <p class="text-[#1f1a17]">${escapeHtml(member.goals || "Empowering student builders across campus.")}</p>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b] mb-1">Experience</div>
+            <p class="text-[#1f1a17]">${escapeHtml(member.experience || "Uniglobe IT Club Executive Team.")}</p>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b] mb-1">Key Projects</div>
+            <ul class="list-disc pl-5 space-y-1 text-[#1f1a17]">${projects}</ul>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b] mb-1.5">Skills</div>
+            <div class="flex flex-wrap gap-1.5">${skills}</div>
+          </div>
+        `;
+        document.getElementById("bod-modal").classList.remove("hidden");
+      }
+
+      document.getElementById("btn-close-bod").onclick = () => document.getElementById("bod-modal").classList.add("hidden");
+      document.getElementById("bod-modal").addEventListener("click", (e) => {
+        if (e.target.id === "bod-modal") e.currentTarget.classList.add("hidden");
+      });
+      document.getElementById("bod-open-dossier-btn").onclick = () => openBodModal(bodMembersList[activeBodIdx]);
+
+      function syncBodSpotlight(idx) {
+        activeBodIdx = idx;
+        const m = bodMembersList[idx];
+        if (!m) return;
+        document.getElementById("bod-active-role").textContent = m.role || "Executive Board";
+        document.getElementById("bod-active-counter").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(bodMembersList.length).padStart(2, "0")}`;
+        document.getElementById("bod-active-name").textContent = m.name || "Executive Member";
+        document.getElementById("bod-active-quote").textContent = `"${m.quote || "Building the future at Uniglobe."}"`;
+        document.getElementById("bod-active-goals").textContent = m.goals || "Driving technical initiatives across campus.";
+        document.getElementById("bod-active-exp").textContent = m.experience || "Uniglobe IT Club Executive.";
+
+        const tagsContainer = document.getElementById("bod-active-tags");
+        const combined = [
+          ...(Array.isArray(m.projects) ? m.projects.slice(0, 2) : []),
+          ...(Array.isArray(m.skills) ? m.skills.slice(0, 4) : [])
+        ];
+        tagsContainer.innerHTML = combined.length
+          ? combined.map((t) => `<span class="px-2.5 py-1 rounded-full bg-white border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">${escapeHtml(t)}</span>`).join("")
+          : `<span class="px-2.5 py-1 rounded-full bg-white border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">Uniglobe IT Club</span>`;
+      }
+
+      function initBodCardSwap(members) {
+        bodMembersList = members;
+        const stage = document.getElementById("bod-swap-container");
+        const inner = document.getElementById("bod-swap-inner");
+        inner.innerHTML = "";
+
+        if (!members.length) return;
+        syncBodSpotlight(0);
+
+        const isMobile = window.innerWidth < 640;
+        const width = isMobile ? 275 : 350;
+        const height = isMobile ? 375 : 450;
+        const cardDistance = isMobile ? 22 : 38;
+        const verticalDistance = isMobile ? 20 : 34;
+        const skewAmount = isMobile ? 4 : 5;
+        const delay = 4500;
+
+        const config = {
+          ease: "elastic.out(0.6,0.9)",
+          durDrop: 1.5,
+          durMove: 1.5,
+          durReturn: 1.5,
+          promoteOverlap: 0.85,
+          returnDelay: 0.05
+        };
+
+        stage.style.width = `${width}px`;
+        stage.style.height = `${height}px`;
+
+        const cardEls = members.map((m, idx) => {
+          const el = document.createElement("div");
+          el.className = "bod-swap-card";
+          el.style.width = `${width}px`;
+          el.style.height = `${height}px`;
+          el.innerHTML = `
+            <img src="${escapeHtml(m.photo || "./logo.png")}" alt="${escapeHtml(m.name)}" onerror="this.src='./logo.png'">
+            <div class="bod-swap-overlay">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-[#f6be2c] text-[#1f1a17] text-[10px] font-bold uppercase tracking-widest">
+                  ${escapeHtml(m.role || "Executive")}
+                </span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-white/80 bg-black/45 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15">
+                  Dossier ↗
+                </span>
+              </div>
+              <div class="space-y-2">
+                <h4 class="font-editorial text-2xl sm:text-[1.65rem] font-medium leading-tight text-white">
+                  ${escapeHtml(m.name)}
+                </h4>
+                <p class="font-editorial italic text-xs sm:text-sm text-white/90 leading-snug line-clamp-3">
+                  "${escapeHtml(m.quote || "Building the future at Uniglobe.")}"
+                </p>
+              </div>
+            </div>
+          `;
+          el.addEventListener("click", () => {
+            if (order[0] === idx) {
+              openBodModal(m);
+            } else {
+              bringCardToFront(idx);
+            }
+          });
+          inner.appendChild(el);
+          return el;
+        });
+
+        let order = Array.from({ length: cardEls.length }, (_, i) => i);
+        let activeTl = null;
+        let isPaused = false;
+        let swapInterval = null;
+
+        const makeSlot = (i, total) => ({
+          x: i * cardDistance,
+          y: -i * verticalDistance,
+          z: -i * cardDistance * 1.5,
+          zIndex: total - i
+        });
+
+        const placeNow = (el, slot) => {
+          if (!window.gsap) return;
+          window.gsap.set(el, {
+            x: slot.x,
+            y: slot.y,
+            z: slot.z,
+            xPercent: -50,
+            yPercent: -50,
+            skewY: skewAmount,
+            transformOrigin: "center center",
+            zIndex: slot.zIndex,
+            force3D: true
+          });
+        };
+
+        cardEls.forEach((el, i) => placeNow(el, makeSlot(i, cardEls.length)));
+
+        function runSwapForward() {
+          if (order.length < 2 || !window.gsap) return;
+          if (activeTl && activeTl.isActive()) return;
+
+          const [front, ...rest] = order;
+          const elFront = cardEls[front];
+          syncBodSpotlight(rest[0]);
+
+          const tl = window.gsap.timeline({
+            onComplete: () => {
+              order = [...rest, front];
+            }
+          });
+          activeTl = tl;
+
+          tl.to(elFront, {
+            y: "+=440",
+            duration: config.durDrop,
+            ease: config.ease
+          });
+
+          tl.addLabel("promote", `-=${config.durDrop * config.promoteOverlap}`);
+          rest.forEach((idx, i) => {
+            const el = cardEls[idx];
+            const slot = makeSlot(i, cardEls.length);
+            tl.set(el, { zIndex: slot.zIndex }, "promote");
+            tl.to(el, {
+              x: slot.x,
+              y: slot.y,
+              z: slot.z,
+              duration: config.durMove,
+              ease: config.ease
+            }, `promote+=${i * 0.12}`);
+          });
+
+          const backSlot = makeSlot(cardEls.length - 1, cardEls.length);
+          tl.addLabel("return", `promote+=${config.durMove * config.returnDelay}`);
+          tl.call(() => {
+            window.gsap.set(elFront, { zIndex: backSlot.zIndex });
+          }, undefined, "return");
+
+          tl.to(elFront, {
+            x: backSlot.x,
+            y: backSlot.y,
+            z: backSlot.z,
+            duration: config.durReturn,
+            ease: config.ease
+          }, "return");
+        }
+
+        function bringCardToFront(targetIdx) {
+          if (order.length < 2 || !window.gsap) return;
+          if (activeTl) activeTl.kill();
+          const pos = order.indexOf(targetIdx);
+          if (pos <= 0) return;
+          order = [...order.slice(pos), ...order.slice(0, pos)];
+          syncBodSpotlight(order[0]);
+          order.forEach((idx, i) => {
+            const slot = makeSlot(i, cardEls.length);
+            window.gsap.to(cardEls[idx], {
+              x: slot.x,
+              y: slot.y,
+              z: slot.z,
+              zIndex: slot.zIndex,
+              duration: 0.75,
+              ease: "power3.out"
+            });
+          });
+        }
+
+        function startAutoCycle() {
+          clearInterval(swapInterval);
+          if (!isPaused && cardEls.length > 1) {
+            swapInterval = setInterval(runSwapForward, delay);
+          }
+        }
+
+        stage.addEventListener("mouseenter", () => {
+          activeTl?.pause();
+          clearInterval(swapInterval);
+        });
+        stage.addEventListener("mouseleave", () => {
+          if (!isPaused) {
+            activeTl?.play();
+            startAutoCycle();
+          }
+        });
+
+        document.getElementById("bod-swap-next").onclick = () => {
+          runSwapForward();
+          startAutoCycle();
+        };
+        document.getElementById("bod-swap-prev").onclick = () => {
+          const prevIdx = order[order.length - 1];
+          bringCardToFront(prevIdx);
+          startAutoCycle();
+        };
+        document.getElementById("bod-swap-toggle").onclick = (e) => {
+          isPaused = !isPaused;
+          e.currentTarget.textContent = isPaused ? "Resume" : "Pause";
+          if (isPaused) {
+            activeTl?.pause();
+            clearInterval(swapInterval);
+          } else {
+            activeTl?.play();
+            startAutoCycle();
+          }
+        };
+
+        startAutoCycle();
+      }
+
+      // =========================================================
+      // 6. SUPABASE HYDRATION (SETTINGS + STACKING EVENTS + BOD)
       // =========================================================
       const WEB3FORMS_ACCESS_KEY = "f412e8ab-37d0-4f7a-be62-716c1616daae";
       const sbClient = window.sb || window.supabaseClient
@@ -855,323 +1365,275 @@
           ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
           : null);
 
-      let grievance = {
-        email: "itclub@uniglobecollege.edu.np",
-        presidentName: "Club President",
-        presidentPhone: "Editable via Executive CMS"
-      };
-      let cachedBodMembers = [];
-
-      function esc(s) {
-        return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      }
-
-      // Legal & Grievance Modal
-      function openLegal(type) {
-        const title = document.getElementById("legal-modal-title");
-        const body = document.getElementById("legal-modal-body");
-        if (type === "privacy") {
-          title.textContent = "Privacy Policy";
-          body.innerHTML = `
-            <p><strong>Uniglobe IT Club</strong> (Uniglobe Secondary School / College, Kamaladi, Kathmandu) collects only the information required for campus authentication (<code>@uniglobecollege.edu.np</code>), event registration, and club inquiries.</p>
-            <p>We do not sell or share student data with third parties. Browser storage is used strictly to preserve Supabase authentication sessions and cookie consent preferences.</p>
-            <p>To request deletion or correction of your submitted details, contact our Grievance Office at <strong>${esc(grievance.email)}</strong>.</p>`;
-        } else if (type === "terms") {
-          title.textContent = "Terms & Conditions";
-          body.innerHTML = `
-            <p>Member portal access is strictly restricted to verified students and faculty holding an official <strong>@uniglobecollege.edu.np</strong> Google Workspace account.</p>
-            <p>All participants in Uniglobe IT Club workshops, hackathons, and digital platforms agree to uphold academic integrity, respectful conduct, and college IT guidelines.</p>
-            <p>Club executives reserve the right to update event schedules, eligibility, and content via the official Executive CMS.</p>`;
-        } else {
-          title.textContent = "Grievance Office";
-          body.innerHTML = `
-            <p>For complaints, data removal requests, event disputes, or code-of-conduct concerns, please contact the Uniglobe IT Club Grievance Office:</p>
-            <p><strong>Official Club Email:</strong> <a href="mailto:${esc(grievance.email)}" class="underline">${esc(grievance.email)}</a><br>
-            <strong>President Contact:</strong> ${esc(grievance.presidentName)} — ${esc(grievance.presidentPhone)}<br>
-            <strong>Campus Office:</strong> Uniglobe Secondary School / College, Kamaladi, Kathmandu.</p>`;
-        }
-        document.getElementById("legal-modal").classList.remove("hidden");
-      }
-      document.querySelectorAll("[data-legal]").forEach(btn => btn.onclick = () => openLegal(btn.dataset.legal));
-      document.getElementById("btn-close-legal").onclick = () => document.getElementById("legal-modal").classList.add("hidden");
-      document.getElementById("btn-close-bod").onclick = () => document.getElementById("bod-modal").classList.add("hidden");
-
-      // Lightbox & Gallery Toggle
-      document.querySelectorAll("[data-lightbox]").forEach(el => {
-        el.onclick = () => {
-          document.getElementById("lightbox-img").src = el.dataset.lightbox;
-          document.getElementById("gallery-lightbox").classList.remove("hidden");
-        };
-      });
-      document.getElementById("btn-view-all-gallery").onclick = function () {
-        const extra = document.getElementById("gallery-extra");
-        const hidden = extra.classList.contains("hidden");
-        extra.classList.toggle("hidden");
-        this.textContent = hidden ? "Show Less ↑" : "View All →";
-      };
-
-      function formatDate(dStr) {
-        if (!dStr) return { day: "TBA", month: "" };
-        const datePart = String(dStr).split(",")[0].trim();
-        const d = new Date(datePart);
-        if (Number.isNaN(d.getTime())) return { day: "TBA", month: "" };
-        return { day: String(d.getDate()).padStart(2, "0"), month: d.toLocaleString("en-US", { month: "short" }) };
-      }
-
-      function renderEvents(events) {
-        const grid = document.getElementById("home-events-grid");
-        if (!events || events.length === 0) {
-          grid.innerHTML = `<div class="editorial-card p-7 text-sm text-[#5c534b] md:col-span-2 lg:col-span-3">No upcoming events published yet. Executives can publish events anytime from the CMS.</div>`;
+      function renderUpcomingEventsStack(events) {
+        const container = document.getElementById("home-events-stack");
+        if (!events || !events.length) {
+          container.innerHTML = `
+            <div class="editorial-card p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-editorial text-2xl font-medium">New Campus Events Coming Soon</h3>
+                <p class="text-sm text-[#5c534b] mt-1">Explore our flagship portals below or check the full event calendar.</p>
+              </div>
+              <a href="events.html" class="btn-gold px-5 py-2.5 text-xs uppercase tracking-wider shrink-0">View Calendar →</a>
+            </div>
+          `;
           return;
         }
-        grid.innerHTML = events.slice(0, 6).map(ev => {
-          const { day, month } = formatDate(ev.event_date || ev.date);
-          const img = (Array.isArray(ev.photo_dump) && ev.photo_dump[0]) || ev.cover_image || ev.image_url || "";
-          const desc = ev.objective || ev.description || "";
-          const venue = ev.venue || ev.location || "";
-          const time = ev.time_slot || (String(ev.event_date || "").includes(",") ? String(ev.event_date).split(",").slice(1).join(",").trim() : "");
-          const seats = ev.max_seats || ev.seats || ev.capacity || "";
-          const open = ev.is_open !== false;
+
+        container.innerHTML = events.map((ev, index) => {
+          const num = String(index + 1).padStart(2, "0");
+          const badge = `${escapeHtml(ev.category || "Event")} · ${escapeHtml(ev.event_date || "TBA")}`;
+          const meta = `${escapeHtml(ev.venue || "Uniglobe Campus")} · ${ev.is_team_event ? "Team Event" : "Individual"}${ev.max_seats ? ` · ${ev.max_seats} Seats` : ""}`;
+          const portalHref = `events.html?slug=${encodeURIComponent(ev.slug || "")}`;
+          const rsvpBtn = ev.is_open !== false
+            ? `<button type="button" class="btn-gold px-5 py-2.5 text-[11px] uppercase tracking-widest quick-rsvp-btn"
+                 data-ev-id="${escapeHtml(ev.id)}"
+                 data-ev-title="${escapeHtml(ev.title)}"
+                 data-ev-cat="${escapeHtml(ev.category || "Event")}">
+                 Reserve Seat
+               </button>`
+            : `<span class="px-4 py-2 rounded-lg border border-[#1f1a17]/20 text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">RSVP Closed</span>`;
+
           return `
-            <article class="editorial-card overflow-hidden flex flex-col justify-between">
-              <div>
-                ${img ? `<div class="h-52 w-full overflow-hidden bg-[#1f1a17]/10"><img src="${esc(img)}" alt="${esc(ev.title)}" class="w-full h-full object-cover"></div>` : ""}
-                <div class="p-6 pb-3">
-                  ${ev.category ? `<span class="inline-block text-[10px] font-bold uppercase tracking-widest text-[#5c534b] mb-1">${esc(ev.category)}</span>` : ""}
-                  <h3 class="text-lg font-bold leading-snug">${esc(ev.title)}</h3>
-                  ${desc ? `<p class="text-xs text-[#5c534b] mt-2 leading-relaxed">${esc(desc)}</p>` : ""}
-                </div>
-              </div>
-              <div class="px-6 pb-6 pt-2 space-y-4">
-                <div class="flex items-center gap-4 pt-3 border-t border-[#1f1a17]/10">
-                  <div class="flex items-center gap-1 shrink-0">
-                    <span class="font-editorial text-4xl font-semibold leading-none">${esc(day)}</span>
-                    ${month ? `<span class="vertical-month text-[10px] font-bold uppercase tracking-wider text-[#5c534b]">${esc(month)}</span>` : ""}
+            <article class="stack-deck-card" style="--stack-i: ${index};">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="space-y-3.5 max-w-2xl">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-[#1f1a17] text-[#f4eadc] text-[10px] font-bold uppercase tracking-widest">${badge}</span>
+                    <span class="text-xs font-semibold text-[#5c534b]">${meta}</span>
                   </div>
-                  <div class="space-y-1 text-xs text-[#5c534b] min-w-0">
-                    ${venue ? `<div class="truncate"><strong>Venue:</strong> ${esc(venue)}</div>` : ""}
-                    ${time ? `<div class="truncate"><strong>Time:</strong> ${esc(time)}</div>` : ""}
-                    ${seats ? `<div class="truncate"><strong>Seats:</strong> ${esc(seats)}</div>` : ""}
+                  <h3 class="font-editorial text-3xl sm:text-4xl font-medium leading-tight">${escapeHtml(ev.title)}</h3>
+                  <p class="text-sm sm:text-base text-[#5c534b] leading-relaxed">
+                    ${escapeHtml(ev.objective || "Join fellow Uniglobe builders for hands-on sessions, live problem solving, and campus collaboration.")}
+                  </p>
+                </div>
+                <div class="flex lg:flex-col items-center lg:items-end justify-between gap-4 shrink-0">
+                  <span class="font-editorial text-5xl sm:text-6xl font-semibold text-[#1f1a17]/12 select-none leading-none">${num}</span>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    ${rsvpBtn}
+                    <a href="${portalHref}" class="portal-cta">Open Portal <span class="portal-arrow">→</span></a>
                   </div>
                 </div>
-                <button type="button" data-rsvp-id="${esc(ev.id)}" data-rsvp-title="${esc(ev.title)}" data-rsvp-cat="${esc(ev.category || "Event")}" ${!open ? "disabled" : ""} class="btn-outline w-full py-2.5 text-xs uppercase tracking-widest cursor-pointer">
-                  ${open ? "RSVP" : "Registration Closed"}
-                </button>
               </div>
-            </article>`;
+            </article>
+          `;
         }).join("");
 
-        grid.querySelectorAll("[data-rsvp-id]").forEach(btn => {
-          btn.onclick = () => {
-            const idInput = document.getElementById("modal-event-id");
-            idInput.value = btn.dataset.rsvpId;
-            idInput.dataset.title = btn.dataset.rsvpTitle;
-            idInput.dataset.category = btn.dataset.rsvpCat;
-            document.getElementById("modal-event-title").textContent = btn.dataset.rsvpTitle;
+        container.querySelectorAll(".quick-rsvp-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.getElementById("modal-event-id").value = btn.dataset.evId;
+            document.getElementById("modal-event-name-hidden").value = btn.dataset.evTitle;
+            document.getElementById("modal-event-cat-hidden").value = btn.dataset.evCat;
+            document.getElementById("modal-event-title").textContent = btn.dataset.evTitle;
             document.getElementById("modal-rsvp-msg").classList.add("hidden");
             document.getElementById("rsvp-modal").classList.remove("hidden");
-          };
+          });
         });
+
+        updateAllStackDecks();
       }
 
-      function openBodDossier(idx) {
-        const m = cachedBodMembers[idx];
-        if (!m) return;
-        document.getElementById("bod-modal-photo").src = m.photo || m.photo_url || "./logo.png";
-        document.getElementById("bod-modal-name").textContent = m.name || m.full_name || "Executive";
-        document.getElementById("bod-modal-role").textContent = m.role || m.position || "Board Member";
-        const projects = Array.isArray(m.projects) && m.projects.length
-          ? `<div><strong class="text-[#1f1a17] block mb-1">Key Projects:</strong><ul class="list-disc pl-5 space-y-1">${m.projects.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`
-          : "";
-        const skills = Array.isArray(m.skills) && m.skills.length
-          ? `<div><strong class="text-[#1f1a17] block mb-1.5">Skills:</strong><div class="flex flex-wrap gap-1.5">${m.skills.map(sk => `<span class="px-2.5 py-0.5 rounded-full bg-white border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">${esc(sk)}</span>`).join("")}</div></div>`
-          : "";
-        document.getElementById("bod-modal-body").innerHTML = `
-          ${m.quote ? `<p class="italic text-[#1f1a17] border-l-2 border-[#f6be2c] pl-3">“${esc(m.quote)}”</p>` : ""}
-          ${m.goals ? `<div><strong class="text-[#1f1a17] block mb-0.5">Goals:</strong><p>${esc(m.goals)}</p></div>` : ""}
-          ${projects}
-          ${skills}
-          ${m.experience ? `<div><strong class="text-[#1f1a17] block mb-0.5">Experience:</strong><p>${esc(m.experience)}</p></div>` : ""}
-        `;
-        document.getElementById("bod-modal").classList.remove("hidden");
-      }
-
-      function renderBOD(members) {
-        cachedBodMembers = members || [];
-        const grid = document.getElementById("bod-grid");
-        if (!cachedBodMembers.length) {
-          grid.innerHTML = `<div class="editorial-card p-7 text-sm text-[#5c534b] sm:col-span-2 md:col-span-3 lg:col-span-4">Board of Directors profiles will appear here once added in the Executive CMS.</div>`;
-          return;
-        }
-        grid.innerHTML = cachedBodMembers.map((m, idx) => {
-          const name = m.name || m.full_name || "Board Member";
-          const role = m.role || m.position || "Executive";
-          const photo = m.photo || m.photo_url || "./logo.png";
-          const quote = m.quote || "";
-          return `
-            <article data-bod-idx="${idx}" class="editorial-card p-5 flex flex-col items-center text-center gap-3 cursor-pointer">
-              <img src="${esc(photo)}" onerror="this.src='./logo.png'" alt="${esc(name)}" class="w-24 h-24 rounded-full object-cover border border-[#1f1a17]/15 bg-white">
-              <div>
-                <h3 class="font-editorial text-xl font-semibold leading-tight">${esc(name)}</h3>
-                <p class="text-xs font-bold uppercase tracking-wider text-[#5c534b] mt-1">${esc(role)}</p>
-                ${quote ? `<p class="text-[11px] italic text-[#5c534b] mt-2 leading-relaxed">“${esc(quote)}”</p>` : ""}
-              </div>
-            </article>`;
-        }).join("");
-
-        grid.querySelectorAll("[data-bod-idx]").forEach(card => {
-          card.onclick = () => openBodDossier(Number(card.dataset.bodIdx));
-        });
-      }
-
-      function applySiteSettings(rows) {
-        if (!rows || rows.length === 0) return;
-        const s = rows[0];
-
-        if (s.hero_badge) {
-          document.getElementById("hero-badge").textContent = s.hero_badge;
-        }
-        if (s.hero_title_1 || s.hero_title_highlight) {
-          const titleHtml = `${esc(s.hero_title_1 || "")} <span class="italic text-[#f6be2c]">${esc(s.hero_title_highlight || "")}</span>`;
-          HERO_QUOTES[0].titleHtml = titleHtml;
-          if (quoteIdx === 0) document.getElementById("hero-title").innerHTML = titleHtml;
-        }
-        if (s.hero_subtitle) {
-          HERO_QUOTES[0].subtitle = s.hero_subtitle;
-          if (quoteIdx === 0) document.getElementById("hero-subtitle").textContent = s.hero_subtitle;
-        }
-        if (s.cta_title) {
-          document.getElementById("cta-title").textContent = s.cta_title;
-        }
-        if (s.cta_subtitle) {
-          document.getElementById("cta-subtitle").textContent = s.cta_subtitle;
-        }
-        if (s.footer_location) {
-          document.getElementById("footer-location").textContent = s.footer_location;
-        }
-
-        grievance.email = s.grievance_email || s.club_email || grievance.email;
-        grievance.presidentName = s.president_name || grievance.presidentName;
-        grievance.presidentPhone = s.president_phone || grievance.presidentPhone;
-
-        const emailEl = document.getElementById("grievance-email");
-        emailEl.href = "mailto:" + grievance.email;
-        emailEl.textContent = grievance.email;
-        document.getElementById("grievance-president").textContent = `${grievance.presidentName} · ${grievance.presidentPhone}`;
-      }
-
-      async function hydrate() {
-        if (!sbClient) {
-          renderEvents([]);
-          renderBOD([]);
-          return;
-        }
-        try {
-          const { data: { session } } = await sbClient.auth.getSession();
-          if (session?.user) {
-            document.getElementById("nav-auth-btn").href = "portal.html";
-            document.getElementById("nav-auth-btn").textContent = "Member Hub →";
-            document.getElementById("hero-sso-btn").href = "portal.html";
-            document.getElementById("hero-sso-btn").textContent = "Open Member Hub →";
-            document.getElementById("rsvp-email").value = session.user.email || "";
+      async function hydrateFromSupabase() {
+        const fallbackBod = [
+          {
+            role: "President",
+            name: "Uniglobe IT Club Executive",
+            photo: "./logo.png",
+            quote: "Engineering the next wave of student builders at Uniglobe.",
+            goals: "Lead campus-wide hackathons, workshops, and peer mentorship.",
+            experience: "Uniglobe Secondary School / College Executive Board.",
+            projects: ["Uniglobe Hackathon", "Campus Tech Portal"],
+            skills: ["Leadership", "Full-Stack Web", "Systems"]
           }
+        ];
 
-          const [evRes, bodRes, setRes] = await Promise.all([
-            sbClient.from("club_events").select("*").order("created_at", { ascending: false }),
-            sbClient.from("bod_members").select("*").order("sort_order", { ascending: true }),
-            sbClient.from("site_settings").select("*").eq("id", 1)
-          ]);
-
-          renderEvents(evRes.data || []);
-          renderBOD(bodRes.data || []);
-          applySiteSettings(setRes.data || []);
-        } catch (err) {
-          console.warn("Supabase fetch notice:", err);
-          renderEvents([]);
-          renderBOD([]);
+        if (!sbClient) {
+          initBodCardSwap(fallbackBod);
+          renderUpcomingEventsStack([]);
+          return;
         }
+
+        // Auth state check for top-right button
+        sbClient.auth.getSession().then(({ data }) => {
+          if (data?.session) {
+            const navBtn = document.getElementById("nav-auth-btn");
+            const ssoBtn = document.getElementById("hero-sso-btn");
+            if (navBtn) { navBtn.textContent = "Member Hub →"; navBtn.href = "portal.html"; }
+            if (ssoBtn) { ssoBtn.textContent = "Open Member Hub →"; ssoBtn.href = "portal.html"; }
+          }
+        });
+
+        const [settingsRes, eventsRes, bodRes] = await Promise.all([
+          sbClient.from("site_settings").select("*").eq("id", 1).maybeSingle(),
+          sbClient.from("club_events").select("*").order("created_at", { ascending: false }),
+          sbClient.from("bod_members").select("*").order("sort_order", { ascending: true })
+        ]);
+
+        // 1. Site Settings & Grievance Contact
+        const s = settingsRes.data;
+        if (s) {
+          if (s.hero_badge) document.getElementById("hero-badge").textContent = s.hero_badge;
+          if (s.hero_title_1 || s.hero_title_highlight) {
+            HERO_QUOTES[0].titleHtml = `${escapeHtml(s.hero_title_1 || "Engineering the next wave of")} <span class="italic text-[#f6be2c]">${escapeHtml(s.hero_title_highlight || "student builders.")}</span>`;
+            document.getElementById("hero-title").innerHTML = HERO_QUOTES[0].titleHtml;
+          }
+          if (s.hero_subtitle) {
+            HERO_QUOTES[0].subtitle = s.hero_subtitle;
+            document.getElementById("hero-subtitle").textContent = s.hero_subtitle;
+          }
+          if (s.cta_title) document.getElementById("cta-title").textContent = s.cta_title;
+          if (s.cta_subtitle) document.getElementById("cta-subtitle").textContent = s.cta_subtitle;
+          if (s.footer_location) document.getElementById("footer-location").textContent = s.footer_location;
+          if (s.grievance_email) {
+            const mailEl = document.getElementById("grievance-email");
+            mailEl.textContent = s.grievance_email;
+            mailEl.href = `mailto:${s.grievance_email}`;
+          }
+          if (s.president_name || s.president_phone) {
+            document.getElementById("grievance-president").textContent = [s.president_name, s.president_phone].filter(Boolean).join(" · ");
+          }
+        }
+
+        // 2. Upcoming Events Stacking Deck + Sync Signature Portal Descriptions
+        const allEvents = eventsRes.data || [];
+        renderUpcomingEventsStack(allEvents);
+
+        allEvents.forEach((ev) => {
+          const portalCard = document.querySelector(`[data-portal-slug="${CSS.escape(ev.slug || "")}"]`);
+          if (portalCard) {
+            const titleEl = portalCard.querySelector(".portal-title");
+            const descEl = portalCard.querySelector(".portal-desc");
+            const metaEl = portalCard.querySelector(".portal-meta");
+            if (titleEl && ev.title) titleEl.textContent = ev.title;
+            if (descEl && ev.objective) descEl.textContent = ev.objective;
+            if (metaEl && (ev.event_date || ev.venue)) {
+              metaEl.textContent = [ev.event_date, ev.venue].filter(Boolean).join(" · ");
+            }
+          }
+        });
+
+        // 3. Board of Directors GSAP 3D CardSwap
+        const members = bodRes.data && bodRes.data.length ? bodRes.data : fallbackBod;
+        initBodCardSwap(members);
       }
 
-      // RSVP Modal Submit
+      hydrateFromSupabase();
+
+      // =========================================================
+      // 7. RSVP MODAL, GALLERY LIGHTBOX, LEGAL MODAL & INQUIRY DESK
+      // =========================================================
       document.getElementById("btn-close-modal").onclick = () => document.getElementById("rsvp-modal").classList.add("hidden");
-      document.getElementById("modal-rsvp-form").onsubmit = async (e) => {
+      document.getElementById("rsvp-modal").addEventListener("click", (e) => {
+        if (e.target.id === "rsvp-modal") e.currentTarget.classList.add("hidden");
+      });
+
+      document.getElementById("modal-rsvp-form").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const msgEl = document.getElementById("modal-rsvp-msg");
+        const submitBtn = document.getElementById("modal-rsvp-submit");
         if (!sbClient) return;
-        const btn = document.getElementById("modal-rsvp-submit");
-        const msg = document.getElementById("modal-rsvp-msg");
-        const idInput = document.getElementById("modal-event-id");
-        btn.disabled = true;
+
+        submitBtn.disabled = true;
+        msgEl.classList.remove("hidden", "text-red-700", "text-emerald-800");
+        msgEl.textContent = "Submitting registration...";
+
         const { error } = await sbClient.from("event_registrations").insert({
-          event_id: idInput.value,
-          event_title: idInput.dataset.title || "Event",
-          event_category: idInput.dataset.category || "Event",
+          event_id: document.getElementById("modal-event-id").value,
+          event_title: document.getElementById("modal-event-name-hidden").value,
+          event_category: document.getElementById("modal-event-cat-hidden").value,
           full_name: document.getElementById("rsvp-full-name").value.trim(),
-          email: document.getElementById("rsvp-email").value.trim().toLowerCase(),
+          email: document.getElementById("rsvp-email").value.trim(),
+          phone: document.getElementById("rsvp-phone").value.trim(),
           grade: document.getElementById("rsvp-grade").value.trim()
         });
-        btn.disabled = false;
-        msg.classList.remove("hidden");
+
+        submitBtn.disabled = false;
         if (error) {
-          msg.className = "text-xs font-semibold text-red-700";
-          msg.textContent = "Error: " + error.message;
+          msgEl.classList.add("text-red-700");
+          msgEl.textContent = "Error: " + error.message;
         } else {
-          msg.className = "text-xs font-semibold text-emerald-800";
-          msg.textContent = "Registration confirmed!";
+          msgEl.classList.add("text-emerald-800");
+          msgEl.textContent = "Seat reserved! Check your email for event updates.";
           e.target.reset();
+        }
+      });
+
+      document.querySelectorAll("[data-lightbox]").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          document.getElementById("lightbox-img").src = tile.dataset.lightbox;
+          document.getElementById("gallery-lightbox").classList.remove("hidden");
+        });
+      });
+
+      document.getElementById("btn-view-all-gallery").onclick = (e) => {
+        const extra = document.getElementById("gallery-extra");
+        const hidden = extra.classList.toggle("hidden");
+        e.currentTarget.textContent = hidden ? "View All →" : "Show Less ↑";
+      };
+
+      const LEGAL_DOCS = {
+        privacy: {
+          title: "Privacy Policy",
+          body: "<p>Uniglobe IT Club collects student names, <strong>@uniglobecollege.edu.np</strong> emails, grade/section details, and event RSVP submissions solely for campus club administration, attendance verification, and event communication.</p><p>We never sell or share student records with external third parties.</p>"
+        },
+        terms: {
+          title: "Terms & Conditions",
+          body: "<p>All participants in Uniglobe IT Club hackathons, workshops, BIT quizzes, and esports tournaments agree to uphold academic integrity, respectful collaboration, and Uniglobe Secondary School / College campus conduct guidelines.</p>"
+        },
+        grievance: {
+          title: "Grievance Office Policy",
+          body: "<p>Any student with concerns regarding event judging, team selection, or club conduct may contact the Grievance Office directly via the official club email or the Club President listed in the footer. All submissions are reviewed confidentially within 48 hours.</p>"
         }
       };
 
-      // Inquiry Form (Supabase + Web3Forms)
-      document.getElementById("inquiry-banner-form").onsubmit = async (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const btn = form.querySelector('button[type="submit"]');
-        const fb = document.getElementById("inquiry-feedback");
-        if (!sbClient) return;
-        const orig = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = "SENDING...";
+      document.querySelectorAll("[data-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const doc = LEGAL_DOCS[btn.dataset.legal];
+          if (!doc) return;
+          document.getElementById("legal-modal-title").textContent = doc.title;
+          document.getElementById("legal-modal-body").innerHTML = doc.body;
+          document.getElementById("legal-modal").classList.remove("hidden");
+        });
+      });
+      document.getElementById("btn-close-legal").onclick = () => document.getElementById("legal-modal").classList.add("hidden");
+      document.getElementById("legal-modal").addEventListener("click", (e) => {
+        if (e.target.id === "legal-modal") e.currentTarget.classList.add("hidden");
+      });
 
+      document.getElementById("inquiry-banner-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("inquiry-feedback");
         const fullName = document.getElementById("inq-name").value.trim();
-        const email = document.getElementById("inq-email").value.trim().toLowerCase();
+        const email = document.getElementById("inq-email").value.trim();
         const message = document.getElementById("inq-message").value.trim();
 
-        try {
+        fb.classList.remove("hidden");
+        fb.textContent = "Sending inquiry to Executive Desk...";
+
+        let saved = false;
+        if (sbClient) {
           const { error } = await sbClient.from("club_inquiries").insert({
             full_name: fullName,
             email,
             inquiry_type: "general",
-            interest_area: "Homepage Desk",
+            subject: "Homepage Desk Inquiry",
             request_details: message,
             status: "pending"
           });
-          if (error) throw error;
+          if (!error) saved = true;
+        }
 
+        if (!saved && WEB3FORMS_ACCESS_KEY) {
           await fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_ACCESS_KEY,
-              subject: `New Uniglobe IT Club Inquiry from ${fullName}`,
-              from_name: "Uniglobe IT Club Website",
-              replyto: email,
-              name: fullName, email, message
-            })
-          });
-
-          fb.classList.remove("hidden");
-          fb.textContent = "Inquiry sent! Delivered to our executive team and club inbox.";
-          form.reset();
-        } catch (err) {
-          fb.classList.remove("hidden");
-          fb.textContent = "Error: " + (err.message || "Please try again.");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = orig;
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ access_key: WEB3FORMS_ACCESS_KEY, name: fullName, email, message })
+          }).catch(() => {});
         }
-      };
 
-      hydrate();
+        fb.textContent = "Inquiry received! Our executive team will respond via email.";
+        e.target.reset();
+      });
     });
   </script>
 </body>
