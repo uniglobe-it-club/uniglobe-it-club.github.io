@@ -461,10 +461,187 @@
 
   </main>
 
-  <!-- 3. FOOTER AT THE BOTTOM -->
-  <footer class="border-t border-[#1f1a17]/15 bg-[#faf4eb] py-8 text-center text-xs text-[#5c534b]">
-    Uniglobe IT Club · Kamaladi, Kathmandu
+ <!-- 3. EDITORIAL FOOTER AT THE BOTTOM -->
+  <footer class="border-t border-[#1f1a17]/16 bg-[#faf4eb] text-[#1f1a17]">
+    <div class="mx-auto max-w-6xl px-5 py-12 sm:px-6">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 pb-10 border-b border-[#1f1a17]/12">
+
+        <!-- Brand & Venue -->
+        <div class="space-y-3 lg:col-span-2">
+          <a href="/" class="inline-flex items-center gap-3 text-[#1f1a17] no-underline">
+            <img src="/logo.png" onerror="this.src='../logo.png'" alt="Uniglobe IT Club" class="h-9 w-9 rounded-full border border-[#1f1a17]/15 bg-white p-1 object-contain" />
+            <span class="font-editorial text-xl font-semibold tracking-tight">Uniglobe IT Club</span>
+          </a>
+          <p class="text-xs sm:text-sm text-[#5c534b] max-w-md leading-relaxed">
+            Official student technology and innovation community of Uniglobe Secondary School / College. Hosting <strong class="text-[#1f1a17]">Uniglobe Hackathon 3.0 (2027)</strong> at <strong class="text-[#1f1a17]">Uniglobe Seminar Hall</strong>.
+          </p>
+          <p class="text-xs font-semibold text-[#5c534b]">
+            Kamaladi, Kathmandu, Nepal
+          </p>
+        </div>
+
+        <!-- Hackathon Quick Links -->
+        <div class="space-y-2.5">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#1f1a17]">Hackathon 3.0</div>
+          <ul class="space-y-2 text-xs text-[#5c534b] list-none p-0 m-0">
+            <li><a href="#journey-section" class="hover:text-[#1f1a17] no-underline transition">Sprint Flow (Day 00–02)</a></li>
+            <li><a href="#rules-checkpoint" class="hover:text-[#1f1a17] no-underline transition">Rules &amp; Regulations</a></li>
+            <li><a href="#previous-winners" class="hover:text-[#1f1a17] no-underline transition">Previous Winners (ERROR-404)</a></li>
+            <li><a href="/events.html" class="hover:text-[#1f1a17] no-underline transition">All Club Events</a></li>
+            <li><a href="/dashboard.html" class="hover:text-[#1f1a17] no-underline transition">Member Hub</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Policies -->
+        <div class="space-y-2.5">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#1f1a17]">Policies &amp; Support</div>
+          <ul class="space-y-2 text-xs text-[#5c534b] list-none p-0 m-0">
+            <li>
+              <button type="button" data-open-legal="terms-modal" class="hover:text-[#1f1a17] underline-offset-4 hover:underline cursor-pointer bg-transparent border-0 p-0 text-left text-xs text-[#5c534b]">
+                Terms &amp; Conditions
+              </button>
+            </li>
+            <li>
+              <button type="button" data-open-legal="privacy-modal" class="hover:text-[#1f1a17] underline-offset-4 hover:underline cursor-pointer bg-transparent border-0 p-0 text-left text-xs text-[#5c534b]">
+                Privacy Policy
+              </button>
+            </li>
+            <li>
+              <a href="mailto:itclub@uniglobe.edu.np" class="hover:text-[#1f1a17] no-underline transition">
+                Contact Organizing Desk
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5c534b]">
+        <p class="m-0">© 2027 Uniglobe IT Club · Kamaladi, Kathmandu. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <button type="button" data-open-legal="terms-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-xs text-[#5c534b]">Terms</button>
+          <span>·</span>
+          <button type="button" data-open-legal="privacy-modal" class="hover:text-[#1f1a17] cursor-pointer bg-transparent border-0 p-0 text-xs text-[#5c534b]">Privacy</button>
+        </div>
+      </div>
+    </div>
   </footer>
+
+  <!-- TERMS & CONDITIONS MODAL -->
+  <div id="terms-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div class="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 shadow-2xl sm:p-8 text-[#1f1a17]">
+      <div class="mb-5 flex items-center justify-between gap-4 border-b border-[#1f1a17]/12 pb-4">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5c534b]">Uniglobe IT Club · Event Governance</p>
+          <h2 id="terms-modal-title" class="font-editorial mt-1 text-2xl font-medium text-[#1f1a17]">Terms &amp; Conditions</h2>
+        </div>
+        <button type="button" data-close-legal="terms-modal" class="rounded-lg border border-[#1f1a17]/20 px-3 py-1.5 text-xs font-bold text-[#1f1a17] hover:bg-[#1f1a17] hover:text-[#f4eadc] transition cursor-pointer" aria-label="Close Terms and Conditions">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm text-[#5c534b] leading-relaxed">
+        <div>
+          <h3 class="font-editorial text-base font-semibold text-[#1f1a17]">1. Eligibility &amp; Squad Formation</h3>
+          <p class="mt-1">Participation in Uniglobe Hackathon 3.0 (2027) is exclusively open to enrolled students of Uniglobe Secondary School / College. Each team must consist of 2 to 4 students from any grade, section, or faculty. Total capacity is capped at approximately 30–35 teams on a first-verified, first-served basis.</p>
+        </div>
+
+        <div>
+          <h3 class="font-editorial text-base font-semibold text-[#1f1a17]">2. Registration Fee &amp; Payment Verification</h3>
+          <p class="mt-1">The registration fee is <strong class="text-[#1f1a17]">NPR 1,500 per team</strong>. A team's slot at Uniglobe Seminar Hall is confirmed only after the organizing committee verifies the submitted Transaction ID and payment receipt. Registration fees are non-refundable once a team's slot is confirmed, unless the event is canceled by the organizers.</p>
+        </div>
+
+        <div>
+          <h3 class="font-editorial text-base font-semibold text-[#1f1a17]">3. Build Window, Originality &amp; Submission</h3>
+          <p class="mt-1">All core code, UI assets, and prototypes must be built during the official Day 1 building window (~10 hours) at Uniglobe Seminar Hall. Public open-source libraries, frameworks, and AI APIs are permitted if properly disclosed. Teams must submit their final build before leaving the venue on Day 1.</p>
+        </div>
+
+        <div>
+          <h3 class="font-editorial text-base font-semibold text-[#1f1a17]">4. Jury Pitch &amp; Code of Conduct</h3>
+          <p class="mt-1">On Day 2, each team receives a strict 10-minute pitch slot (8 minutes presentation + 2 minutes Q&amp;A). All decisions by the judging panel and Uniglobe IT Club organizing committee are final. Plagiarism, pre-built projects, or misconduct will result in immediate disqualification.</p>
+        </div>
+
+        <div>
+          <h3 class="font-editorial text-base font-semibold text-[#1f1a17]">5. Intellectual Property &amp; Media</h3>
+          <p class="mt-1">Teams retain full ownership of the code and projects they create. By participating, team members grant Uniglobe IT Club permission to photograph, record, and showcase event moments, team names, and project demos on official club channels.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end border-t border-[#1f1a17]/12 pt-4">
+        <button type="button" data-close-legal="terms-modal" class="btn-gold px-5 py-2 text-xs uppercase tracking-wider">I Understand</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY POLICY MODAL -->
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 shadow-2xl sm:p-8 text-[#1f1a17]">
+      <div class="mb-5 flex items-center justify-between gap-4 border-b border-[#1f1a17]/12 pb-4">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5c534b]">Uniglobe IT Club · Data Protection</p>
+          <h2 id="privacy-modal-title" class="font-editorial mt-1 text-2xl font-medium text-[#1f1a17]">Privacy Policy</h2>
+        </div>
+        <button type="button" data-close-legal="privacy-modal" class="rounded-lg border border-[#1f1a17]/20 px-3 py-1.5 text-xs font-bold text-[#1f1a17] hover:bg-[#1f1a17] hover:text-[#f4eadc] transition cursor-pointer" aria-label="Close Privacy Policy">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm text-[#5c534b] leading-relaxed">
+        <div>
+          <h3 class="font-editorial text-base font-semibold text-[#1f1a17]">1. Information We Collect</h3>
+          <p class="mt-1">When you register a team for Uniglobe Hackathon 3.0, we collect your team name, full names of team members (2–4 students), Uniglobe college email address, phone number, grade, section, faculty/stream, and payment verification details (payment method, Transaction ID, and uploaded receipt screenshot).</p>
+        </div>
+
+        <div>
+          <h3 class="font-editorial text-base font-semibold text-[#1f1a17]">2. How We Use Your Data</h3>
+          <p class="mt-1">Your information is used strictly to verify student eligibility, confirm NPR 1,500 team fee payments, allocate seating at Uniglobe Seminar Hall, issue event updates/certificates, and publish official winner announcements.</p>
+        </div>
+
+        <div>
+          <h3 class="font-editorial text-base font-semibold text-[#1f1a17]">3. Storage &amp; Access Control</h3>
+          <p class="mt-1">Registration records and payment receipt images are stored securely in our Supabase database and storage buckets with Row Level Security (RLS) enabled. Access is restricted to authorized Uniglobe IT Club executive organizers and faculty coordinators. We never sell or share student data with third-party advertisers.</p>
+        </div>
+
+        <div>
+          <h3 class="font-editorial text-base font-semibold text-[#1f1a17]">4. Updates &amp; Deletion Requests</h3>
+          <p class="mt-1">If you need to update a teammate's details or request removal of your registration records after the event concludes, contact the Uniglobe IT Club organizing committee or visit the Member Hub.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end border-t border-[#1f1a17]/12 pt-4">
+        <button type="button" data-close-legal="privacy-modal" class="btn-gold px-5 py-2 text-xs uppercase tracking-wider">Close Policy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGAL MODAL CONTROLLER SCRIPT -->
+  <script>
+    (function () {
+      document.querySelectorAll("[data-open-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const modal = document.getElementById(btn.getAttribute("data-open-legal"));
+          modal?.classList.remove("hidden");
+        });
+      });
+
+      document.querySelectorAll("[data-close-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const modal = document.getElementById(btn.getAttribute("data-close-legal"));
+          modal?.classList.add("hidden");
+        });
+      });
+
+      ["terms-modal", "privacy-modal"].forEach((id) => {
+        const modal = document.getElementById(id);
+        modal?.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.add("hidden");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.getElementById("terms-modal")?.classList.add("hidden");
+          document.getElementById("privacy-modal")?.classList.add("hidden");
+        }
+      });
+    })();
+  </script>
 
   <!-- EVENT REGISTRATION MODAL: TEAM ROSTER + NPR 1,500 QR PAYMENT -->
   <div id="event-registration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="registration-title">
