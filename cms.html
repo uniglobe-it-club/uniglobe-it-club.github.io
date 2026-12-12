@@ -1,95 +1,224 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Website CMS — Uniglobe IT Club</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Executive CMS — Uniglobe IT Club</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./logo.png" />
+  <link rel="shortcut icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { font-family: 'Inter', -apple-system, sans-serif; background: #050507; color: #f5f5f7; }
-    .glass { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(20px); }
-    .field { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 0.75rem; padding: 0.65rem 0.85rem; font-size: 0.8125rem; color: #fff; outline: none; }
-    .field:focus { border-color: #76b900; }
-    .tab-button[aria-selected="true"] { background: rgba(118,185,0,0.16); border-color: rgba(118,185,0,0.4); color: #76b900; }
+    :root {
+      --bg-cream: #f4eadc;
+      --card-cream: #faf4eb;
+      --ink-espresso: #1f1a17;
+      --ink-muted: #5c534b;
+      --gold-cta: #f6be2c;
+      --gold-hover: #e5ad1b;
+      --border-hairline: rgba(31, 26, 23, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-cream);
+      color: var(--ink-espresso);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; }
+
+    /* NATIVE TOP NAVBAR */
+    .top-header { position: sticky; top: 12px; z-index: 50; padding: 0 1.5rem; }
+    .top-navbar {
+      max-width: 80rem; margin: 0 auto;
+      background: rgba(250, 244, 235, 0.96); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline); border-radius: 16px;
+      padding: 0.65rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      box-shadow: 0 4px 16px -6px rgba(31, 26, 23, 0.1);
+    }
+    .top-brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ink-espresso); }
+    .top-brand img { width: 36px; height: 36px; border-radius: 9999px; object-fit: contain; border: 1px solid var(--border-hairline); background: #fff; padding: 2px; }
+
+    .editorial-card { background: var(--card-cream); border: 1px solid var(--border-hairline); border-radius: 20px; }
+    .editorial-subcard { background: rgba(255, 255, 255, 0.65); border: 1px solid var(--border-hairline); border-radius: 16px; }
+    .field {
+      width: 100%; background: #ffffff; border: 1px solid var(--border-hairline);
+      border-radius: 10px; padding: 0.62rem 0.85rem; font-size: 0.8125rem;
+      color: var(--ink-espresso); outline: none; transition: border-color 0.15s ease;
+    }
+    .field:focus { border-color: var(--ink-espresso); }
+
+    .btn-gold {
+      background: var(--gold-cta); color: var(--ink-espresso); font-weight: 700;
+      border-radius: 10px; transition: background-color 0.18s ease, transform 0.15s ease;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .btn-gold:hover:not(:disabled) { background: var(--gold-hover); transform: translateY(-1px); }
+    .btn-outline {
+      border: 1px solid var(--ink-espresso); color: var(--ink-espresso); background: transparent;
+      border-radius: 10px; font-weight: 600; transition: all 0.18s ease;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--ink-espresso); color: var(--bg-cream); }
+
+    .tab-bar {
+      display: flex; flex-wrap: wrap; gap: 0.35rem;
+      background: var(--card-cream); padding: 0.35rem; border-radius: 14px;
+      border: 1px solid var(--border-hairline);
+    }
+    .tab-button {
+      padding: 0.55rem 0.95rem; border-radius: 10px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted);
+      background: transparent; border: none; cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-button[aria-selected="true"] { background: var(--ink-espresso); color: var(--bg-cream); }
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="min-h-screen p-5 sm:p-10">
-  <div class="max-w-5xl mx-auto">
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+<body class="pb-16">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-header">
+    <nav class="top-navbar">
+      <a href="index.html" class="top-brand">
+        <img src="./logo.png" alt="Uniglobe IT Club" />
+        <div>
+          <span class="font-editorial text-lg sm:text-xl font-semibold tracking-tight block leading-none">Uniglobe IT Club</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Executive CMS</span>
+        </div>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span id="user-badge" class="hidden sm:inline text-xs font-medium text-[#5c534b]">Checking session...</span>
+        <a href="portal.html" class="btn-outline px-3.5 py-2 text-[11px] uppercase tracking-wider">← Member Hub</a>
+        <a href="index.html" target="_blank" class="btn-gold px-3.5 py-2 text-[11px] uppercase tracking-wider">View Live Site ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-[#1f1a17] text-[#f4eadc] border border-[#f6be2c]/40 font-semibold text-xs shadow-2xl"></div>
+
+  <main class="max-w-7xl mx-auto px-6 pt-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#1f1a17]/15">
       <div>
-        <p class="text-[11px] font-semibold uppercase tracking-widest text-[#76b900]">No-Code Live Editor</p>
-        <h1 class="text-2xl font-semibold text-white mt-1">Uniglobe IT Club — Portal CMS</h1>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">No-Code Live Editor · Kamaladi, Kathmandu</p>
+        <h1 class="font-editorial text-3xl sm:text-4xl font-medium mt-1">Uniglobe IT Club — Portal CMS</h1>
       </div>
-      <div class="flex items-center gap-3">
-        <span id="user-badge" class="text-xs text-zinc-400">Checking session...</span>
-        <a href="index.html" target="_blank" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs font-medium text-white">View Live Site ↗</a>
-      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="CMS sections">
+        <button class="tab-button" type="button" role="tab" aria-selected="true" data-tab="homepage">Homepage &amp; Tracks</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="grievance">Grievance Office</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="bod">BOD &amp; Dossiers</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="events">Events &amp; Workshops</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="registrations">Registrations</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="inquiries">Inquiries &amp; Volunteers</button>
+      </nav>
     </div>
 
-    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-[#76b900] text-black font-semibold text-xs shadow-2xl"></div>
-
-    <nav class="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="CMS sections">
-      <button class="tab-button rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition" type="button" role="tab" aria-selected="true" data-tab="homepage">Homepage</button>
-      <button class="tab-button rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition" type="button" role="tab" aria-selected="false" data-tab="bod">BOD</button>
-      <button class="tab-button rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition" type="button" role="tab" aria-selected="false" data-tab="events">Events &amp; Workshops</button>
-      <button class="tab-button rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition" type="button" role="tab" aria-selected="false" data-tab="registrations">Registrations</button>
-      <button class="tab-button rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition" type="button" role="tab" aria-selected="false" data-tab="inquiries">Volunteers &amp; Expert Help</button>
-    </nav>
-
-    <!-- SECTION 1: HERO, TRACKS & CONTACT TEXT -->
-    <section id="tab-homepage" class="cms-panel glass rounded-3xl p-6 sm:p-8 mt-6">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="text-lg font-semibold text-white">1. Homepage Text &amp; Core Tracks</h2>
-        <button id="save-settings-btn" type="button" class="px-5 py-2 rounded-full bg-white hover:bg-zinc-200 text-black font-semibold text-xs cursor-pointer">
-          Save Homepage Changes
+    <!-- ========================================================= -->
+    <!-- SECTION 1: HERO, TRACKS & CONTACT TEXT                    -->
+    <!-- ========================================================= -->
+    <section id="tab-homepage" class="cms-panel editorial-card p-6 sm:p-8 mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+          <h2 class="font-editorial text-2xl font-medium">1. Homepage Text &amp; Core Tracks</h2>
+          <p class="text-xs text-[#5c534b] mt-0.5">Edits row <code>id = 1</code> in <code>site_settings</code>.</p>
+        </div>
+        <button id="save-settings-btn" type="button" class="btn-gold px-5 py-2.5 text-xs uppercase tracking-wider">
+          Save Homepage Changes →
         </button>
       </div>
 
       <div class="grid sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-[11px] text-zinc-400 mb-1">Campus Badge</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Campus Badge</label>
           <input id="hero_badge" class="field" />
         </div>
         <div>
-          <label class="block text-[11px] text-zinc-400 mb-1">Footer Location</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Footer Location</label>
           <input id="footer_location" class="field" />
         </div>
         <div>
-          <label class="block text-[11px] text-zinc-400 mb-1">Hero Headline (Line 1)</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Hero Headline (Line 1)</label>
           <input id="hero_title_1" class="field" />
         </div>
         <div>
-          <label class="block text-[11px] text-zinc-400 mb-1">Hero Headline (Gradient Highlight)</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Hero Headline (Highlight)</label>
           <input id="hero_title_highlight" class="field" />
         </div>
         <div class="sm:col-span-2">
-          <label class="block text-[11px] text-zinc-400 mb-1">Hero Subtitle</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Hero Subtitle</label>
           <textarea id="hero_subtitle" rows="2" class="field"></textarea>
         </div>
         <div>
-          <label class="block text-[11px] text-zinc-400 mb-1">Bottom CTA Title</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Bottom CTA Title</label>
           <input id="cta_title" class="field" />
         </div>
         <div>
-          <label class="block text-[11px] text-zinc-400 mb-1">Bottom CTA Subtitle</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Bottom CTA Subtitle</label>
           <input id="cta_subtitle" class="field" />
         </div>
       </div>
 
-      <h3 class="text-xs font-semibold uppercase tracking-wider text-[#76b900] mt-6 mb-3">Core Division Cards</h3>
+      <h3 class="text-xs font-bold uppercase tracking-widest text-[#5c534b] mt-7 mb-3">Core Division Cards</h3>
       <div id="tracks-editor" class="grid md:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- SECTION 2: BOARD OF DIRECTORS + PHOTO UPLOAD -->
-    <section id="tab-bod" class="cms-panel hidden glass rounded-3xl p-6 sm:p-8 mt-6">
-      <div class="flex items-center justify-between mb-6">
+    <!-- ========================================================= -->
+    <!-- SECTION 2: GRIEVANCE OFFICE CONTACT (site_settings id=1)  -->
+    <!-- ========================================================= -->
+    <section id="tab-grievance" class="cms-panel hidden editorial-card p-6 sm:p-8 mt-6 max-w-3xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h2 class="text-lg font-semibold text-white">2. Board of Directors &amp; Dossiers</h2>
-          <p class="text-xs text-zinc-400 mt-0.5">Upload portraits directly, edit quotes, projects (one per line), goals, skills (comma-separated), and experience.</p>
+          <h2 class="font-editorial text-2xl font-medium">2. Grievance Office Contact</h2>
+          <p class="text-xs text-[#5c534b] mt-0.5">Displayed live in the homepage footer and Grievance Policy modal.</p>
         </div>
-        <button id="add-bod-btn" type="button" class="px-4 py-2 rounded-full bg-[#76b900] text-black font-semibold text-xs cursor-pointer">
+        <button id="save-grievance-btn" type="button" class="btn-gold px-5 py-2.5 text-xs uppercase tracking-wider">
+          Save Grievance Contact →
+        </button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Official Club / Grievance Email</label>
+          <input id="grievance_email" type="email" class="field" placeholder="itclub@uniglobecollege.edu.np" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Club President Name</label>
+          <input id="president_name" class="field" placeholder="e.g., President Full Name" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Club President Phone Number</label>
+          <input id="president_phone" type="tel" class="field" placeholder="e.g., +977 98XXXXXXXX" />
+        </div>
+      </div>
+
+      <div id="grievance-sql-hint" class="hidden mt-5 rounded-xl border border-[#1f1a17]/15 bg-white/75 p-4 text-xs text-[#5c534b] space-y-2">
+        <p class="font-semibold text-[#1f1a17]">One-time Supabase column setup needed:</p>
+        <p>Run this SQL once in your Supabase SQL Editor to add the Grievance Office columns to <code>site_settings</code>:</p>
+        <pre class="overflow-x-auto rounded-lg bg-[#1f1a17] text-[#f4eadc] p-3 text-[11px]">ALTER TABLE site_settings
+  ADD COLUMN IF NOT EXISTS grievance_email text,
+  ADD COLUMN IF NOT EXISTS president_name text,
+  ADD COLUMN IF NOT EXISTS president_phone text;</pre>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: BOARD OF DIRECTORS + PORTRAIT UPLOAD           -->
+    <!-- ========================================================= -->
+    <section id="tab-bod" class="cms-panel hidden editorial-card p-6 sm:p-8 mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+          <h2 class="font-editorial text-2xl font-medium">3. Board of Directors &amp; Dossiers</h2>
+          <p class="text-xs text-[#5c534b] mt-0.5">Upload portraits to <code>site-assets</code>, edit quotes, projects (one per line), goals, skills (comma-separated), and experience.</p>
+        </div>
+        <button id="add-bod-btn" type="button" class="btn-gold px-4 py-2.5 text-xs uppercase tracking-wider">
           + Add Executive
         </button>
       </div>
@@ -97,111 +226,136 @@
       <div id="bod-editor-list" class="space-y-6"></div>
     </section>
 
-    <section id="tab-events" class="cms-panel hidden glass rounded-3xl p-6 sm:p-8 mt-6">
+    <!-- ========================================================= -->
+    <!-- SECTION 4: EVENTS & WORKSHOPS                             -->
+    <!-- ========================================================= -->
+    <section id="tab-events" class="cms-panel hidden editorial-card p-6 sm:p-8 mt-6">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <h2 class="text-lg font-semibold text-white">Events &amp; Workshops</h2>
-          <p class="mt-1 text-xs text-zinc-400">Manage event pages, registration status, broadcasts, and photo galleries.</p>
+          <h2 class="font-editorial text-2xl font-medium">4. Events &amp; Workshops</h2>
+          <p class="mt-1 text-xs text-[#5c534b]">Manage event pages, registration status, live streams, previous winners, and photo galleries.</p>
         </div>
       </div>
-      <form id="event-form" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+
+      <form id="event-form" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 editorial-subcard p-5">
         <input id="event-id" type="hidden" />
-        <label class="text-[11px] text-zinc-400">Event slug
-          <input id="event-slug" class="field mt-1" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="100" placeholder="hackathon" />
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Event slug
+          <input id="event-slug" class="field mt-1 font-normal" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="100" placeholder="hackathon" />
         </label>
-        <label class="text-[11px] text-zinc-400">Title
-          <input id="event-title" class="field mt-1" required maxlength="160" />
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Title
+          <input id="event-title" class="field mt-1 font-normal" required maxlength="160" />
         </label>
-        <label class="text-[11px] text-zinc-400">Category
-          <select id="event-category" class="field mt-1" required>
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Category
+          <select id="event-category" class="field mt-1 font-normal" required>
             <option>Workshop</option><option>Hackathon</option><option>Talk</option><option>Competition</option>
           </select>
         </label>
-        <label class="text-[11px] text-zinc-400">Date and time
-          <input id="event-date" class="field mt-1" required maxlength="120" placeholder="e.g. 2026-12-10, 3:30 PM" />
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Date and time
+          <input id="event-date" class="field mt-1 font-normal" required maxlength="120" placeholder="e.g. 2026-12-20, 3:30 PM" />
         </label>
-        <label class="text-[11px] text-zinc-400">Venue
-          <input id="event-venue" class="field mt-1" required maxlength="160" />
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Venue
+          <input id="event-venue" class="field mt-1 font-normal" required maxlength="160" />
         </label>
-        <label class="text-[11px] text-zinc-400">Live Stream URL (YouTube Live link or video ID / Twitch channel URL)
-          <input id="event-stream-url" class="field mt-1" type="text" maxlength="500" placeholder="YouTube video ID, https://youtube.com/live/... or https://twitch.tv/channel" />
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Live Stream URL (YouTube / Twitch)
+          <input id="event-stream-url" class="field mt-1 font-normal" type="text" maxlength="500" placeholder="YouTube video ID, https://youtube.com/live/... or Twitch URL" />
         </label>
-        <label class="text-[11px] text-zinc-400">Maximum seats (blank = unlimited)
-          <input id="event-max-seats" type="number" min="1" step="1" class="field mt-1" />
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Maximum seats (blank = unlimited)
+          <input id="event-max-seats" type="number" min="1" step="1" class="field mt-1 font-normal" />
         </label>
-        <label class="flex items-center gap-2 self-end pb-3 text-xs text-zinc-300">
-          <input id="event-team" type="checkbox" class="accent-[#76b900]" /> Team event
+        <label class="flex items-center gap-2 self-end pb-3 text-xs font-semibold text-[#1f1a17]">
+          <input id="event-team" type="checkbox" class="w-4 h-4 accent-[#1f1a17]" /> Team event
         </label>
-        <label class="text-[11px] text-zinc-400 sm:col-span-2 lg:col-span-3">Objective
-          <textarea id="event-objective" class="field mt-1" rows="3" maxlength="3000"></textarea>
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b] sm:col-span-2 lg:col-span-3">Objective
+          <textarea id="event-objective" class="field mt-1 font-normal" rows="3" maxlength="3000"></textarea>
         </label>
-        <label class="text-[11px] text-zinc-400 sm:col-span-2 lg:col-span-3">Rules &amp; regulations (one per line)
-          <textarea id="event-rules" class="field mt-1" rows="5" placeholder="Enter each rule on its own line"></textarea>
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b] sm:col-span-2 lg:col-span-3">Rules &amp; regulations (one per line)
+          <textarea id="event-rules" class="field mt-1 font-normal" rows="4" placeholder="Enter each rule on its own line"></textarea>
         </label>
-        <label class="text-[11px] text-zinc-400 sm:col-span-2 lg:col-span-3">Workshop topics (comma- or line-separated)
-          <textarea id="event-workshop-topics" class="field mt-1" rows="2" placeholder="AI, Git &amp; GitHub, Python"></textarea>
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b] sm:col-span-2 lg:col-span-3">Workshop topics (comma- or line-separated)
+          <textarea id="event-workshop-topics" class="field mt-1 font-normal" rows="2" placeholder="AI, Git &amp; GitHub, Python"></textarea>
         </label>
-        <label class="text-[11px] text-zinc-400 sm:col-span-2 lg:col-span-3">Previous winners (JSON array: year, team, project)
-          <textarea id="event-previous-winners" class="field mt-1 font-mono text-xs" rows="5" placeholder='[{"year":2025,"team":"Team name","project":"Project name"}]'></textarea>
+        <label class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b] sm:col-span-2 lg:col-span-3">Previous winners (JSON array: year, team, project)
+          <textarea id="event-previous-winners" class="field mt-1 font-mono text-xs font-normal" rows="4" placeholder='[{"year":2025,"team":"Team name","project":"Project name"}]'></textarea>
         </label>
-        <div id="event-photo-manager" class="hidden sm:col-span-2 lg:col-span-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+
+        <div id="event-photo-manager" class="hidden sm:col-span-2 lg:col-span-3 rounded-2xl border border-[#1f1a17]/15 bg-white p-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold text-white">Photo Dump</p>
-              <p class="mt-1 text-[11px] text-zinc-400">Upload one or more images to the site-assets bucket. Changes are saved to this event immediately.</p>
+              <p class="text-xs font-bold text-[#1f1a17]">Event Photo Dump</p>
+              <p class="mt-0.5 text-[11px] text-[#5c534b]">Upload images to the <code>site-assets</code> bucket. Changes save immediately to this event.</p>
             </div>
-            <label class="cursor-pointer rounded-full bg-white/10 px-4 py-2 text-[11px] font-medium text-white hover:bg-white/15">
-              Upload images
+            <label class="btn-outline px-4 py-2 text-[11px] uppercase tracking-wider">
+              Upload Images
               <input id="event-photo-upload" type="file" accept="image/*" multiple class="hidden" />
             </label>
           </div>
           <div id="event-photo-list" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
         </div>
-        <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap gap-2">
-          <button id="event-submit" type="submit" class="rounded-full bg-[#76b900] px-5 py-2 text-xs font-semibold text-black">Create Event</button>
-          <button id="event-cancel-edit" type="button" class="hidden rounded-full border border-white/15 px-5 py-2 text-xs text-zinc-200">Cancel Edit</button>
+
+        <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap gap-2 pt-1">
+          <button id="event-submit" type="submit" class="btn-gold px-5 py-2.5 text-xs uppercase tracking-wider">Create Event →</button>
+          <button id="event-cancel-edit" type="button" class="hidden btn-outline px-5 py-2.5 text-xs uppercase tracking-wider">Cancel Edit</button>
         </div>
       </form>
-      <div id="event-admin-list" class="mt-5 space-y-3"></div>
+
+      <div id="event-admin-list" class="mt-6 space-y-3 text-xs text-[#5c534b]"></div>
     </section>
 
-    <section id="tab-registrations" class="cms-panel hidden glass rounded-3xl p-6 sm:p-8 mt-6">
+    <!-- ========================================================= -->
+    <!-- SECTION 5: STUDENT REGISTRATIONS                          -->
+    <!-- ========================================================= -->
+    <section id="tab-registrations" class="cms-panel hidden editorial-card p-6 sm:p-8 mt-6">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
         <div>
-          <h2 class="text-lg font-semibold text-white">Student Registrations</h2>
-          <p class="mt-1 text-xs text-zinc-400">Seat counts reflect registrations received for each event.</p>
+          <h2 class="font-editorial text-2xl font-medium">5. Student Registrations</h2>
+          <p class="mt-1 text-xs text-[#5c534b]">Seat counts reflect registrations received for each event.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <select id="registration-event-filter" class="field min-w-48"></select>
-          <button id="export-registrations" type="button" class="rounded-full bg-[#76b900] px-4 py-2 text-xs font-semibold text-black">Export CSV</button>
+          <button id="export-registrations" type="button" class="btn-gold px-4 py-2 text-xs uppercase tracking-wider">Export CSV ↓</button>
         </div>
       </div>
+
       <div id="registration-seat-counts" class="mb-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-      <div class="overflow-x-auto">
+
+      <div class="overflow-x-auto rounded-2xl border border-[#1f1a17]/15 bg-white">
         <table class="w-full min-w-[900px] text-left text-xs">
-          <thead class="border-b border-white/10 text-[10px] uppercase tracking-wider text-zinc-400">
-            <tr><th class="p-3">Event</th><th class="p-3">Student</th><th class="p-3">Email</th><th class="p-3">Phone</th><th class="p-3">Grade / Stream</th><th class="p-3">Team / Notes</th><th class="p-3">Registered</th><th class="p-3"></th></tr>
+          <thead class="border-b border-[#1f1a17]/15 bg-[#faf4eb] text-[10px] font-bold uppercase tracking-wider text-[#5c534b]">
+            <tr>
+              <th class="p-3">Event</th>
+              <th class="p-3">Student</th>
+              <th class="p-3">Email</th>
+              <th class="p-3">Phone</th>
+              <th class="p-3">Grade / Stream</th>
+              <th class="p-3">Team / Notes</th>
+              <th class="p-3">Registered</th>
+              <th class="p-3"></th>
+            </tr>
           </thead>
-          <tbody id="registration-list" class="divide-y divide-white/[0.06]"></tbody>
+          <tbody id="registration-list" class="divide-y divide-[#1f1a17]/10"></tbody>
         </table>
       </div>
     </section>
 
-    <section id="tab-inquiries" class="cms-panel hidden glass rounded-3xl p-6 sm:p-8 mt-6">
+    <!-- ========================================================= -->
+    <!-- SECTION 6: INQUIRIES, VOLUNTEERS & EXPERT HELP            -->
+    <!-- ========================================================= -->
+    <section id="tab-inquiries" class="cms-panel hidden editorial-card p-6 sm:p-8 mt-6">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
         <div>
-          <h2 class="text-lg font-semibold text-white">Volunteers &amp; Expert Help</h2>
-          <p class="mt-1 text-xs text-zinc-400">Review incoming student applications and requests.</p>
+          <h2 class="font-editorial text-2xl font-medium">6. Inquiries, Volunteers &amp; Expert Help</h2>
+          <p class="mt-1 text-xs text-[#5c534b]">Review incoming student applications, volunteer sign-ups, and homepage contact messages.</p>
         </div>
-        <select id="inquiry-type-filter" class="field min-w-48">
+        <select id="inquiry-type-filter" class="field min-w-52">
           <option value="">All inquiry types</option>
           <option value="volunteer">Event/Club Volunteer</option>
           <option value="coding_expert">Coding Expert Help</option>
+          <option value="general">General / Homepage Inquiry</option>
         </select>
       </div>
-      <div id="inquiry-list" class="space-y-3"></div>
+      <div id="inquiry-list" class="space-y-3 text-xs text-[#5c534b]"></div>
     </section>
-  </div>
+  </main>
 
   <script src="supabase-config.js"></script>
   <script>
@@ -209,7 +363,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 3000);
+      setTimeout(() => t.classList.add("hidden"), 3200);
     }
 
     let currentTracks = [];
@@ -248,18 +402,24 @@
       const verified = await getVerifiedProfile(true);
       if (!verified) return;
       if (!hasMinRole(verified.profile.role, "bod")) {
-        window.location.href = "dashboard.html";
+        window.location.href = "portal.html";
         return;
       }
       document.getElementById("user-badge").textContent = verified.user.email;
 
-      // Load Site Settings
+      // Load Site Settings (row id = 1)
       const { data: settings, error: settingsError } = await sb.from("site_settings").select("*").eq("id", 1).single();
       if (settingsError) showToast("Could not load homepage settings: " + settingsError.message);
       if (settings) {
         ["hero_badge", "hero_title_1", "hero_title_highlight", "hero_subtitle", "cta_title", "cta_subtitle", "footer_location"].forEach(k => {
           document.getElementById(k).value = settings[k] || "";
         });
+        document.getElementById("grievance_email").value = settings.grievance_email || "itclub@uniglobecollege.edu.np";
+        document.getElementById("president_name").value = settings.president_name || "";
+        document.getElementById("president_phone").value = settings.president_phone || "";
+        if (!("grievance_email" in settings)) {
+          document.getElementById("grievance-sql-hint").classList.remove("hidden");
+        }
         currentTracks = settings.tracks || [];
         renderTracksEditor();
       }
@@ -271,6 +431,9 @@
       element.textContent = value == null || value === "" ? "—" : String(value);
     }
 
+    // =========================================================
+    // EVENTS & WORKSHOPS
+    // =========================================================
     async function loadManagedEvents() {
       const { data, error } = await sb.from("club_events").select("*").order("created_at", { ascending: false });
       if (error) {
@@ -291,13 +454,13 @@
       }
       managedEvents.forEach((event) => {
         const row = document.createElement("article");
-        row.className = "flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:flex-row sm:items-center sm:justify-between";
+        row.className = "flex flex-col gap-3 editorial-subcard p-4 sm:flex-row sm:items-center sm:justify-between";
         const info = document.createElement("div");
         const title = document.createElement("h3");
-        title.className = "text-sm font-semibold text-white";
+        title.className = "text-sm font-bold text-[#1f1a17]";
         setText(title, event.title);
         const detail = document.createElement("p");
-        detail.className = "mt-1 text-xs text-zinc-400";
+        detail.className = "mt-1 text-xs text-[#5c534b]";
         setText(detail, `${event.slug} · ${event.category} · ${event.event_date} · ${event.venue} · ${event.is_team_event ? "Team event" : "Individual"} · ${event.max_seats ? `${event.max_seats} seats` : "Unlimited seats"}`);
         info.append(title, detail);
 
@@ -306,15 +469,15 @@
         const button = (label, action, style = "") => {
           const el = document.createElement("button");
           el.type = "button";
-          el.className = `rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-zinc-200 ${style}`;
+          el.className = `btn-outline px-3 py-1.5 text-[11px] ${style}`;
           el.textContent = label;
           el.addEventListener("click", action);
           return el;
         };
         actions.append(
-          button(event.is_open ? "Live · Set Coming Soon" : "Coming Soon · Set Live", () => toggleManagedEvent(event), event.is_open ? "border-[#76b900]/50 text-[#76b900]" : ""),
+          button(event.is_open ? "Live · Set Coming Soon" : "Coming Soon · Set Live", () => toggleManagedEvent(event), event.is_open ? "bg-emerald-100 border-emerald-700 text-emerald-950" : ""),
           button("Edit", () => editManagedEvent(event)),
-          button("Delete", () => deleteManagedEvent(event), "text-red-300 hover:border-red-400/40")
+          button("Delete", () => deleteManagedEvent(event), "border-red-300 text-red-700 hover:bg-red-700 hover:text-white")
         );
         row.append(info, actions);
         list.appendChild(row);
@@ -338,7 +501,7 @@
       document.getElementById("event-previous-winners").value = JSON.stringify(event.previous_winners || [], null, 2);
       document.getElementById("event-photo-manager").classList.remove("hidden");
       renderEventPhotos(event);
-      document.getElementById("event-submit").textContent = "Save Event";
+      document.getElementById("event-submit").textContent = "Save Event →";
       document.getElementById("event-cancel-edit").classList.remove("hidden");
       document.getElementById("event-title").focus();
     }
@@ -351,7 +514,7 @@
       document.getElementById("event-photo-manager").classList.add("hidden");
       document.getElementById("event-photo-list").replaceChildren();
       eventSlugEdited = false;
-      document.getElementById("event-submit").textContent = "Create Event";
+      document.getElementById("event-submit").textContent = "Create Event →";
       document.getElementById("event-cancel-edit").classList.add("hidden");
     }
 
@@ -409,21 +572,21 @@
       const photos = Array.isArray(event.photo_dump) ? event.photo_dump : [];
       if (!photos.length) {
         const empty = document.createElement("p");
-        empty.className = "text-xs text-zinc-500";
+        empty.className = "text-xs text-[#5c534b]";
         empty.textContent = "No photos uploaded yet.";
         list.appendChild(empty);
         return;
       }
       photos.forEach((url, index) => {
         const item = document.createElement("div");
-        item.className = "relative overflow-hidden rounded-xl border border-white/10";
+        item.className = "relative overflow-hidden rounded-xl border border-[#1f1a17]/15";
         const image = document.createElement("img");
         image.src = url;
         image.alt = `${event.title} photo ${index + 1}`;
         image.className = "h-28 w-full object-cover";
         const remove = document.createElement("button");
         remove.type = "button";
-        remove.className = "absolute right-2 top-2 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-red-600";
+        remove.className = "absolute right-2 top-2 rounded-full bg-[#1f1a17]/85 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-red-700 cursor-pointer";
         remove.textContent = "Delete";
         remove.setAttribute("aria-label", `Delete photo ${index + 1}`);
         remove.addEventListener("click", () => deleteEventPhoto(event, url));
@@ -460,7 +623,7 @@
       if (objectPath?.startsWith(`events/${event.slug}/`)) {
         const { error: storageError } = await sb.storage.from("site-assets").remove([objectPath]);
         if (storageError) {
-          showToast("Photo removed from the event page, but storage cleanup failed: " + storageError.message);
+          showToast("Photo removed from event, but storage cleanup failed: " + storageError.message);
           return;
         }
       }
@@ -500,7 +663,7 @@
         const { error: saveError } = await sb.from("club_events").update({ photo_dump: photos }).eq("id", event.id);
         if (saveError) {
           const { error: cleanupError } = await sb.storage.from("site-assets").remove([path]);
-          showToast(`Could not save ${file.name} to the event: ${saveError.message}${cleanupError ? ` Storage cleanup failed: ${cleanupError.message}` : ""}`);
+          showToast(`Could not save ${file.name}: ${saveError.message}${cleanupError ? ` Storage cleanup failed: ${cleanupError.message}` : ""}`);
           failed = true;
           continue;
         }
@@ -535,6 +698,9 @@
       if (registrationsLoaded) await loadManagedRegistrations();
     }
 
+    // =========================================================
+    // REGISTRATIONS & CSV EXPORT
+    // =========================================================
     async function loadManagedRegistrations() {
       const [{ data: events, error: eventsError }, { data: registrations, error: registrationsError }] = await Promise.all([
         sb.from("club_events").select("*").order("created_at", { ascending: false }),
@@ -546,7 +712,7 @@
         const row = document.createElement("tr");
         const cell = document.createElement("td");
         cell.colSpan = 8;
-        cell.className = "p-4 text-red-300";
+        cell.className = "p-4 text-red-700";
         cell.textContent = error.message;
         row.appendChild(cell);
         document.getElementById("registration-list").replaceChildren(row);
@@ -577,12 +743,12 @@
       managedEvents.forEach((event) => {
         const count = counts.get(event.id) || 0;
         const card = document.createElement("div");
-        card.className = "rounded-xl border border-white/10 bg-white/[0.02] p-3";
+        card.className = "editorial-subcard p-3.5";
         const name = document.createElement("p");
-        name.className = "text-xs font-medium text-white";
+        name.className = "text-xs font-bold text-[#1f1a17]";
         setText(name, event.title);
         const total = document.createElement("p");
-        total.className = "mt-1 text-[11px] text-zinc-400";
+        total.className = "mt-1 text-[11px] text-[#5c534b]";
         setText(total, `${count} registered${event.max_seats ? ` · ${Math.max(0, event.max_seats - count)} seats remaining of ${event.max_seats}` : " · Unlimited seats"}`);
         card.append(name, total);
         seatCounts.appendChild(card);
@@ -596,7 +762,7 @@
         const empty = document.createElement("tr");
         const cell = document.createElement("td");
         cell.colSpan = 8;
-        cell.className = "p-5 text-center text-zinc-400";
+        cell.className = "p-5 text-center text-[#5c534b]";
         cell.textContent = "No registrations for this selection.";
         empty.appendChild(cell);
         rows.appendChild(empty);
@@ -615,7 +781,7 @@
         ];
         values.forEach((value) => {
           const cell = document.createElement("td");
-          cell.className = "p-3 text-zinc-300";
+          cell.className = "p-3 text-[#1f1a17]";
           setText(cell, value);
           row.appendChild(cell);
         });
@@ -623,7 +789,7 @@
         actions.className = "p-3";
         const remove = document.createElement("button");
         remove.type = "button";
-        remove.className = "text-red-300 hover:text-red-200";
+        remove.className = "text-red-700 font-semibold hover:underline cursor-pointer";
         remove.textContent = "Delete";
         remove.addEventListener("click", () => deleteManagedRegistration(registration.id));
         actions.appendChild(remove);
@@ -675,6 +841,9 @@
       URL.revokeObjectURL(url);
     });
 
+    // =========================================================
+    // INQUIRIES, VOLUNTEERS & EXPERT HELP
+    // =========================================================
     document.getElementById("inquiry-type-filter").addEventListener("change", renderManagedInquiries);
 
     async function loadManagedInquiries() {
@@ -694,36 +863,55 @@
       const type = document.getElementById("inquiry-type-filter").value;
       const list = document.getElementById("inquiry-list");
       list.replaceChildren();
-      const filtered = managedInquiries.filter((inquiry) => !type || inquiry.inquiry_type === type);
+      const filtered = managedInquiries.filter((inquiry) => {
+        if (!type) return true;
+        if (type === "general") return !inquiry.inquiry_type || inquiry.inquiry_type === "general";
+        return inquiry.inquiry_type === type;
+      });
       if (!filtered.length) {
         list.textContent = "No matching inquiries.";
         return;
       }
       filtered.forEach((inquiry) => {
         const card = document.createElement("article");
-        card.className = "rounded-2xl border border-white/10 bg-white/[0.02] p-4";
+        card.className = "editorial-subcard p-4";
         const top = document.createElement("div");
         top.className = "flex flex-wrap items-start justify-between gap-3";
         const heading = document.createElement("div");
         const name = document.createElement("h3");
-        name.className = "text-sm font-semibold text-white";
+        name.className = "text-sm font-bold text-[#1f1a17]";
         setText(name, inquiry.full_name);
+        const typeLabel = inquiry.inquiry_type === "volunteer"
+          ? "Event/Club Volunteer"
+          : inquiry.inquiry_type === "coding_expert"
+            ? "Coding Expert Help"
+            : (inquiry.subject || "General Inquiry");
         const meta = document.createElement("p");
-        meta.className = "mt-1 text-[11px] text-zinc-400";
-        setText(meta, `${inquiry.inquiry_type === "volunteer" ? "Event/Club Volunteer" : "Coding Expert Help"} · ${inquiry.email} · ${inquiry.grade || "Grade not provided"} · ${inquiry.interest_area}`);
+        meta.className = "mt-1 text-[11px] text-[#5c534b]";
+        setText(meta, `${typeLabel} · ${inquiry.email}${inquiry.grade ? ` · ${inquiry.grade}` : ""}${inquiry.interest_area ? ` · ${inquiry.interest_area}` : ""}`);
         heading.append(name, meta);
+
+        const actions = document.createElement("div");
+        actions.className = "flex flex-wrap items-center gap-2";
+        const reply = document.createElement("a");
+        reply.href = `mailto:${inquiry.email || ""}?subject=${encodeURIComponent("Re: Uniglobe IT Club Inquiry")}`;
+        reply.className = "btn-outline px-3 py-1.5 text-[11px]";
+        reply.textContent = "Reply Email";
+
         const toggle = document.createElement("button");
         toggle.type = "button";
-        toggle.className = "rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-[#76b900]";
+        toggle.className = "btn-gold px-3 py-1.5 text-[11px]";
         toggle.textContent = inquiry.status === "resolved" ? "Mark Pending" : "Mark Resolved";
         toggle.addEventListener("click", () => updateInquiryStatus(inquiry.id, inquiry.status === "resolved" ? "pending" : "resolved"));
-        top.append(heading, toggle);
+        actions.append(reply, toggle);
+
+        top.append(heading, actions);
         const details = document.createElement("p");
-        details.className = "mt-3 whitespace-pre-wrap text-xs leading-relaxed text-zinc-300";
-        setText(details, inquiry.request_details);
+        details.className = "mt-3 whitespace-pre-wrap text-xs leading-relaxed text-[#1f1a17]";
+        setText(details, inquiry.request_details || inquiry.message);
         const created = document.createElement("p");
-        created.className = "mt-3 text-[10px] text-zinc-500";
-        setText(created, `${inquiry.status} · ${new Date(inquiry.created_at).toLocaleString()}`);
+        created.className = "mt-3 text-[10px] font-semibold uppercase tracking-wider text-[#5c534b]";
+        setText(created, `${inquiry.status || "pending"} · ${new Date(inquiry.created_at).toLocaleString()}`);
         card.append(top, details, created);
         list.appendChild(card);
       });
@@ -739,16 +927,19 @@
       await loadManagedInquiries();
     }
 
+    // =========================================================
+    // TRACKS, HOMEPAGE & GRIEVANCE OFFICE SETTINGS (site_settings id=1)
+    // =========================================================
     function renderTracksEditor() {
       const wrap = document.getElementById("tracks-editor");
       wrap.innerHTML = "";
       currentTracks.forEach((t, i) => {
         const box = document.createElement("div");
-        box.className = "rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-2.5";
+        box.className = "editorial-subcard p-4 space-y-2.5";
         box.innerHTML = `
-          <span class="text-[11px] font-semibold text-[#76b900]">Track 0${i + 1}</span>
-          <input data-idx="${i}" data-field="title" value="${t.title}" class="field track-input" placeholder="Title" />
-          <textarea data-idx="${i}" data-field="desc" rows="3" class="field track-input" placeholder="Description">${t.desc}</textarea>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Track 0${i + 1}</span>
+          <input data-idx="${i}" data-field="title" value="${(t.title || "").replace(/"/g, '&quot;')}" class="field track-input" placeholder="Title" />
+          <textarea data-idx="${i}" data-field="desc" rows="3" class="field track-input" placeholder="Description">${t.desc || ""}</textarea>
         `;
         wrap.appendChild(box);
       });
@@ -776,6 +967,27 @@
       showToast(error ? "Error: " + error.message : "Homepage updated live!");
     };
 
+    document.getElementById("save-grievance-btn").onclick = async () => {
+      const payload = {
+        id: 1,
+        grievance_email: document.getElementById("grievance_email").value.trim(),
+        president_name: document.getElementById("president_name").value.trim(),
+        president_phone: document.getElementById("president_phone").value.trim(),
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await sb.from("site_settings").upsert(payload);
+      if (error) {
+        document.getElementById("grievance-sql-hint").classList.remove("hidden");
+        showToast("Run the SQL snippet shown below once, then click Save again.");
+        return;
+      }
+      document.getElementById("grievance-sql-hint").classList.add("hidden");
+      showToast("Grievance Office contact updated live!");
+    };
+
+    // =========================================================
+    // BOARD OF DIRECTORS & DOSSIERS (bod_members)
+    // =========================================================
     async function loadBodEditor() {
       const list = document.getElementById("bod-editor-list");
       const { data: members } = await sb.from("bod_members").select("*").order("sort_order", { ascending: true });
@@ -783,56 +995,56 @@
 
       (members || []).forEach(m => {
         const card = document.createElement("div");
-        card.className = "rounded-2xl bg-white/[0.03] border border-white/10 p-5";
+        card.className = "editorial-subcard p-5";
         card.innerHTML = `
           <div class="grid md:grid-cols-4 gap-4">
             <div class="flex flex-col items-center gap-2">
-              <img id="preview-${m.id}" src="${m.photo}" onerror="this.src='logo.png'" class="w-28 h-36 rounded-xl object-cover border border-white/15 bg-zinc-900" />
-              <label class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] text-white cursor-pointer">
+              <img id="preview-${m.id}" src="${m.photo || "logo.png"}" onerror="this.src='logo.png'" class="w-28 h-36 rounded-xl object-cover border border-[#1f1a17]/15 bg-white" />
+              <label class="btn-outline px-3 py-1.5 text-[11px] uppercase tracking-wider">
                 Upload Portrait
                 <input type="file" accept="image/*" class="hidden" onchange="uploadBodPhoto('${m.id}', this.files[0])" />
               </label>
-              <input id="photo-${m.id}" value="${m.photo}" class="field text-[11px]" placeholder="Photo URL" />
+              <input id="photo-${m.id}" value="${m.photo || ""}" class="field text-[11px]" placeholder="Photo URL" />
             </div>
 
             <div class="md:col-span-3 grid sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Full Name</label>
-                <input id="name-${m.id}" value="${m.name}" class="field" />
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Full Name</label>
+                <input id="name-${m.id}" value="${(m.name || "").replace(/"/g, '&quot;')}" class="field" />
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[11px] text-zinc-400 mb-1">Role</label>
-                  <input id="role-${m.id}" value="${m.role}" class="field" />
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Role</label>
+                  <input id="role-${m.id}" value="${(m.role || "").replace(/"/g, '&quot;')}" class="field" />
                 </div>
                 <div>
-                  <label class="block text-[11px] text-zinc-400 mb-1">Order #</label>
-                  <input id="order-${m.id}" type="number" value="${m.sort_order}" class="field" />
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Order #</label>
+                  <input id="order-${m.id}" type="number" value="${m.sort_order ?? 1}" class="field" />
                 </div>
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-[11px] text-zinc-400 mb-1">Quote</label>
-                <input id="quote-${m.id}" value="${m.quote.replace(/"/g, '&quot;')}" class="field" />
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Quote</label>
+                <input id="quote-${m.id}" value="${(m.quote || "").replace(/"/g, '&quot;')}" class="field" />
               </div>
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Projects (one per line)</label>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Projects (one per line)</label>
                 <textarea id="projects-${m.id}" rows="3" class="field">${(m.projects || []).join("\n")}</textarea>
               </div>
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Goals</label>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Goals</label>
                 <textarea id="goals-${m.id}" rows="3" class="field">${m.goals || ""}</textarea>
               </div>
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Skills (comma-separated)</label>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Skills (comma-separated)</label>
                 <input id="skills-${m.id}" value="${(m.skills || []).join(", ")}" class="field" />
               </div>
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Experience</label>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#5c534b] mb-1">Experience</label>
                 <input id="exp-${m.id}" value="${(m.experience || "").replace(/"/g, '&quot;')}" class="field" />
               </div>
               <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
-                <button type="button" onclick="deleteBod('${m.id}')" class="px-4 py-1.5 rounded-full bg-red-500/15 text-red-400 text-xs cursor-pointer">Delete</button>
-                <button type="button" onclick="saveBod('${m.id}')" class="px-5 py-1.5 rounded-full bg-[#76b900] text-black font-semibold text-xs cursor-pointer">Save Member</button>
+                <button type="button" onclick="deleteBod('${m.id}')" class="px-4 py-1.5 rounded-lg border border-red-300 text-red-700 hover:bg-red-700 hover:text-white text-xs font-semibold cursor-pointer">Delete</button>
+                <button type="button" onclick="saveBod('${m.id}')" class="btn-gold px-5 py-1.5 text-xs uppercase tracking-wider">Save Member →</button>
               </div>
             </div>
           </div>
