@@ -37,11 +37,10 @@
       flex-direction: column;
     }
 
-    /* Subtle radial dot grid & warm golden ambient glow */
     .cream-dot-canvas {
       background-color: var(--bg-cream);
       background-image:
-        radial-gradient(ellipse 70% 45% at 50% 24%, rgba(246, 190, 44, 0.18), transparent 70%),
+        radial-gradient(ellipse 68% 48% at 50% 34%, rgba(246, 190, 44, 0.2), transparent 72%),
         radial-gradient(rgba(31, 26, 23, 0.11) 1px, transparent 1px);
       background-size: 100% 100%, 28px 28px;
     }
@@ -64,15 +63,15 @@
       background: linear-gradient(180deg, #fffcf7 0%, #faf4eb 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(31, 26, 23, 0.22);
-      border-radius: 30px;
+      border: 1.5px solid rgba(31, 26, 23, 0.24);
+      border-radius: 28px;
       box-shadow:
-        0 30px 70px -20px rgba(31, 26, 23, 0.22),
-        0 0 80px rgba(246, 190, 44, 0.22);
+        0 28px 65px -18px rgba(31, 26, 23, 0.24),
+        0 0 85px rgba(246, 190, 44, 0.25);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
-    /* Floating Satellite Event Cards */
+    /* Floating Satellite Star Cards */
     .satellite-card {
       background: rgba(250, 244, 235, 0.96);
       backdrop-filter: blur(12px);
@@ -81,45 +80,47 @@
       border-radius: 22px;
       box-shadow: 0 18px 40px -16px rgba(31, 26, 23, 0.18);
       transition:
-        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.3s ease,
         background-color 0.3s ease;
-      animation: satelliteBob 5.5s ease-in-out infinite;
+      animation: satelliteBob 5.8s ease-in-out infinite;
       cursor: pointer;
     }
 
-    .satellite-card:nth-child(2) { animation-delay: -1.4s; }
-    .satellite-card:nth-child(3) { animation-delay: -2.8s; }
-    .satellite-card:nth-child(4) { animation-delay: -4.1s; }
+    .satellite-card[data-star-slot="0"] { animation-delay: 0s; }
+    .satellite-card[data-star-slot="1"] { animation-delay: -1.2s; }
+    .satellite-card[data-star-slot="2"] { animation-delay: -2.4s; }
+    .satellite-card[data-star-slot="3"] { animation-delay: -3.6s; }
+    .satellite-card[data-star-slot="4"] { animation-delay: -4.8s; }
 
     .satellite-card:hover,
     .satellite-card:focus-within,
     .satellite-card.is-active {
       animation-play-state: paused;
-      transform: translateY(-6px) scale(1.035);
+      transform: translateY(-5px) scale(1.03);
       background: #ffffff;
       border-color: var(--ink-espresso);
       box-shadow:
         0 26px 56px -14px rgba(31, 26, 23, 0.26),
-        0 0 42px rgba(246, 190, 44, 0.36);
+        0 0 44px rgba(246, 190, 44, 0.38);
       z-index: 30;
     }
 
     @keyframes satelliteBob {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
 
-    /* Smooth Description Drawer revealed on Hover or Touch */
+    /* Smooth Description Drawer on Hover or Touch */
     .satellite-desc-drawer {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
       transition:
-        grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.28s ease,
-        margin-top 0.3s ease;
+        grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.26s ease,
+        margin-top 0.28s ease;
       margin-top: 0;
     }
 
@@ -132,7 +133,7 @@
     .satellite-card.is-active .satellite-desc-drawer {
       grid-template-rows: 1fr;
       opacity: 1;
-      margin-top: 0.85rem;
+      margin-top: 0.8rem;
     }
 
     /* SVG Rope Connection Animations */
@@ -241,12 +242,12 @@
     </div>
   </header>
 
-  <!-- FRONT EVENTS HUB STAGE (ROPE-CONNECTED CONSTELLATION + HERO HEADLINE) -->
+  <!-- FRONT EVENTS HUB STAGE (5-POINT STAR CONSTELLATION) -->
   <main class="relative z-10 flex-1 flex flex-col justify-center">
-    <section class="mx-auto w-full max-w-6xl px-4 sm:px-6 pt-8 pb-16 sm:pt-12 sm:pb-20">
+    <section class="mx-auto w-full max-w-7xl px-4 sm:px-6 pt-7 pb-16 sm:pt-10 sm:pb-20">
 
       <!-- TOP LIVE NOTIFICATION PILL -->
-      <div class="flex justify-center mb-7">
+      <div class="flex justify-center mb-6">
         <div class="inline-flex items-center gap-2.5 rounded-full border border-[#1f1a17]/16 bg-[#faf4eb]/95 px-4 py-1.5 shadow-xs backdrop-blur-md">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
@@ -263,34 +264,42 @@
         <p class="text-xs sm:text-sm font-semibold text-[#5c534b]">Loading Uniglobe IT Club events &amp; live seat telemetry...</p>
       </div>
 
-      <!-- CONSTELLATION STAGE: CENTRAL NODE + FLOATING SATELLITES + SVG ROPES -->
+      <!-- STAR CONSTELLATION STAGE -->
       <div id="events-stage" class="hidden relative">
 
         <!-- Interactive Constellation Arena -->
-        <div id="constellation-arena" class="relative py-2 lg:py-6">
+        <div id="constellation-arena" class="relative py-2">
 
           <!-- Dynamic SVG Bezier Rope Layer -->
           <svg id="rope-svg" class="pointer-events-none absolute inset-0 h-full w-full z-0" aria-hidden="true">
             <defs>
               <linearGradient id="rope-grad-espresso" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#1f1a17" stop-opacity="0.55" />
-                <stop offset="50%" stop-color="#b88414" stop-opacity="0.75" />
+                <stop offset="50%" stop-color="#b88414" stop-opacity="0.8" />
                 <stop offset="100%" stop-color="#1f1a17" stop-opacity="0.45" />
               </linearGradient>
             </defs>
             <g id="rope-paths-layer"></g>
           </svg>
 
-          <!-- Responsive Constellation Grid: Top Satellites -> Central Hub Node -> Bottom Satellites -->
-          <div class="relative z-10 flex flex-col gap-6 lg:gap-10">
+          <!-- 5-POINT STAR CONSTELLATION GRID -->
+          <!-- Desktop (lg):
+               Row 1: [Empty]          [Point 1: Top Apex — Uniglobe Hackathon]   [Empty]
+               Row 2: [Point 2: Left]  [CENTER SPOTLIGHT NODE]                   [Point 3: Right]
+               Row 3: [Point 4: Bottom-Left Leg]   [Empty]                       [Point 5: Bottom-Right Leg]
+          -->
+          <div id="star-grid" class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-x-7 lg:gap-y-9 items-center">
 
-            <!-- TOP SATELLITE ROW (Events 1 & 2) -->
-            <div id="satellites-top" class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-24 lg:px-4 items-start"></div>
+            <!-- POINT 1: TOP STAR APEX (Uniglobe Hackathon) -->
+            <div id="star-slot-0" class="md:col-span-2 lg:col-span-4 lg:col-start-5 lg:row-start-1"></div>
 
-            <!-- CENTRAL SPOTLIGHT NODE -->
-            <div class="mx-auto w-full max-w-2xl">
-              <article id="central-hub-node" class="central-node-card p-6 sm:p-9 relative overflow-hidden">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <!-- POINT 2: LEFT STAR WING -->
+            <div id="star-slot-1" class="lg:col-span-3 lg:col-start-1 lg:row-start-2"></div>
+
+            <!-- CENTRAL HEART OF THE STAR: EVENT SPOTLIGHT NODE -->
+            <div class="md:col-span-2 lg:col-span-6 lg:col-start-4 lg:row-start-2">
+              <article id="central-hub-node" class="central-node-card p-6 sm:p-8 relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                   <div class="flex flex-wrap items-center gap-2">
                     <span id="central-category" class="rounded-full border border-[#1f1a17]/15 bg-[#f4eadc] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#1f1a17]">
                       Featured Event
@@ -310,14 +319,13 @@
                   —
                 </p>
 
-                <p id="central-objective" class="mt-4 text-xs sm:text-sm leading-relaxed text-[#1f1a17]/85">
-                  Hover or tap any surrounding event card connected by the ropes to preview its full description, rules, and seat availability.
+                <p id="central-objective" class="mt-3.5 text-xs sm:text-sm leading-relaxed text-[#1f1a17]/85">
+                  Hover or tap any star node connected by the ropes to preview its description, guidelines, and live seat count.
                 </p>
 
-                <!-- Key Highlights / Rules Preview Pills -->
                 <div id="central-highlights" class="mt-4 flex flex-wrap gap-2"></div>
 
-                <div class="mt-6 pt-5 border-t border-[#1f1a17]/12 flex flex-wrap items-center justify-between gap-3">
+                <div class="mt-5 pt-4 border-t border-[#1f1a17]/12 flex flex-wrap items-center justify-between gap-3">
                   <div class="flex flex-wrap items-center gap-2.5">
                     <a id="central-explore-link" href="events.html" class="btn-gold px-5 py-2.5 text-xs uppercase tracking-widest no-underline inline-flex items-center gap-2">
                       <span>Explore Event</span>
@@ -328,16 +336,25 @@
                     </button>
                   </div>
                   <span class="text-[11px] font-medium text-[#5c534b]">
-                    Touch or hover any card to inspect
+                    Hover or tap any star card
                   </span>
                 </div>
               </article>
             </div>
 
-            <!-- BOTTOM SATELLITE ROW (Events 3, 4, ...) -->
-            <div id="satellites-bottom" class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-24 lg:px-4 items-start"></div>
+            <!-- POINT 3: RIGHT STAR WING -->
+            <div id="star-slot-2" class="lg:col-span-3 lg:col-start-10 lg:row-start-2"></div>
+
+            <!-- POINT 4: BOTTOM-LEFT STAR LEG -->
+            <div id="star-slot-3" class="lg:col-span-4 lg:col-start-2 lg:row-start-3"></div>
+
+            <!-- POINT 5: BOTTOM-RIGHT STAR LEG -->
+            <div id="star-slot-4" class="lg:col-span-4 lg:col-start-8 lg:row-start-3"></div>
 
           </div>
+
+          <!-- Extra overflow row only if more than 5 events exist in DB -->
+          <div id="star-overflow-row" class="hidden relative z-10 mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
 
         <!-- LOWER EDITORIAL HERO HEADLINE & FILTER PILLS -->
@@ -346,10 +363,10 @@
             Events that turn <span class="italic text-[#b88414]">ideas into impact.</span>
           </h1>
           <p class="text-xs sm:text-sm text-[#5c534b] max-w-xl mx-auto leading-relaxed">
-            Hover or tap any connected event node above to read its objective, check live seat availability, or jump straight into its event page.
+            Hover or tap any connected star node above to inspect its objective, check live seat telemetry, or open its event page.
           </p>
 
-          <!-- Category / Status Filter Bar -->
+          <!-- Status Filter Bar -->
           <div id="filter-bar" class="pt-2 flex flex-wrap items-center justify-center gap-2">
             <button type="button" data-filter="all" class="filter-pill rounded-full bg-[#1f1a17] px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#f6be2c] cursor-pointer transition">
               All Events
@@ -378,7 +395,7 @@
     </div>
   </footer>
 
-  <!-- QUICK REGISTRATION MODAL (PRESERVED FROM EXISTING EVENTS.HTML) -->
+  <!-- QUICK REGISTRATION MODAL -->
   <div id="registration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 backdrop-blur-md p-4" role="dialog" aria-modal="true" aria-labelledby="registration-title">
     <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 shadow-2xl sm:p-8 text-[#1f1a17]">
       <div class="mb-5 flex items-center justify-between gap-4 border-b border-[#1f1a17]/12 pb-3">
@@ -476,7 +493,43 @@
         return `${remaining} seat${remaining === 1 ? "" : "s"} left (${count}/${event.max_seats})`;
       }
 
-      // Update the Central Spotlight Card when a satellite card is hovered/touched
+      // Prioritize Uniglobe Hackathon at Star Point 0 (Top Crown of the Star)
+      function orderEventsForStar(events) {
+        const isHackathon = (ev) =>
+          String(ev.slug || "").toLowerCase().includes("hackathon") ||
+          String(ev.category || "").toLowerCase().includes("hackathon") ||
+          String(ev.title || "").toLowerCase().includes("hackathon");
+
+        const hackathons = events.filter(isHackathon);
+        const others = events.filter((ev) => !isHackathon(ev));
+        return [...hackathons, ...others];
+      }
+
+      // Compute exact intersection point on a rectangle's border along a direction vector
+      function getRectAnchor(rect, arenaRect, targetX, targetY) {
+        const cx = rect.left - arenaRect.left + rect.width / 2;
+        const cy = rect.top - arenaRect.top + rect.height / 2;
+        const dx = targetX - cx;
+        const dy = targetY - cy;
+
+        if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) {
+          return { x: cx, y: cy, side: "center" };
+        }
+
+        const hw = rect.width / 2;
+        const hh = rect.height / 2;
+        const scaleX = Math.abs(dx) > 0.001 ? hw / Math.abs(dx) : Infinity;
+        const scaleY = Math.abs(dy) > 0.001 ? hh / Math.abs(dy) : Infinity;
+        const t = Math.min(scaleX, scaleY);
+
+        const side = scaleX < scaleY ? (dx > 0 ? "right" : "left") : (dy > 0 ? "bottom" : "top");
+        return {
+          x: cx + dx * t,
+          y: cy + dy * t,
+          side
+        };
+      }
+
       function setSpotlightEvent(event) {
         if (!event) return;
         spotlightEventId = event.id;
@@ -498,7 +551,6 @@
         document.getElementById("central-meta").textContent = `${event.event_date || "TBA"} · ${event.venue || "Uniglobe Campus"}${event.is_team_event ? " · Team Event" : " · Individual"}`;
         document.getElementById("central-objective").textContent = event.objective || "Full guidelines, schedule, and registration details are available on the event page.";
 
-        // Highlights / Workshop topics or Rules count
         const highlightsEl = document.getElementById("central-highlights");
         highlightsEl.replaceChildren();
         const tags = [];
@@ -517,11 +569,9 @@
           highlightsEl.appendChild(pill);
         });
 
-        // Primary link to event page
         const exploreLink = document.getElementById("central-explore-link");
         exploreLink.href = `/${eventPageSlug(event.slug)}/`;
 
-        // Quick Register button
         const regBtn = document.getElementById("central-register-btn");
         if (event.is_open && !isFull) {
           regBtn.classList.remove("hidden");
@@ -537,7 +587,6 @@
           regBtn.classList.add("hidden");
         }
 
-        // Highlight active satellite card + connected rope
         document.querySelectorAll(".satellite-card").forEach((card) => {
           const match = String(card.dataset.eventId) === String(event.id);
           card.classList.toggle("is-active", match);
@@ -550,7 +599,7 @@
         scheduleRopeRedraw();
       }
 
-      // Draw Curved SVG Bezier Ropes from Central Hub Node to Every Floating Satellite Card
+      // Draw 5 Star-Radiating Bezier Ropes from Central Hub Perimeter to Each Satellite Perimeter
       function drawRopes() {
         const arena = document.getElementById("constellation-arena");
         const svg = document.getElementById("rope-svg");
@@ -571,26 +620,34 @@
         const satellites = arena.querySelectorAll(".satellite-card");
         satellites.forEach((sat) => {
           const sRect = sat.getBoundingClientRect();
+          if (sRect.width === 0 || sRect.height === 0) return;
           const sx = sRect.left - arenaRect.left + sRect.width / 2;
           const sy = sRect.top - arenaRect.top + sRect.height / 2;
 
-          // Anchor point on central node edge facing the satellite
-          const isAbove = sy < cy;
-          const startX = cx + (sx - cx) * 0.28;
-          const startY = isAbove ? (cRect.top - arenaRect.top + 6) : (cRect.bottom - arenaRect.top - 6);
+          const start = getRectAnchor(cRect, arenaRect, sx, sy);
+          const end = getRectAnchor(sRect, arenaRect, cx, cy);
 
-          // Anchor point on satellite edge facing the central node
-          const endX = sx;
-          const endY = isAbove ? (sRect.bottom - arenaRect.top - 6) : (sRect.top - arenaRect.top + 6);
+          // Organic outward bezier control points along exit normals
+          const dist = Math.hypot(end.x - start.x, end.y - start.y);
+          const pull = Math.min(85, Math.max(36, dist * 0.42));
 
-          // Organic S-curve rope control points with slight sag
-          const midY = (startY + endY) / 2;
-          const cp1x = startX;
-          const cp1y = midY;
-          const cp2x = endX;
-          const cp2y = midY;
+          const normalOffset = (side, amount) => {
+            if (side === "top") return { dx: 0, dy: -amount };
+            if (side === "bottom") return { dx: 0, dy: amount };
+            if (side === "left") return { dx: -amount, dy: 0 };
+            if (side === "right") return { dx: amount, dy: 0 };
+            return { dx: 0, dy: 0 };
+          };
 
-          const d = `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+          const n1 = normalOffset(start.side, pull);
+          const n2 = normalOffset(end.side, pull);
+
+          const cp1x = start.x + n1.dx;
+          const cp1y = start.y + n1.dy;
+          const cp2x = end.x + n2.dx;
+          const cp2y = end.y + n2.dy;
+
+          const d = `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${end.x.toFixed(1)} ${end.y.toFixed(1)}`;
 
           const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
           group.classList.add("rope-group");
@@ -599,30 +656,27 @@
             group.classList.add("is-highlighted");
           }
 
-          // Primary rope line
           const basePath = document.createElementNS("http://www.w3.org/2000/svg", "path");
           basePath.setAttribute("d", d);
           basePath.setAttribute("stroke", "url(#rope-grad-espresso)");
           basePath.setAttribute("stroke-width", "2.25");
           basePath.classList.add("rope-base");
 
-          // Animated flowing dashed fiber line
           const flowPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
           flowPath.setAttribute("d", d);
           flowPath.setAttribute("stroke", "#b88414");
           flowPath.setAttribute("stroke-width", "2");
           flowPath.classList.add("rope-flow");
 
-          // Rope knot anchors at both ends
           const knotStart = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          knotStart.setAttribute("cx", startX.toFixed(1));
-          knotStart.setAttribute("cy", startY.toFixed(1));
+          knotStart.setAttribute("cx", start.x.toFixed(1));
+          knotStart.setAttribute("cy", start.y.toFixed(1));
           knotStart.setAttribute("r", "4");
           knotStart.setAttribute("fill", "#1f1a17");
 
           const knotEnd = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          knotEnd.setAttribute("cx", endX.toFixed(1));
-          knotEnd.setAttribute("cy", endY.toFixed(1));
+          knotEnd.setAttribute("cx", end.x.toFixed(1));
+          knotEnd.setAttribute("cy", end.y.toFixed(1));
           knotEnd.setAttribute("r", "4.5");
           knotEnd.setAttribute("fill", "#f6be2c");
           knotEnd.setAttribute("stroke", "#1f1a17");
@@ -637,26 +691,28 @@
         if (ropeRaf) cancelAnimationFrame(ropeRaf);
         ropeRaf = requestAnimationFrame(() => {
           drawRopes();
-          // Re-measure after CSS drawer expansion settles
-          setTimeout(drawRopes, 320);
+          setTimeout(drawRopes, 340);
         });
       }
 
       window.addEventListener("resize", scheduleRopeRedraw, { passive: true });
 
-      function buildSatelliteCard(event) {
+      function buildSatelliteCard(event, starSlotIndex) {
+        const isFlagship = starSlotIndex === 0;
         const card = document.createElement("article");
-        card.className = "satellite-card p-5 sm:p-6 relative";
+        card.className = `satellite-card p-5 relative ${isFlagship ? "border-[#1f1a17]/30 ring-1 ring-[#f6be2c]/45" : ""}`;
         card.dataset.eventId = event.id;
+        card.dataset.starSlot = String(starSlotIndex);
         card.tabIndex = 0;
 
-        // Top badges
         const topRow = document.createElement("div");
         topRow.className = "flex items-center justify-between gap-2";
 
         const cat = document.createElement("span");
-        cat.className = "rounded-full border border-[#1f1a17]/14 bg-[#f4eadc] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#5c534b]";
-        cat.textContent = event.category || "Event";
+        cat.className = isFlagship
+          ? "rounded-full bg-[#1f1a17] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#f6be2c]"
+          : "rounded-full border border-[#1f1a17]/14 bg-[#f4eadc] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#5c534b]";
+        cat.textContent = isFlagship ? `★ ${event.category || "Flagship"}` : (event.category || "Event");
 
         const status = document.createElement("span");
         status.className = event.is_open
@@ -666,9 +722,8 @@
 
         topRow.append(cat, status);
 
-        // Title & compact meta
         const title = document.createElement("h3");
-        title.className = "font-editorial mt-3 text-xl sm:text-2xl font-semibold text-[#1f1a17] leading-snug";
+        title.className = "font-editorial mt-2.5 text-lg sm:text-xl font-semibold text-[#1f1a17] leading-snug";
         title.textContent = event.title;
 
         const meta = document.createElement("p");
@@ -680,7 +735,7 @@
         drawer.className = "satellite-desc-drawer";
 
         const drawerInner = document.createElement("div");
-        drawerInner.className = "satellite-desc-inner border-t border-[#1f1a17]/12 pt-3 space-y-3";
+        drawerInner.className = "satellite-desc-inner border-t border-[#1f1a17]/12 pt-3 space-y-2.5";
 
         const desc = document.createElement("p");
         desc.className = "text-xs leading-relaxed text-[#1f1a17]/85";
@@ -691,7 +746,7 @@
 
         const openLink = document.createElement("a");
         openLink.href = `/${eventPageSlug(event.slug)}/`;
-        openLink.className = "btn-gold px-4 py-2 text-[11px] uppercase tracking-wider no-underline inline-flex items-center gap-1.5";
+        openLink.className = "btn-gold px-3.5 py-1.5 text-[11px] uppercase tracking-wider no-underline inline-flex items-center gap-1.5";
         openLink.textContent = "Open Event →";
         openLink.addEventListener("click", (e) => e.stopPropagation());
         btnRow.appendChild(openLink);
@@ -699,7 +754,7 @@
         if (event.is_open) {
           const quickBtn = document.createElement("button");
           quickBtn.type = "button";
-          quickBtn.className = "btn-espresso px-3.5 py-2 text-[11px] uppercase tracking-wider cursor-pointer";
+          quickBtn.className = "btn-espresso px-3 py-1.5 text-[11px] uppercase tracking-wider cursor-pointer";
           quickBtn.textContent = userRegistrations.has(event.id) ? "✓ Registered" : "Register";
           quickBtn.disabled = userRegistrations.has(event.id);
           quickBtn.addEventListener("click", (e) => {
@@ -714,7 +769,6 @@
 
         card.append(topRow, title, meta, drawer);
 
-        // Hover (desktop) & Touch/Click (mobile/tablet) interactions
         card.addEventListener("mouseenter", () => setSpotlightEvent(event));
         card.addEventListener("focusin", () => setSpotlightEvent(event));
         card.addEventListener("click", () => setSpotlightEvent(event));
@@ -724,16 +778,24 @@
       }
 
       function renderEvents() {
-        const topContainer = document.getElementById("satellites-top");
-        const bottomContainer = document.getElementById("satellites-bottom");
-        topContainer.replaceChildren();
-        bottomContainer.replaceChildren();
+        for (let i = 0; i < 5; i++) {
+          const slot = document.getElementById(`star-slot-${i}`);
+          if (slot) {
+            slot.replaceChildren();
+            slot.classList.remove("hidden");
+          }
+        }
+        const overflowRow = document.getElementById("star-overflow-row");
+        overflowRow.replaceChildren();
+        overflowRow.classList.add("hidden");
 
-        const filtered = eventRows.filter((ev) => {
+        const rawFiltered = eventRows.filter((ev) => {
           if (activeFilter === "live") return Boolean(ev.is_open);
           if (activeFilter === "upcoming") return !ev.is_open;
           return true;
         });
+
+        const filtered = orderEventsForStar(rawFiltered);
 
         const liveCount = eventRows.filter((e) => e.is_open).length;
         document.getElementById("live-pill-text").textContent =
@@ -741,25 +803,30 @@
 
         if (filtered.length === 0) {
           document.getElementById("central-title").textContent = "No events in this filter";
-          document.getElementById("central-objective").textContent = "Switch back to All Events to view the full Uniglobe IT Club calendar.";
+          document.getElementById("central-objective").textContent = "Switch back to All Events to view the full Uniglobe IT Club constellation.";
           scheduleRopeRedraw();
           return;
         }
 
-        // Split satellite cards above and below the Central Spotlight Node
+        // Place first 5 events into the 5 star vertices (Slot 0 = Top Apex Hackathon)
         filtered.forEach((event, idx) => {
-          const card = buildSatelliteCard(event);
-          if (idx < 2) {
-            topContainer.appendChild(card);
+          const card = buildSatelliteCard(event, idx);
+          if (idx < 5) {
+            const slot = document.getElementById(`star-slot-${idx}`);
+            slot?.appendChild(card);
           } else {
-            bottomContainer.appendChild(card);
+            overflowRow.classList.remove("hidden");
+            overflowRow.appendChild(card);
           }
         });
 
-        // Default spotlight to the currently selected event or first live event
+        // Hide unused star slots if filtered to fewer than 5 events
+        for (let i = filtered.length; i < 5; i++) {
+          document.getElementById(`star-slot-${i}`)?.classList.add("hidden");
+        }
+
         const defaultEvent =
           filtered.find((e) => String(e.id) === String(spotlightEventId)) ||
-          filtered.find((e) => e.is_open) ||
           filtered[0];
 
         document.getElementById("events-stage").classList.remove("hidden");
@@ -783,7 +850,7 @@
         });
       });
 
-      // Registration Modal Logic (preserved from original events.html)
+      // Registration Modal Logic
       function beginRegistration(event) {
         if (!event.is_open) return;
         if (!signedInUser) {
