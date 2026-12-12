@@ -699,5 +699,27 @@
       renderFlashcards();
     })();
   </script>
+  <script>
+  (function () {
+    const loader = document.getElementById("editorial-loader");
+    if (!loader) return;
+
+    let dismissed = false;
+    function dismissLoader() {
+      if (dismissed) return;
+      dismissed = true;
+      loader.classList.add("loader-exit");
+      setTimeout(() => loader.remove(), 900);
+    }
+
+    // Dismiss smoothly after initial progress bar sweep + page load
+    window.addEventListener("load", () => {
+      setTimeout(dismissLoader, 950);
+    });
+
+    // Safety fallback so slow images never block the page
+    setTimeout(dismissLoader, 1800);
+  })();
+</script>
 </body>
 </html>
