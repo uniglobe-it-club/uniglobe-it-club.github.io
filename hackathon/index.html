@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore the Uniglobe IT Club Hackathon: team registration, 2-day sprint roadmap, jury pitch rules, and Uniglobe Hackathon 2.0 winners ERROR-404." />
-  <title>Hackathon — Uniglobe IT Club</title>
+  <meta name="description" content="Uniglobe Hackathon 3.0 (2027) at Uniglobe Seminar Hall — 30–35 teams (up to 4 members each), NPR 1,500 team registration, 2-day sprint roadmap, rules & regulations, and Uniglobe Hackathon 2.0 winners ERROR-404." />
+  <title>Uniglobe Hackathon 3.0 · 2027 — Uniglobe IT Club</title>
   <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,18 +40,7 @@
       letter-spacing: -0.02em;
     }
 
-    /* EDITORIAL SURFACES & BUTTONS */
-    .editorial-card {
-      background: var(--card-cream);
-      border: 1px solid var(--border-hairline);
-      border-radius: 22px;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
-    }
-    .editorial-card:hover {
-      border-color: rgba(31, 26, 23, 0.36);
-      box-shadow: 0 20px 38px -16px rgba(31, 26, 23, 0.18);
-    }
-
+    /* EDITORIAL BUTTONS */
     .btn-gold {
       background: var(--gold-cta);
       color: var(--ink-espresso);
@@ -83,40 +72,6 @@
     .btn-outline:hover:not(:disabled) {
       background: var(--ink-espresso);
       color: var(--bg-cream);
-    }
-
-    /* OVERRIDE DARK THEME RULES FROM /event-page.css TO MATCH CREAM / ESPRESSO / GOLD */
-    .event-page #event-page {
-      color: var(--ink-espresso) !important;
-    }
-    .event-page #event-page h1,
-    .event-page #event-page h2,
-    .event-page #event-page h3 {
-      font-family: 'Playfair Display', Georgia, serif !important;
-      color: var(--ink-espresso) !important;
-      letter-spacing: -0.02em;
-    }
-    .event-page #event-page p,
-    .event-page #event-page li,
-    .event-page #event-page span {
-      color: inherit;
-    }
-    .event-page #event-page [class*="bg-[#0"],
-    .event-page #event-page [class*="bg-zinc-9"],
-    .event-page #event-page [class*="bg-black"],
-    .event-page #event-page section,
-    .event-page #event-page article {
-      background-color: var(--card-cream) !important;
-      border-color: var(--border-hairline) !important;
-      color: var(--ink-espresso) !important;
-    }
-    .event-page #event-page button[data-register],
-    .event-page #event-page .register-btn,
-    .event-page #event-page button[class*="bg-[#76b900]"] {
-      background-color: var(--gold-cta) !important;
-      color: var(--ink-espresso) !important;
-      font-weight: 700 !important;
-      border: none !important;
     }
 
     /* SCROLL-DRIVEN SVG JOURNEY CONNECTOR */
@@ -201,8 +156,8 @@
       background: #ffffff;
       border: 1px solid var(--border-hairline);
       border-radius: 12px;
-      padding: 0.65rem 0.9rem;
-      font-size: 0.875rem;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.85rem;
       color: var(--ink-espresso);
       outline: none;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
@@ -224,48 +179,82 @@
       </a>
       <nav class="flex items-center gap-3 sm:gap-5 text-[11px] font-bold uppercase tracking-widest text-[#5c534b]" aria-label="Main navigation">
         <a class="transition hover:text-[#1f1a17] no-underline" href="#journey-section">Sprint Flow</a>
+        <a class="transition hover:text-[#1f1a17] no-underline" href="#rules-checkpoint">Rules</a>
+        <a class="transition hover:text-[#1f1a17] no-underline" href="#previous-winners">Winners</a>
         <a class="transition hover:text-[#1f1a17] no-underline" href="/events.html">All Events</a>
         <a class="btn-gold px-4 py-2 text-[11px] uppercase tracking-wider no-underline" href="/dashboard.html">Member Hub →</a>
       </nav>
     </div>
   </header>
 
-  <main class="event-page mx-auto min-h-[70vh] max-w-6xl px-5 py-10 sm:px-6 sm:py-14 space-y-20">
+  <!-- HIDDEN SUPABASE EVENT BRIDGE (KEEPS /event-page.js & DB REGISTRATION ACTIVE) -->
+  <div id="event-page" data-event-slug="hackathon" class="hidden" aria-hidden="true"></div>
 
-    <!-- 1. DYNAMIC SUPABASE EVENT CONTAINER (HYDRATED BY /event-page.js) -->
-    <section aria-label="Hackathon Overview">
-      <div id="event-page" data-event-slug="hackathon" role="status" class="editorial-card p-8 text-sm text-[#5c534b]">
-        Loading event...
-      </div>
-    </section>
+  <main class="mx-auto min-h-[75vh] max-w-6xl px-5 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-20 space-y-20">
 
-    <!-- 2. SCROLL-DRIVEN SVG JOURNEY TIMELINE: BEFORE DAY 1 -> DAY 1 -> DAY 2 -->
-    <section id="journey-section" class="space-y-10 scroll-mt-24">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#1f1a17]/15 pb-6">
-        <div class="space-y-1.5">
-          <span class="inline-block rounded-full bg-[#1f1a17] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#f6be2c]">
-            Official Hackathon Format
-          </span>
-          <h2 class="font-editorial text-3xl sm:text-5xl font-medium text-[#1f1a17]">
-            How the Hackathon <span class="italic text-[#5c534b]">Unfolds</span>
-          </h2>
-          <p class="text-sm text-[#5c534b] max-w-xl">
-            Scroll down to trace the full sprint line—from assembling your Uniglobe squad before Day 1 to the 10-minute jury pitch on Day 2.
-          </p>
+    <!-- 1. HERO + SCROLL-DRIVEN SVG JOURNEY (DAY 00 -> DAY 01 -> RULES MIDWAY -> DAY 02) -->
+    <section id="journey-section" class="space-y-12">
+
+      <!-- TOP HERO TITLE BLOCK -->
+      <div class="rounded-3xl border border-[#1f1a17]/16 bg-[#faf4eb] p-7 sm:p-11 shadow-[0_20px_44px_-20px_rgba(31,26,23,0.18)] space-y-7">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-block rounded-full bg-[#1f1a17] px-3.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#f6be2c]">
+                Flagship Campus Sprint · 2027 Edition
+              </span>
+              <span id="live-seats-pill" class="inline-block rounded-full bg-[#f4eadc] border border-[#1f1a17]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">
+                ~30–35 Teams · NPR 1,500 / Team
+              </span>
+            </div>
+
+            <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[4rem] font-semibold leading-[1.04] tracking-tight text-[#1f1a17]">
+              UNIGLOBE HACKATHON <span class="italic text-[#b88414]">3.0</span>
+              <span class="block sm:inline sm:ml-2 text-3xl sm:text-5xl font-medium text-[#5c534b]">2027</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-[#5c534b] max-w-2xl leading-relaxed">
+              Scroll down to trace the full sprint path at <strong class="text-[#1f1a17]">Uniglobe Seminar Hall</strong>—from assembling your squad before Day 1, through the 10-hour campus build day and rules checkpoint, to your 10-minute jury pitch on Day 2.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+            <button type="button" id="hero-register-btn" class="btn-gold px-6 py-3.5 text-xs uppercase tracking-widest shadow-md">
+              Register Squad (2–4) · NPR 1,500 →
+            </button>
+
+            <!-- LIVE SCROLL PERCENTAGE READOUT -->
+            <div class="flex items-center justify-center gap-2.5 rounded-xl border border-[#1f1a17]/16 bg-[#f4eadc] px-4 py-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#f6be2c] ring-4 ring-[#f6be2c]/30"></span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b]">Path Drawn:</span>
+              <span id="journey-percent-label" class="font-editorial text-base font-bold text-[#1f1a17]">0%</span>
+            </div>
+          </div>
         </div>
 
-        <!-- LIVE SCROLL PERCENTAGE READOUT -->
-        <div class="flex items-center gap-3 self-start sm:self-end rounded-2xl border border-[#1f1a17]/16 bg-[#faf4eb] px-4 py-2.5 shadow-sm">
-          <span class="h-2.5 w-2.5 rounded-full bg-[#f6be2c] ring-4 ring-[#f6be2c]/25"></span>
-          <div class="text-xs">
-            <span class="font-bold uppercase tracking-wider text-[#5c534b]">Path Drawn:</span>
-            <span id="journey-percent-label" class="ml-1 font-editorial text-base font-bold text-[#1f1a17]">0%</span>
+        <!-- KEY LOGISTICS STRIP: VENUE, TEAM CAPACITY & ENTRY FEE -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2 border-t border-[#1f1a17]/12">
+          <div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/75 px-4 py-3.5">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Venue</div>
+            <div class="mt-1 font-editorial text-lg font-semibold text-[#1f1a17]">Uniglobe Seminar Hall</div>
+          </div>
+          <div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/75 px-4 py-3.5">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Team Capacity</div>
+            <div class="mt-1 font-editorial text-lg font-semibold text-[#1f1a17]">~30–35 Teams <span class="font-sans text-xs font-semibold text-[#5c534b]">(4 Each)</span></div>
+          </div>
+          <div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/75 px-4 py-3.5">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Registration Fee</div>
+            <div class="mt-1 font-editorial text-lg font-semibold text-[#1f1a17]">NPR 1,500 <span class="font-sans text-xs font-semibold text-[#5c534b]">/ Team</span></div>
+          </div>
+          <div class="rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/75 px-4 py-3.5">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Eligibility</div>
+            <div class="mt-1 font-editorial text-lg font-semibold text-[#1f1a17]">All Grades <span class="font-sans text-xs font-semibold text-[#5c534b]">· Any Section &amp; Faculty</span></div>
           </div>
         </div>
       </div>
 
       <!-- INTERACTIVE SVG CONNECTOR STAGE -->
-      <div id="journey-stage" class="journey-stage py-4 sm:py-8">
+      <div id="journey-stage" class="journey-stage py-2 sm:py-6">
         <svg id="journey-svg" class="journey-svg-layer" aria-hidden="true">
           <defs>
             <linearGradient id="journeyGoldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -315,20 +304,20 @@
             <div class="journey-card col-start-2 md:col-start-1 md:text-right">
               <div class="flex flex-wrap items-center md:justify-end gap-2 mb-3">
                 <span class="px-3 py-1 rounded-full bg-[#1f1a17] text-[#f4eadc] text-[10px] font-bold uppercase tracking-widest">
-                  Before Day 01 · Registration
+                  Day 00 · Before Day 1
                 </span>
-                <span class="text-xs font-semibold text-[#5c534b]">Squad of 2–4 Students</span>
+                <span class="text-xs font-semibold text-[#5c534b]">NPR 1,500 / Team · 2–4 Students</span>
               </div>
-              <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1f1a17]">
-                Register &amp; Get Your Uniglobe Squad Ready
-              </h3>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1f1a17]">
+                Register &amp; Get Your Uniglobe Team Ready
+              </h2>
               <p class="mt-2.5 text-sm text-[#5c534b] leading-relaxed">
-                Form a team of <strong>2 to 4 students</strong> from Uniglobe Secondary School / College. Open across <strong>any grade, any section, and any faculty</strong>—mix coders, designers, and presenters across classes to build your strongest squad before Day 1 begins.
+                Form a squad of <strong>2 to 4 students</strong> (up to 4 members per team, ~30–35 teams total) from Uniglobe Secondary School / College across <strong>any grade, any section, and any faculty</strong>. Complete the online squad form and pay <strong>NPR 1,500 per team</strong> to lock your seat.
               </p>
               <div class="mt-4 flex flex-wrap md:justify-end gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">NPR 1,500 / Squad</span>
                 <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">2–4 Members</span>
-                <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">Any Grade &amp; Section</span>
-                <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">Any Faculty</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">Any Grade, Section &amp; Faculty</span>
               </div>
             </div>
 
@@ -352,107 +341,255 @@
                 <span class="px-3 py-1 rounded-full bg-[#f6be2c] text-[#1f1a17] text-[10px] font-bold uppercase tracking-widest">
                   Day 01 · The Building Day
                 </span>
-                <span class="text-xs font-semibold text-[#5c534b]">~10 Hours Sprint + Breaks</span>
+                <span class="text-xs font-semibold text-[#5c534b]">Uniglobe Seminar Hall · ~10 Hours</span>
               </div>
-              <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1f1a17]">
+              <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1f1a17]">
                 10-Hour Build Sprint &amp; Pre-Departure Submission
-              </h3>
+              </h2>
               <p class="mt-2.5 text-sm text-[#5c534b] leading-relaxed">
-                Dedicated campus building day running approximately <strong>10 hours</strong> with scheduled refreshment and recharge breaks. Code, prototype, and test your working solution—then <strong>submit your completed project before leaving</strong> at the end of Day 1.
+                Gather at <strong>Uniglobe Seminar Hall</strong> for an intensive ~<strong>10-hour building day</strong> with scheduled refreshment breaks. Code, prototype, and test your working solution—then <strong>submit your completed project before leaving</strong> at the end of Day 1.
               </p>
               <div class="mt-4 flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">~10 Hours Building</span>
-                <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">Scheduled Breaks</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">Uniglobe Seminar Hall</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">~10 Hours + Breaks</span>
                 <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">Submit Before Leaving</span>
               </div>
             </div>
           </article>
 
+          <!-- MIDWAY CHECKPOINT: RULES & REGULATIONS -->
+          <article id="rules-checkpoint" class="journey-step scroll-mt-28 grid grid-cols-[58px_1fr] md:grid-cols-[1fr_76px_1fr] items-center gap-5 md:gap-8" data-stage="2">
+            <div class="journey-card col-start-2 md:col-start-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-[#1f1a17] text-[#f6be2c] text-[10px] font-bold uppercase tracking-widest">
+                  Play Fair · Build Boldly
+                </span>
+                <span class="text-xs font-semibold text-[#5c534b]">Mid-Sprint Checkpoint</span>
+              </div>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1f1a17]">
+                Rules &amp; Regulations
+              </h2>
+              <ol class="mt-4 space-y-2.5 text-xs sm:text-sm text-[#5c534b] list-none p-0 m-0">
+                <li class="flex items-start gap-2.5">
+                  <span class="font-bold text-[#b88414] shrink-0">01</span>
+                  <span>Teams of <strong class="text-[#1f1a17]">2 to 4 Uniglobe students</strong> only (~30–35 teams max across any grade, section, or faculty). Registration fee is <strong class="text-[#1f1a17]">NPR 1,500 per team</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="font-bold text-[#b88414] shrink-0">02</span>
+                  <span>All code and designs must be created during the official <strong class="text-[#1f1a17]">Day 1 building window</strong> at Uniglobe Seminar Hall; open-source libraries and AI APIs are allowed with attribution.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="font-bold text-[#b88414] shrink-0">03</span>
+                  <span>Final project must be <strong class="text-[#1f1a17]">submitted before leaving</strong> the venue on Day 1.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="font-bold text-[#b88414] shrink-0">04</span>
+                  <span>Day 2 jury pitch is strictly <strong class="text-[#1f1a17]">10 minutes</strong>: <strong class="text-[#1f1a17]">8 minutes presentation + 2 minutes Q&amp;A</strong>.</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="col-start-1 row-start-1 md:col-start-2 flex justify-center">
+              <div class="journey-node" data-waypoint="2" aria-label="Rules and Regulations">§</div>
+            </div>
+
+            <div class="hidden md:block md:col-start-3"></div>
+          </article>
+
           <!-- STAGE 02: DAY 2 (JURY PITCH & FINALE) -->
-          <article class="journey-step grid grid-cols-[58px_1fr] md:grid-cols-[1fr_76px_1fr] items-center gap-5 md:gap-8" data-stage="2">
-            <div class="journey-card col-start-2 md:col-start-1 md:text-right">
-              <div class="flex flex-wrap items-center md:justify-end gap-2 mb-3">
+          <article class="journey-step grid grid-cols-[58px_1fr] md:grid-cols-[1fr_76px_1fr] items-center gap-5 md:gap-8" data-stage="3">
+            <div class="hidden md:block md:col-start-1"></div>
+
+            <div class="col-start-1 row-start-1 md:col-start-2 flex justify-center">
+              <div class="journey-node" data-waypoint="3">02</div>
+            </div>
+
+            <div class="journey-card col-start-2 md:col-start-3">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
                 <span class="px-3 py-1 rounded-full bg-[#1f1a17] text-[#f6be2c] text-[10px] font-bold uppercase tracking-widest">
                   Day 02 · Pitch &amp; Finale
                 </span>
                 <span class="text-xs font-semibold text-[#5c534b]">8 Min Present + 2 Min Q&amp;A</span>
               </div>
-              <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1f1a17]">
-                10-Min Jury Pitch, Winners &amp; Closing Photo Session
-              </h3>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#1f1a17]">
+                10-Min Jury Pitch, Winners &amp; Photo Session
+              </h2>
               <p class="mt-2.5 text-sm text-[#5c534b] leading-relaxed">
-                Take the stage to pitch your idea and live demo to the <strong>jury panel</strong> in a strict <strong>10-minute slot</strong> (<strong>8 minutes presentation + 2 minutes Q&amp;A</strong>). Concludes with the official <strong>winners announcement</strong> and <strong>all-teams photo session</strong>.
+                Pitch your working solution to the <strong>jury panel</strong> at Uniglobe Seminar Hall in a <strong>10-minute presentation</strong> (<strong>8 minutes present + 2 minutes Q&amp;A</strong>), followed by the official <strong>winners announcement</strong> and <strong>closing photo session</strong> at last.
               </p>
-              <div class="mt-4 flex flex-wrap md:justify-end gap-2">
+              <div class="mt-4 flex flex-wrap gap-2">
                 <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">8 Min Presentation</span>
                 <span class="px-2.5 py-1 rounded-lg bg-[#f4eadc] border border-[#1f1a17]/15 text-[11px] font-semibold text-[#1f1a17]">2 Min Jury Q&amp;A</span>
                 <span class="px-2.5 py-1 rounded-lg bg-[#f6be2c]/35 border border-[#1f1a17]/20 text-[11px] font-bold text-[#1f1a17]">Winners &amp; Photo Session</span>
               </div>
             </div>
-
-            <div class="col-start-1 row-start-1 md:col-start-2 flex justify-center">
-              <div class="journey-node" data-waypoint="2">02</div>
-            </div>
-
-            <div class="hidden md:block md:col-start-3"></div>
           </article>
 
         </div>
       </div>
     </section>
 
+    <!-- 2. PREVIOUS WINNERS (AT THE BOTTOM ONLY, RIGHT ABOVE FOOTER) -->
+    <section id="previous-winners" class="scroll-mt-24 pt-4">
+      <div class="rounded-3xl border border-[#1f1a17]/20 bg-[#1f1a17] p-8 sm:p-10 text-[#f4eadc] shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-[#f6be2c] text-[#1f1a17] text-[10px] font-bold uppercase tracking-widest">
+                The Hall of Fame · Previous Winners
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-semibold uppercase tracking-widest text-[#f4eadc]/85">
+                Uniglobe Hackathon 2.0
+              </span>
+            </div>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-medium text-white">
+              Team <span class="italic text-[#f6be2c]">ERROR-404</span>
+            </h2>
+            <p class="text-sm text-[#f4eadc]/80">
+              Champions of <strong class="text-white">Uniglobe Hackathon 2.0</strong> — <strong class="text-[#f6be2c]">Grade 11 · Section S1</strong>.
+            </p>
+          </div>
+
+          <div class="shrink-0 rounded-2xl border border-[#f6be2c]/35 bg-white/[0.05] px-6 py-5 text-left md:text-right space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#f6be2c]">Hackathon 2.0 Champions</div>
+            <div class="font-editorial text-2xl sm:text-3xl font-semibold text-white">ERROR-404</div>
+            <div class="text-xs font-semibold text-[#f4eadc]/75">Grade 11 · Section S1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
+  <!-- 3. FOOTER AT THE BOTTOM -->
   <footer class="border-t border-[#1f1a17]/15 bg-[#faf4eb] py-8 text-center text-xs text-[#5c534b]">
     Uniglobe IT Club · Kamaladi, Kathmandu
   </footer>
 
-  <!-- EVENT REGISTRATION MODAL (EXACT IDs & INPUTS FOR /event-page.js) -->
+  <!-- EVENT REGISTRATION MODAL: TEAM ROSTER + NPR 1,500 QR PAYMENT -->
   <div id="event-registration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1f1a17]/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="registration-title">
-    <div class="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 shadow-2xl sm:p-8 text-[#1f1a17]">
+    <div class="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#1f1a17]/20 bg-[#faf4eb] p-6 shadow-2xl sm:p-8 text-[#1f1a17]">
       <div class="mb-5 flex items-center justify-between gap-4 border-b border-[#1f1a17]/12 pb-4">
         <div>
-          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5c534b]">Event Registration · Squad of 2–4</p>
-          <h2 id="registration-title" class="font-editorial mt-1 text-2xl font-medium text-[#1f1a17]"></h2>
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5c534b]">Uniglobe Hackathon 3.0 · NPR 1,500 / Team</p>
+          <h2 id="registration-title" class="font-editorial mt-1 text-2xl font-medium text-[#1f1a17]">Squad Registration &amp; Payment</h2>
         </div>
         <button id="close-registration" type="button" class="rounded-lg border border-[#1f1a17]/20 px-3 py-1.5 text-xs font-bold text-[#1f1a17] hover:bg-[#1f1a17] hover:text-[#f4eadc] transition cursor-pointer" aria-label="Close registration">✕</button>
       </div>
-      <form id="registration-form" class="grid gap-3.5 sm:grid-cols-2">
+
+      <form id="registration-form" class="space-y-5">
         <input id="registration-event-id" type="hidden" />
-        <label class="text-xs font-semibold text-[#5c534b]">Full name
-          <input id="registration-name" required maxlength="120" autocomplete="name" class="editorial-input mt-1" />
-        </label>
-        <label class="text-xs font-semibold text-[#5c534b]">College email
-          <input id="registration-email" type="email" readonly class="editorial-input mt-1 bg-[#f4eadc]/70 opacity-75" />
-        </label>
-        <label class="text-xs font-semibold text-[#5c534b]">Phone
-          <input id="registration-phone" required maxlength="40" autocomplete="tel" class="editorial-input mt-1" />
-        </label>
-        <label class="text-xs font-semibold text-[#5c534b]">Grade
-          <select id="registration-grade" required class="editorial-input mt-1">
-            <option value="">Select grade</option>
-            <option>Grade 11</option>
-            <option>Grade 12</option>
-          </select>
-        </label>
-        <label class="text-xs font-semibold text-[#5c534b]">Faculty / Stream
-          <input id="registration-stream" maxlength="80" class="editorial-input mt-1" />
-        </label>
-        <label class="text-xs font-semibold text-[#5c534b]">Class timing
-          <input id="registration-class-timing" maxlength="80" class="editorial-input mt-1" />
-        </label>
-        <label class="text-xs font-semibold text-[#5c534b]">Section
-          <input id="registration-section" maxlength="40" class="editorial-input mt-1" />
-        </label>
-        <label id="registration-team-wrap" class="hidden text-xs font-semibold text-[#5c534b]">Team name (2–4 members)
-          <input id="registration-team" maxlength="120" class="editorial-input mt-1" />
-        </label>
-        <label class="text-xs font-semibold text-[#5c534b] sm:col-span-2">Team members &amp; notes (optional)
-          <textarea id="registration-notes" maxlength="1000" rows="2" placeholder="List your 2–4 team members (Name, Grade, Section)..." class="editorial-input mt-1"></textarea>
-        </label>
-        <div class="flex justify-end gap-2.5 pt-3 sm:col-span-2 border-t border-[#1f1a17]/12">
+
+        <!-- STEP 1: TEAM & LEADER DETAILS -->
+        <div class="space-y-3">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#1f1a17]">1. Team &amp; Leader Details</div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label id="registration-team-wrap" class="text-xs font-semibold text-[#5c534b]">Team name *
+              <input id="registration-team" required maxlength="120" placeholder="e.g., ERROR-404" class="editorial-input mt-1" />
+            </label>
+            <label class="text-xs font-semibold text-[#5c534b]">Team Leader Full Name *
+              <input id="registration-name" required maxlength="120" autocomplete="name" class="editorial-input mt-1" />
+            </label>
+            <label class="text-xs font-semibold text-[#5c534b]">Leader College Email *
+              <input id="registration-email" type="email" readonly class="editorial-input mt-1 bg-[#f4eadc]/70 opacity-75" />
+            </label>
+            <label class="text-xs font-semibold text-[#5c534b]">Leader Phone *
+              <input id="registration-phone" required maxlength="40" autocomplete="tel" placeholder="98XXXXXXXX" class="editorial-input mt-1" />
+            </label>
+            <label class="text-xs font-semibold text-[#5c534b]">Leader Grade *
+              <select id="registration-grade" required class="editorial-input mt-1">
+                <option value="">Select grade</option>
+                <option>Grade 11</option>
+                <option>Grade 12</option>
+              </select>
+            </label>
+            <label class="text-xs font-semibold text-[#5c534b]">Leader Section *
+              <input id="registration-section" required maxlength="40" placeholder="e.g., S1 / M2" class="editorial-input mt-1" />
+            </label>
+            <label class="text-xs font-semibold text-[#5c534b]">Faculty / Stream
+              <input id="registration-stream" maxlength="80" placeholder="Science / Management" class="editorial-input mt-1" />
+            </label>
+            <label class="text-xs font-semibold text-[#5c534b]">Class Timing
+              <input id="registration-class-timing" maxlength="80" placeholder="Morning / Day" class="editorial-input mt-1" />
+            </label>
+          </div>
+        </div>
+
+        <!-- STEP 2: SQUAD MEMBERS (2–4 TOTAL) -->
+        <div class="space-y-3 border-t border-[#1f1a17]/12 pt-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#1f1a17]">2. Squad Members (2–4 Students Total)</span>
+            <span class="text-[11px] text-[#5c534b]">Any grade, section &amp; faculty</span>
+          </div>
+          <div class="grid gap-2.5 sm:grid-cols-3">
+            <label class="text-xs font-semibold text-[#5c534b]">Member 2 (Required) *
+              <input id="member-2-info" required maxlength="120" placeholder="Full Name · Grade & Sec" class="editorial-input mt-1" />
+            </label>
+            <label class="text-xs font-semibold text-[#5c534b]">Member 3 (Optional)
+              <input id="member-3-info" maxlength="120" placeholder="Full Name · Grade & Sec" class="editorial-input mt-1" />
+            </label>
+            <label class="text-xs font-semibold text-[#5c534b]">Member 4 (Optional)
+              <input id="member-4-info" maxlength="120" placeholder="Full Name · Grade & Sec" class="editorial-input mt-1" />
+            </label>
+          </div>
+        </div>
+
+        <!-- STEP 3: NPR 1,500 TEAM PAYMENT & PROOF -->
+        <div class="space-y-3 rounded-2xl border border-[#1f1a17]/16 bg-[#f4eadc]/80 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#1f1a17]">3. Team Entry Fee · NPR 1,500</span>
+            <span class="rounded-full bg-[#1f1a17] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#f6be2c]">One Payment Per Squad</span>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-[136px_1fr] items-center">
+            <!-- QR CODE BOX (Drop /payment-qr.png in repo root) -->
+            <div class="flex flex-col items-center justify-center rounded-xl border border-[#1f1a17]/15 bg-white p-2.5 text-center">
+              <img
+                src="/payment-qr.png"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                alt="Uniglobe IT Club Payment QR"
+                class="h-28 w-28 object-contain"
+              />
+              <div class="hidden flex h-28 w-28 flex-col items-center justify-center rounded-lg border border-dashed border-[#1f1a17]/25 bg-[#faf4eb] p-2 text-[10px] text-[#5c534b]">
+                <span class="font-bold text-[#1f1a17]">Scan Club QR</span>
+                <span class="mt-1">eSewa / Khalti / Fonepay</span>
+                <span class="mt-1 font-bold text-[#b88414]">NPR 1,500</span>
+              </div>
+              <span class="mt-1.5 text-[10px] font-bold text-[#1f1a17]">NPR 1,500</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <p class="text-xs text-[#5c534b] leading-relaxed">
+                Scan the QR with <strong class="text-[#1f1a17]">eSewa, Khalti, or Mobile Banking</strong> and write your <strong class="text-[#1f1a17]">Team Name</strong> in the payment remarks, then enter the Transaction ID below.
+              </p>
+              <div class="grid gap-2.5 sm:grid-cols-2">
+                <label class="text-xs font-semibold text-[#5c534b]">Payment Method *
+                  <select id="payment-method" required class="editorial-input mt-1">
+                    <option value="">Select method</option>
+                    <option value="eSewa">eSewa</option>
+                    <option value="Khalti">Khalti</option>
+                    <option value="Fonepay / Bank Transfer">Fonepay / Bank Transfer</option>
+                    <option value="Cash at IT Club Desk">Cash at IT Club Desk</option>
+                  </select>
+                </label>
+                <label class="text-xs font-semibold text-[#5c534b]">Transaction ID / Ref *
+                  <input id="payment-txn-id" required maxlength="80" placeholder="e.g., 08ABC123 / Cash" class="editorial-input mt-1" />
+                </label>
+              </div>
+              <label class="block text-xs font-semibold text-[#5c534b]">Upload Payment Screenshot (Recommended)
+                <input id="payment-receipt-file" type="file" accept="image/*" class="mt-1 block w-full text-xs text-[#5c534b] file:mr-3 file:rounded-lg file:border-0 file:bg-[#1f1a17] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#f4eadc] hover:file:opacity-90 cursor-pointer" />
+                <span id="receipt-upload-status" class="mt-1 block text-[11px] font-semibold text-[#5c534b]"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- HIDDEN SERIALIZED NOTES FIELD READ AUTOMATICALLY BY /event-page.js -->
+        <textarea id="registration-notes" class="hidden" maxlength="1000"></textarea>
+
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-[#1f1a17]/12">
           <button type="button" id="cancel-registration" class="btn-outline px-4 py-2 text-xs uppercase tracking-wider">Cancel</button>
-          <button id="submit-registration" type="submit" class="btn-gold px-5 py-2.5 text-xs uppercase tracking-wider">Confirm Registration →</button>
+          <button id="submit-registration" type="submit" class="btn-gold px-5 py-2.5 text-xs uppercase tracking-wider">Confirm Registration · NPR 1,500 →</button>
         </div>
       </form>
     </div>
@@ -471,7 +608,7 @@
   <script src="/supabase-config.js"></script>
   <script src="/event-page.js"></script>
 
-  <!-- SCROLL-DRIVEN SVG JOURNEY CONNECTOR + HALL OF FAME PLACEHOLDER SYNC -->
+  <!-- SCROLL-DRIVEN SVG JOURNEY CONNECTOR + SQUAD/PAYMENT SERIALIZER -->
   <script>
     (function () {
       "use strict";
@@ -484,31 +621,111 @@
       const percentLabel = document.getElementById("journey-percent-label");
       const steps = Array.from(document.querySelectorAll(".journey-step"));
       const waypoints = Array.from(document.querySelectorAll("[data-waypoint]"));
+      const heroRegBtn = document.getElementById("hero-register-btn");
+      const hiddenEventPage = document.getElementById("event-page");
 
-      // Replace seeded "Team Syntax / CampusPulse AI" placeholder inside #event-page Hall of Fame
-      function syncWinnerPlaceholder() {
-        const root = document.getElementById("event-page");
-        if (!root || !root.textContent.includes("Team Syntax")) return;
+      // Squad & Payment fields serialized into #registration-notes so /event-page.js saves everything cleanly
+      const m2Input = document.getElementById("member-2-info");
+      const m3Input = document.getElementById("member-3-info");
+      const m4Input = document.getElementById("member-4-info");
+      const payMethodInput = document.getElementById("payment-method");
+      const payTxnInput = document.getElementById("payment-txn-id");
+      const receiptFileInput = document.getElementById("payment-receipt-file");
+      const receiptStatus = document.getElementById("receipt-upload-status");
+      const notesField = document.getElementById("registration-notes");
+      let uploadedReceiptUrl = "";
 
-        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-        let node;
-        while ((node = walker.nextNode())) {
-          const val = node.nodeValue;
-          if (!val) continue;
-          if (val.trim() === "2025") {
-            node.nodeValue = val.replace("2025", "Hackathon 2.0");
-          } else if (val.includes("Team Syntax")) {
-            node.nodeValue = val.replace("Team Syntax", "ERROR-404");
-          } else if (val.includes("CampusPulse AI")) {
-            node.nodeValue = val.replace("CampusPulse AI", "Grade 11 · Section S1");
+      function syncSerializedNotes() {
+        if (!notesField) return;
+        const lines = [
+          `Member 2: ${(m2Input?.value || "").trim() || "N/A"}`,
+          m3Input?.value.trim() ? `Member 3: ${m3Input.value.trim()}` : null,
+          m4Input?.value.trim() ? `Member 4: ${m4Input.value.trim()}` : null,
+          `Fee: NPR 1,500 | Method: ${(payMethodInput?.value || "").trim() || "Pending"} | Txn ID: ${(payTxnInput?.value || "").trim() || "Pending"}`,
+          uploadedReceiptUrl ? `Receipt: ${uploadedReceiptUrl}` : null
+        ].filter(Boolean);
+        notesField.value = lines.join(" | ").slice(0, 1000);
+      }
+
+      [m2Input, m3Input, m4Input, payMethodInput, payTxnInput].forEach((el) => {
+        el?.addEventListener("input", syncSerializedNotes);
+        el?.addEventListener("change", syncSerializedNotes);
+      });
+
+      // Upload payment screenshot immediately to Supabase Storage bucket 'payment-proofs'
+      if (receiptFileInput) {
+        receiptFileInput.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+
+          if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) {
+            if (receiptStatus) receiptStatus.textContent = "Receipt attached (save Transaction ID above).";
+            return;
+          }
+
+          try {
+            if (receiptStatus) receiptStatus.textContent = "Uploading payment screenshot...";
+            const client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+            const ext = (file.name.split(".").pop() || "png").replace(/[^a-zA-Z0-9]/g, "");
+            const filePath = `hackathon-3/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+            const { error } = await client.storage.from("payment-proofs").upload(filePath, file, { upsert: true });
+            if (error) throw error;
+
+            const { data } = client.storage.from("payment-proofs").getPublicUrl(filePath);
+            uploadedReceiptUrl = data?.publicUrl || "";
+            syncSerializedNotes();
+            if (receiptStatus) receiptStatus.textContent = "✓ Payment screenshot uploaded & attached.";
+          } catch (err) {
+            console.warn("Receipt upload fallback:", err);
+            if (receiptStatus) receiptStatus.textContent = "Could not upload image—ensure your Transaction ID is entered above.";
+          }
+        });
+      }
+
+      function syncHeroRegistrationBridge() {
+        if (!hiddenEventPage || !heroRegBtn) return;
+        const innerBtn = hiddenEventPage.querySelector("button");
+        if (innerBtn) {
+          const label = innerBtn.textContent.trim();
+          if (label && !label.toLowerCase().includes("coming soon")) {
+            heroRegBtn.textContent = label.includes("→") ? label : `${label} · NPR 1,500 →`;
+          }
+          heroRegBtn.disabled = innerBtn.disabled;
+          if (innerBtn.disabled) {
+            heroRegBtn.classList.add("opacity-60", "cursor-not-allowed");
           }
         }
       }
 
-      if (!stage || !svg || !pathBg || !pathActive || waypoints.length < 3) return;
+      if (heroRegBtn) {
+        heroRegBtn.addEventListener("click", () => {
+          syncSerializedNotes();
+          const innerBtn = hiddenEventPage?.querySelector("button");
+          if (innerBtn && !innerBtn.disabled) {
+            innerBtn.click();
+            document.getElementById("registration-team-wrap")?.classList.remove("hidden");
+            return;
+          }
+          const modal = document.getElementById("event-registration-modal");
+          const titleEl = document.getElementById("registration-title");
+          if (titleEl && !titleEl.textContent.trim()) {
+            titleEl.textContent = "Uniglobe Hackathon 3.0 · 2027";
+          }
+          document.getElementById("registration-team-wrap")?.classList.remove("hidden");
+          modal?.classList.remove("hidden");
+        });
+      }
+
+      if (hiddenEventPage && "MutationObserver" in window) {
+        const obs = new MutationObserver(syncHeroRegistrationBridge);
+        obs.observe(hiddenEventPage, { childList: true, subtree: true });
+      }
+
+      if (!stage || !svg || !pathBg || !pathActive || waypoints.length < 4) return;
 
       let totalLength = 0;
-      let waypointRatios = [0, 0.5, 1];
+      let waypointRatios = [0, 0.33, 0.66, 1];
       let rafPending = false;
 
       function buildJourneyGeometry() {
@@ -529,29 +746,29 @@
         });
 
         const isDesktop = window.innerWidth >= 768;
-        const curveSwing = isDesktop ? Math.min(84, width * 0.085) : 18;
+        const curveSwing = isDesktop ? Math.min(82, width * 0.08) : 16;
 
-        const p0 = pts[0];
-        const p1 = pts[1];
-        const p2 = pts[2];
+        const segments = [`M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const curr = pts[i];
+          const next = pts[i + 1];
+          const midY = (curr.y + next.y) / 2;
+          const dir = i % 2 === 0 ? -1 : 1;
+          segments.push(
+            `C ${(curr.x + dir * curveSwing).toFixed(1)} ${midY.toFixed(1)}, ${(next.x - dir * curveSwing).toFixed(1)} ${midY.toFixed(1)}, ${next.x.toFixed(1)} ${next.y.toFixed(1)}`
+          );
+        }
 
-        const midY1 = (p0.y + p1.y) / 2;
-        const midY2 = (p1.y + p2.y) / 2;
-
-        const d = [
-          `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)}`,
-          `C ${(p0.x - curveSwing).toFixed(1)} ${midY1.toFixed(1)}, ${(p1.x + curveSwing).toFixed(1)} ${midY1.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`,
-          `C ${(p1.x + curveSwing).toFixed(1)} ${midY2.toFixed(1)}, ${(p2.x - curveSwing).toFixed(1)} ${midY2.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`
-        ].join(" ");
-
+        const d = segments.join(" ");
         pathBg.setAttribute("d", d);
         pathActive.setAttribute("d", d);
 
         totalLength = pathActive.getTotalLength();
         pathActive.style.strokeDasharray = `${totalLength}`;
 
-        const spanY = Math.max(p2.y - p0.y, 1);
-        waypointRatios = pts.map((pt) => Math.max(0, Math.min(1, (pt.y - p0.y) / spanY)));
+        const firstY = pts[0].y;
+        const spanY = Math.max(pts[pts.length - 1].y - firstY, 1);
+        waypointRatios = pts.map((pt) => Math.max(0, Math.min(1, (pt.y - firstY) / spanY)));
 
         updateJourneyProgress();
       }
@@ -605,20 +822,11 @@
       window.addEventListener("scroll", onScrollOrResize, { passive: true });
       window.addEventListener("resize", buildJourneyGeometry, { passive: true });
       window.addEventListener("load", () => {
-        syncWinnerPlaceholder();
+        syncHeroRegistrationBridge();
         buildJourneyGeometry();
       });
 
-      const eventPageEl = document.getElementById("event-page");
-      if (eventPageEl && "MutationObserver" in window) {
-        const observer = new MutationObserver(() => {
-          syncWinnerPlaceholder();
-          buildJourneyGeometry();
-        });
-        observer.observe(eventPageEl, { childList: true, subtree: true });
-      }
-
-      syncWinnerPlaceholder();
+      syncHeroRegistrationBridge();
       buildJourneyGeometry();
     })();
   </script>
