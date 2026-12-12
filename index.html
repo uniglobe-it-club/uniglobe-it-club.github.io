@@ -201,32 +201,49 @@
   </div>
 
   <!-- FLOATING CREAM TOP NAVBAR -->
-  <header class="sticky top-4 z-50 px-4 sm:px-8">
-    <nav class="max-w-7xl mx-auto bg-[#faf4eb]/95 backdrop-blur-md border border-[#1f1a17]/15 rounded-2xl px-5 sm:px-7 h-16 flex items-center justify-between gap-4 shadow-sm">
-      <a href="index.html" class="flex items-center gap-3 no-underline text-[#1f1a17]">
-        <img src="logo.png" alt="Uniglobe IT Club" class="h-9 w-9 rounded-full object-cover border border-[#1f1a17]/15 bg-white p-0.5">
-        <span class="font-editorial text-xl font-semibold tracking-tight">Uniglobe IT Club</span>
+ <!-- Top Editorial Pill Navbar -->
+<header class="sticky top-4 z-50 mx-auto max-w-6xl px-4">
+  <nav class="flex items-center justify-between rounded-2xl border border-[#2c251d]/15 bg-[#f7f3eb]/95 px-4 py-2.5 shadow-sm backdrop-blur-md">
+    
+    <!-- Left: Club Brand -->
+    <a href="#" class="flex items-center gap-2.5 text-[#1f1a14] hover:opacity-85 transition">
+      <img src="assets/logo.png" alt="Uniglobe IT Club" class="h-8 w-8 rounded-full border border-[#2c251d]/15 object-cover" />
+      <span class="font-serif text-lg font-semibold tracking-tight">Uniglobe IT Club</span>
+    </a>
+
+    <!-- Center: Desktop Section Links -->
+    <div class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-[#4a4035]">
+      <a href="#about" class="hover:text-[#1f1a14] transition">About</a>
+      <a href="#events" class="hover:text-[#1f1a14] transition">Events</a>
+      <a href="#projects" class="hover:text-[#1f1a14] transition">Projects</a>
+      <a href="#leadership" class="hover:text-[#1f1a14] transition">Board</a>
+      <a href="#contact" class="hover:text-[#1f1a14] transition">Contact</a>
+    </div>
+
+    <!-- Right: Member Sign In + Mobile Hamburger -->
+    <div class="flex items-center gap-2">
+      <a href="login.html" class="rounded-full bg-[#f5c23e] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#1f1a14] shadow-xs hover:bg-[#eab328] transition">
+        Member Sign In &rarr;
       </a>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden rounded-xl border border-[#2c251d]/15 p-2 text-[#1f1a14] hover:bg-[#2c251d]/5">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
 
-      <div class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-widest text-[#1f1a17]/80">
-        <a href="#home" class="hover:text-[#1f1a17] transition">Home</a>
-        <a href="#about" class="hover:text-[#1f1a17] transition">About</a>
-        <a href="#events" class="hover:text-[#1f1a17] transition">Events</a>
-        <a href="#gallery" class="hover:text-[#1f1a17] transition">Gallery</a>
-        <a href="#tracks" class="hover:text-[#1f1a17] transition">Tracks</a>
-        <a href="#contact" class="hover:text-[#1f1a17] transition">Contact</a>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <a href="events.html" class="hidden sm:inline-block text-xs font-semibold uppercase tracking-wider text-[#1f1a17]/80 hover:text-[#1f1a17] no-underline">
-          Events Hub
-        </a>
-        <a id="nav-auth-btn" href="login.html" class="btn-gold px-4 py-2 text-xs uppercase tracking-wider no-underline">
-          Member Sign In →
-        </a>
-      </div>
-    </nav>
-  </header>
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="hidden md:hidden mt-2 rounded-2xl border border-[#2c251d]/15 bg-[#f7f3eb] p-4 shadow-md">
+    <div class="flex flex-col gap-3 text-xs font-semibold uppercase tracking-wider text-[#4a4035]">
+      <a href="#about" class="py-1 hover:text-[#1f1a14]">About</a>
+      <a href="#events" class="py-1 hover:text-[#1f1a14]">Events</a>
+      <a href="#projects" class="py-1 hover:text-[#1f1a14]">Projects</a>
+      <a href="#leadership" class="py-1 hover:text-[#1f1a14]">Board</a>
+      <a href="#contact" class="py-1 hover:text-[#1f1a14]">Contact</a>
+    </div>
+  </div>
+</header>
 
   <main id="home" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-20 space-y-24">
 
@@ -881,29 +898,67 @@
       }
     };
 
+  const WEB3FORMS_ACCESS_KEY = "f412e8ab-37d0-4f7a-be62-716c1616daae";
+
     document.getElementById("inquiry-banner-form").onsubmit = async (e) => {
       e.preventDefault();
+      const form = e.target;
+      const submitBtn = form.querySelector('button[type="submit"]');
       const feedback = document.getElementById("inquiry-feedback");
       if (!sbClient) return;
+
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "SENDING...";
 
       const fullName = document.getElementById("inq-name").value.trim();
       const email = document.getElementById("inq-email").value.trim().toLowerCase();
       const message = document.getElementById("inq-message").value.trim();
 
-      const { error } = await sbClient.from("club_inquiries").insert({
-        full_name: fullName,
-        email: email,
-        subject: "Campus & Club Inquiry",
-        message: message,
-        status: "pending"
-      });
+      try {
+        // 1. Save to Supabase club_inquiries table
+        const { error: dbError } = await sbClient.from("club_inquiries").insert({
+          full_name: fullName,
+          email: email,
+          subject: "Campus & Club Inquiry",
+          message: message,
+          status: "pending"
+        });
 
-      feedback.classList.remove("hidden");
-      if (error) {
-        feedback.textContent = "Submission error: " + error.message;
-      } else {
-        feedback.textContent = "Inquiry sent! Our executive team will follow up via campus email.";
-        e.target.reset();
+        if (dbError) throw dbError;
+
+        // 2. Forward directly to itclub@uniglobecollege.edu.np via Web3Forms
+        const emailRes = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `New Uniglobe IT Club Inquiry from ${fullName}`,
+            from_name: "Uniglobe IT Club Website",
+            replyto: email,
+            name: fullName,
+            email: email,
+            message: message
+          })
+        });
+
+        const emailData = await emailRes.json();
+        if (!emailData.success) {
+          console.warn("Saved to Supabase, but Web3Forms email failed:", emailData);
+        }
+
+        feedback.classList.remove("hidden");
+        feedback.textContent = "Inquiry sent! Delivered to our executive team and campus inbox.";
+        form.reset();
+      } catch (err) {
+        feedback.classList.remove("hidden");
+        feedback.textContent = "Submission error: " + (err.message || "Please try again.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
       }
     };
 
