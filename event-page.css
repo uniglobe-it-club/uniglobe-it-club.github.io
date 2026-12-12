@@ -1,12 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-cream: #f4eadc;
+  --card-cream: #faf4eb;
+  --ink-espresso: #1f1a17;
+  --ink-muted: #5c534b;
+  --gold-cta: #f6be2c;
+  --gold-hover: #e5ad1b;
+  --gold-deep: #b88414;
+  --border-hairline: rgba(31, 26, 23, 0.16);
+}
+
+body.event-page,
 .event-page {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--bg-cream) !important;
+  background-image:
+    radial-gradient(ellipse 72% 42% at 50% 0%, rgba(246, 190, 44, 0.16), transparent 70%),
+    radial-gradient(rgba(31, 26, 23, 0.1) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 28px 28px !important;
+  color: var(--ink-espresso) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.event-page .micro-grid {
+  display: none !important;
+}
+
+.event-page header {
+  background-color: rgba(250, 244, 235, 0.92) !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+  color: var(--ink-espresso) !important;
+}
+
+.event-page header a,
+.event-page header span {
+  color: var(--ink-espresso) !important;
+}
+
+.event-page header nav a {
+  color: var(--ink-muted) !important;
+}
+
+.event-page header nav a:hover {
+  color: var(--ink-espresso) !important;
+}
+
+.event-page footer {
+  background-color: var(--card-cream) !important;
+  border-top: 1px solid var(--border-hairline) !important;
+  color: var(--ink-muted) !important;
+}
+
+.event-page footer a:hover {
+  color: var(--ink-espresso) !important;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.02em;
 }
 
 .event-panel {
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
-  box-shadow: 0 24px 70px -32px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-hairline);
+  background: linear-gradient(180deg, rgba(255, 252, 247, 0.96) 0%, rgba(250, 244, 235, 0.94) 100%);
+  box-shadow:
+    0 24px 56px -22px rgba(31, 26, 23, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Registration Modal & Inputs inside Subpages */
+.event-page #event-registration-modal {
+  background-color: rgba(31, 26, 23, 0.72) !important;
+}
+
+.event-page #event-registration-modal > div {
+  background-color: var(--card-cream) !important;
+  border: 1px solid rgba(31, 26, 23, 0.2) !important;
+  color: var(--ink-espresso) !important;
+}
+
+.event-page #event-registration-modal h2 {
+  font-family: 'Playfair Display', 'Instrument Serif', Georgia, serif !important;
+  color: var(--ink-espresso) !important;
+}
+
+.event-page #event-registration-modal label {
+  color: var(--ink-muted) !important;
+  font-weight: 600;
+}
+
+.event-page .obsidian-input {
+  background-color: #ffffff !important;
+  border: 1px solid var(--border-hairline) !important;
+  color: var(--ink-espresso) !important;
+}
+
+.event-page .obsidian-input:focus {
+  border-color: var(--ink-espresso) !important;
+  box-shadow: 0 0 0 3px rgba(246, 190, 44, 0.28) !important;
+}
+
+.event-page #submit-registration {
+  background-color: var(--gold-cta) !important;
+  color: var(--ink-espresso) !important;
+  font-weight: 700 !important;
+}
+
+.event-page #submit-registration:hover {
+  background-color: var(--gold-hover) !important;
+}
+
+.event-page #cancel-registration {
+  border-color: rgba(31, 26, 23, 0.2) !important;
+  color: var(--ink-espresso) !important;
 }
 
 .event-live-dot {
@@ -22,12 +131,12 @@
 }
 
 @keyframes event-live-glow {
-  50% { box-shadow: 0 0 24px rgba(239, 68, 68, 0.3); }
+  50% { box-shadow: 0 0 22px rgba(220, 38, 38, 0.25); }
 }
 
 .event-stage-frame {
   aspect-ratio: 16 / 9;
-  background: #08080b;
+  background: var(--ink-espresso);
 }
 
 .event-stage-frame iframe {
@@ -47,11 +156,11 @@
 .event-rule-list li::before {
   content: counter(event-rule, decimal-leading-zero);
   flex: 0 0 2rem;
-  color: #a6e34a;
-  font-size: 0.68rem;
-  font-weight: 700;
+  color: var(--gold-deep);
+  font-size: 0.72rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
-  padding-top: 0.1rem;
+  padding-top: 0.15rem;
 }
 
 .event-photo {

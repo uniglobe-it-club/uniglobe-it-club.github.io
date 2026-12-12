@@ -18,7 +18,11 @@
 
   function showToast(message, isError = false) {
     toast.textContent = message;
-    toast.classList.toggle("text-red-300", isError);
+    toast.className = `fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl border px-5 py-3 text-xs font-semibold shadow-2xl ${
+      isError
+        ? "border-red-400/50 bg-[#1f1a17] text-red-300"
+        : "border-[#f6be2c]/45 bg-[#1f1a17] text-[#f4eadc]"
+    }`;
     toast.classList.remove("hidden");
     window.setTimeout(() => toast.classList.add("hidden"), 4500);
   }
@@ -90,23 +94,23 @@
     const header = node("div", "mb-5 flex flex-wrap items-center justify-between gap-3");
     const heading = node("div");
     heading.append(
-      node("p", "text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500", "The arena"),
-      node("h2", "mt-1 text-xl font-semibold text-white", "Live Broadcast Stage")
+      node("p", "text-[10px] font-bold uppercase tracking-[0.18em] text-[#5c534b]", "The arena"),
+      node("h2", "font-editorial mt-1 text-2xl font-semibold text-[#1f1a17]", "Live Broadcast Stage")
     );
-    const badge = node("span", "event-live-badge inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-red-300");
-    badge.append(node("span", "event-live-dot h-2 w-2 rounded-full bg-red-500"), document.createTextNode("LIVE BROADCAST"));
+    const badge = node("span", "event-live-badge inline-flex items-center gap-2 rounded-full border border-red-600/30 bg-red-600/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-red-700");
+    badge.append(node("span", "event-live-dot h-2 w-2 rounded-full bg-red-600"), document.createTextNode("LIVE BROADCAST"));
     header.append(heading, badge);
     section.appendChild(header);
 
     const embed = eventRow.stream_url ? createStreamEmbed(eventRow.stream_url) : null;
     if (!embed) {
-      section.appendChild(node("p", "rounded-2xl border border-white/10 bg-black/20 p-5 text-sm leading-relaxed text-zinc-400",
+      section.appendChild(node("p", "rounded-2xl border border-[#1f1a17]/12 bg-[#f4eadc]/75 p-5 text-sm leading-relaxed text-[#5c534b]",
         eventRow.stream_url ? "The broadcast link is not a supported YouTube Live or Twitch URL." : "The broadcast link will appear here when the organizers go live."));
       return section;
     }
 
     const layout = node("div", embed.type === "youtube" ? "grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]" : "grid gap-4");
-    const frame = node("div", "event-stage-frame overflow-hidden rounded-2xl border border-white/10");
+    const frame = node("div", "event-stage-frame overflow-hidden rounded-2xl border border-[#1f1a17]/20");
     const iframe = document.createElement("iframe");
     iframe.src = embed.src;
     iframe.title = `${eventRow.title} live broadcast`;
@@ -117,7 +121,7 @@
     layout.appendChild(frame);
 
     if (embed.type === "youtube") {
-      const chat = node("div", "hidden min-h-[300px] overflow-hidden rounded-2xl border border-white/10 bg-black/20");
+      const chat = node("div", "hidden min-h-[300px] overflow-hidden rounded-2xl border border-[#1f1a17]/15 bg-[#faf4eb]");
       chat.classList.add("event-chat-panel");
       const chatFrame = document.createElement("iframe");
       chatFrame.src = `https://www.youtube.com/live_chat?v=${encodeURIComponent(embed.id)}&embed_domain=${encodeURIComponent(window.location.hostname)}`;
@@ -128,7 +132,7 @@
       chat.appendChild(chatFrame);
       layout.appendChild(chat);
 
-      const chatToggle = node("button", "mt-3 rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white", "Show live chat");
+      const chatToggle = node("button", "mt-3 rounded-full border border-[#1f1a17]/20 bg-[#faf4eb] px-4 py-2 text-xs font-semibold text-[#1f1a17] transition hover:bg-[#1f1a17] hover:text-[#f4eadc] cursor-pointer", "Show live chat");
       chatToggle.type = "button";
       chatToggle.addEventListener("click", () => {
         const isHidden = chat.classList.toggle("hidden");
@@ -143,21 +147,21 @@
 
   function renderWinners() {
     const section = node("section", "mt-14");
-    section.append(node("p", "text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a6e34a]", "The hall of fame"));
-    section.append(node("h2", "mt-2 text-2xl font-semibold tracking-tight text-white", "Previous Winners"));
+    section.append(node("p", "text-[10px] font-bold uppercase tracking-[0.18em] text-[#b88414]", "The hall of fame"));
+    section.append(node("h2", "font-editorial mt-2 text-3xl font-semibold tracking-tight text-[#1f1a17]", "Previous Winners"));
     const winners = Array.isArray(eventRow.previous_winners) ? eventRow.previous_winners : [];
     if (!winners.length) {
-      section.appendChild(node("p", "event-panel mt-5 rounded-2xl p-6 text-sm text-zinc-400", "Our past champions will be celebrated here."));
+      section.appendChild(node("p", "event-panel mt-5 rounded-2xl p-6 text-sm text-[#5c534b]", "Our past champions will be celebrated here."));
       return section;
     }
     const grid = node("div", "mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3");
     winners.forEach((winner) => {
-      const card = node("article", "event-panel rounded-2xl border-[#a6e34a]/20 p-5");
+      const card = node("article", "event-panel rounded-2xl p-5 transition hover:border-[#1f1a17]/30");
       const top = node("div", "flex items-center justify-between gap-3");
-      top.append(node("span", "text-xs font-bold uppercase tracking-[0.12em] text-[#a6e34a]", String(winner.year ?? "Winner")));
-      top.append(node("span", "text-xl text-[#d4af37]", "🏆"));
-      card.append(top, node("h3", "mt-4 text-base font-semibold text-white", winner.team || "Champion team"));
-      card.appendChild(node("p", "mt-2 text-sm leading-relaxed text-zinc-400", winner.project || "Project details coming soon."));
+      top.append(node("span", "rounded-full bg-[#1f1a17] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#f6be2c]", String(winner.year ?? "Winner")));
+      top.append(node("span", "text-xl", "🏆"));
+      card.append(top, node("h3", "font-editorial mt-4 text-xl font-semibold text-[#1f1a17]", winner.team || "Champion team"));
+      card.append(node("p", "mt-2 text-sm leading-relaxed text-[#5c534b]", winner.project || "Project details coming soon."));
       grid.appendChild(card);
     });
     section.appendChild(grid);
@@ -166,19 +170,19 @@
 
   function renderGallery() {
     const section = node("section", "mt-14");
-    section.append(node("p", "text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a6e34a]", "Moments & memories"));
-    section.append(node("h2", "mt-2 text-2xl font-semibold tracking-tight text-white", "Event Photo Dump"));
+    section.append(node("p", "text-[10px] font-bold uppercase tracking-[0.18em] text-[#b88414]", "Moments & memories"));
+    section.append(node("h2", "font-editorial mt-2 text-3xl font-semibold tracking-tight text-[#1f1a17]", "Event Photo Dump"));
     const photos = (Array.isArray(eventRow.photo_dump) ? eventRow.photo_dump : [])
       .map(cleanImageUrl)
       .filter(Boolean);
     if (!photos.length) {
-      section.appendChild(node("div", "event-panel mt-5 rounded-2xl border-dashed p-8 text-center text-sm text-zinc-400",
+      section.appendChild(node("div", "event-panel mt-5 rounded-2xl border-dashed p-8 text-center text-sm text-[#5c534b]",
         "Photos from this event will be added here."));
       return section;
     }
     const grid = node("div", "mt-5 columns-1 gap-4 sm:columns-2 lg:columns-3");
     photos.forEach((url, index) => {
-      const button = node("button", "event-photo mb-4 block w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] text-left");
+      const button = node("button", "event-photo mb-4 block w-full overflow-hidden rounded-2xl border border-[#1f1a17]/15 bg-[#faf4eb] text-left shadow-sm cursor-pointer");
       button.type = "button";
       button.setAttribute("aria-label", `View event photo ${index + 1} full screen`);
       const image = document.createElement("img");
@@ -203,18 +207,18 @@
     root.replaceChildren();
     const remaining = eventRow.max_seats == null ? null : Math.max(0, Number(eventRow.max_seats) - count);
     const hero = node("section", "event-panel relative overflow-hidden rounded-[2rem] p-7 sm:p-10 lg:p-14");
-    const glow = node("div", "pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#76b900]/10 blur-3xl");
+    const glow = node("div", "pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#f6be2c]/25 blur-3xl");
     const heroContent = node("div", "relative max-w-4xl");
     const eyebrow = node("div", "flex flex-wrap items-center gap-2");
-    eyebrow.append(node("span", "rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-300", eventRow.category));
+    eyebrow.append(node("span", "rounded-full border border-[#1f1a17]/15 bg-[#f4eadc] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#1f1a17]", eventRow.category));
     if (eventRow.is_open) {
-      eyebrow.append(node("span", "rounded-full border border-[#76b900]/40 bg-[#76b900]/10 px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-[#a6e34a]", "LIVE NOW"));
+      eyebrow.append(node("span", "rounded-full bg-[#1f1a17] px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-[#f6be2c]", "LIVE NOW"));
     } else {
-      eyebrow.append(node("span", "rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold tracking-[0.12em] text-zinc-400", "COMING SOON"));
+      eyebrow.append(node("span", "rounded-full border border-[#1f1a17]/15 bg-white px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-[#5c534b]", "COMING SOON"));
     }
     heroContent.append(eyebrow);
-    heroContent.append(node("h1", "mt-6 text-4xl font-semibold tracking-tight text-white sm:text-6xl", eventRow.title));
-    heroContent.append(node("p", "mt-5 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base",
+    heroContent.append(node("h1", "font-editorial mt-6 text-4xl font-semibold tracking-tight text-[#1f1a17] sm:text-6xl leading-[1.06]", eventRow.title));
+    heroContent.append(node("p", "mt-5 max-w-2xl text-sm leading-relaxed text-[#5c534b] sm:text-base",
       eventRow.objective || "Event details will be announced soon."));
 
     const info = node("div", "mt-8 grid gap-3 sm:grid-cols-3");
@@ -223,16 +227,16 @@
       ["VENUE", eventRow.venue],
       ["SEATS", remaining == null ? `${count} registered · Unlimited` : `${count} registered · ${remaining} left`]
     ].forEach(([label, value]) => {
-      const item = node("div", "rounded-2xl border border-white/[0.08] bg-black/20 px-4 py-3");
-      item.append(node("p", "text-[9px] font-semibold tracking-[0.15em] text-zinc-500", label));
-      item.append(node("p", "mt-1 text-sm font-medium text-zinc-100", value));
+      const item = node("div", "rounded-2xl border border-[#1f1a17]/14 bg-[#f4eadc]/75 px-4 py-3");
+      item.append(node("p", "text-[9px] font-bold tracking-[0.15em] text-[#5c534b]", label));
+      item.append(node("p", "mt-1 text-sm font-semibold text-[#1f1a17]", value));
       info.appendChild(item);
     });
     heroContent.appendChild(info);
 
     const actions = node("div", "mt-8 flex flex-wrap items-center gap-3");
     if (eventRow.is_open) {
-      const register = node("button", "rounded-full bg-[#76b900] px-6 py-3 text-xs font-semibold text-black shadow-[0_0_26px_rgba(118,185,0,0.2)] transition hover:bg-[#8ad000]", registered ? "✓ Registered" : "Register Now");
+      const register = node("button", "rounded-xl bg-[#f6be2c] px-6 py-3 text-xs font-bold uppercase tracking-widest text-[#1f1a17] shadow-[0_12px_28px_-10px_rgba(246,190,44,0.65)] transition hover:bg-[#e5ad1b] cursor-pointer", registered ? "✓ Registered" : "Register Now");
       register.type = "button";
       register.disabled = registered || remaining === 0;
       if (registered || remaining === 0) register.className += " cursor-not-allowed opacity-60";
@@ -240,9 +244,9 @@
       if (remaining === 0) register.textContent = "Event Full";
       actions.appendChild(register);
     } else {
-      actions.appendChild(node("span", "rounded-full border border-white/10 bg-white/[0.04] px-5 py-3 text-xs font-semibold tracking-wide text-zinc-400", "COMING SOON"));
+      actions.appendChild(node("span", "rounded-xl border border-[#1f1a17]/16 bg-[#f4eadc] px-5 py-3 text-xs font-bold uppercase tracking-widest text-[#5c534b]", "COMING SOON"));
     }
-    actions.appendChild(node("span", "text-xs text-zinc-500", eventRow.is_team_event ? "Team event" : "Individual registration"));
+    actions.append(node("span", "text-xs font-medium text-[#5c534b]", eventRow.is_team_event ? "Team event" : "Individual registration"));
     heroContent.appendChild(actions);
     hero.append(glow, heroContent);
     root.appendChild(hero);
@@ -256,29 +260,29 @@
 
     const details = node("section", "mt-14 grid gap-5 lg:grid-cols-[0.9fr_1.1fr]");
     const objective = node("article", "event-panel rounded-3xl p-6 sm:p-8");
-    objective.append(node("p", "text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a6e34a]", "Why we gather"));
-    objective.append(node("h2", "mt-2 text-2xl font-semibold tracking-tight text-white", "Event Objective"));
-    objective.append(node("p", "mt-4 text-sm leading-7 text-zinc-300", eventRow.objective || "Details will be announced soon."));
+    objective.append(node("p", "text-[10px] font-bold uppercase tracking-[0.18em] text-[#b88414]", "Why we gather"));
+    objective.append(node("h2", "font-editorial mt-2 text-3xl font-semibold tracking-tight text-[#1f1a17]", "Event Objective"));
+    objective.append(node("p", "mt-4 text-sm leading-7 text-[#1f1a17]/85", eventRow.objective || "Details will be announced soon."));
     if (slug === "workshops" && Array.isArray(eventRow.workshop_topics) && eventRow.workshop_topics.length) {
-      objective.append(node("h3", "mt-7 text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-500", "Workshop Topics"));
+      objective.append(node("h3", "mt-7 text-[10px] font-bold uppercase tracking-[0.15em] text-[#5c534b]", "Workshop Topics"));
       const topics = node("div", "mt-3 flex flex-wrap gap-2");
-      eventRow.workshop_topics.forEach((topic) => topics.appendChild(node("span", "rounded-full border border-[#76b900]/25 bg-[#76b900]/[0.08] px-3 py-1.5 text-xs text-zinc-200", topic)));
+      eventRow.workshop_topics.forEach((topic) => topics.appendChild(node("span", "rounded-full border border-[#1f1a17]/15 bg-[#f4eadc] px-3 py-1.5 text-xs font-semibold text-[#1f1a17]", topic)));
       objective.appendChild(topics);
     }
 
     const rules = node("article", "event-panel rounded-3xl p-6 sm:p-8");
-    rules.append(node("p", "text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a6e34a]", "Play fair. Build boldly."));
-    rules.append(node("h2", "mt-2 text-2xl font-semibold tracking-tight text-white", "Rules & Regulations"));
+    rules.append(node("p", "text-[10px] font-bold uppercase tracking-[0.18em] text-[#b88414]", "Play fair. Build boldly."));
+    rules.append(node("h2", "font-editorial mt-2 text-3xl font-semibold tracking-tight text-[#1f1a17]", "Rules & Regulations"));
     const list = node("ol", "event-rule-list mt-5 space-y-4");
     const rulesList = Array.isArray(eventRow.rules) ? eventRow.rules : [];
     if (rulesList.length) {
       rulesList.forEach((rule) => {
-        const item = node("li", "flex gap-3 text-sm leading-relaxed text-zinc-300");
+        const item = node("li", "flex gap-3 text-sm leading-relaxed text-[#1f1a17]/85");
         item.appendChild(node("span", "min-w-0", rule));
         list.appendChild(item);
       });
     } else {
-      list.appendChild(node("li", "text-sm text-zinc-400", "Rules will be published soon."));
+      list.appendChild(node("li", "text-sm text-[#5c534b]", "Rules will be published soon."));
     }
     rules.appendChild(list);
     details.append(objective, rules);
@@ -290,7 +294,7 @@
     if (!eventRow?.is_open) return;
     if (!currentUser) {
       const next = `/${slug}/`;
-      window.location.href = `/login.html?next=${encodeURIComponent(next)}`;
+      window.location.href = `../login.html?next=${encodeURIComponent(next)}`;
       return;
     }
     document.getElementById("registration-event-id").value = eventRow.id;
@@ -332,7 +336,7 @@
     }
     registered = true;
     closeRegistration();
-    showToast("Registration confirmed.");
+    showToast("✓ Registration confirmed.");
     await loadEvent();
   }
 
@@ -348,7 +352,7 @@
     ]);
     if (eventError || countsError || sessionError) {
       root.textContent = `Unable to load this event: ${(eventError || countsError || sessionError).message}`;
-      root.classList.add("text-red-300");
+      root.classList.add("text-red-700");
       return;
     }
     if (!event) {
@@ -360,14 +364,14 @@
       const { data: profile, error: profileError } = await sb.from("profiles").select("full_name,department").eq("id", session.user.id).maybeSingle();
       if (profileError) {
         root.textContent = `Unable to load your profile: ${profileError.message}`;
-        root.classList.add("text-red-300");
+        root.classList.add("text-red-700");
         return;
       }
       currentUser = { user: session.user, profile };
       const { data: registrations, error: registrationError } = await sb.from("event_registrations").select("event_id").eq("event_id", event.id);
       if (registrationError) {
         root.textContent = `Unable to check your registration: ${registrationError.message}`;
-        root.classList.add("text-red-300");
+        root.classList.add("text-red-700");
         return;
       }
       registered = Boolean(registrations?.length);
