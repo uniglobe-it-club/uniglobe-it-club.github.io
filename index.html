@@ -150,8 +150,81 @@
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.78);
     }
 
-    .editorial-card { background: var(--card-cream); border: 1px solid var(--border-hairline); border-radius: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .editorial-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(31, 26, 23, 0.14); }
+    /* EDITORIAL CARDS & INTERACTIVE EVENT PORTAL HOVER */
+    .editorial-card {
+      background: var(--card-cream);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(31, 26, 23, 0.36);
+      box-shadow: 0 18px 34px -14px rgba(31, 26, 23, 0.18);
+    }
+
+    .portal-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card-cream);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 2rem;
+      text-decoration: none;
+      color: var(--ink-espresso);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease, background-color 0.32s ease;
+    }
+    .portal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1f1a17 0%, #f6be2c 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portal-card:hover {
+      transform: translateY(-7px);
+      background-color: #fffdf9;
+      border-color: var(--ink-espresso);
+      box-shadow: 0 24px 44px -16px rgba(31, 26, 23, 0.24);
+    }
+    .portal-card:hover::before {
+      transform: scaleX(1);
+    }
+    .portal-card .portal-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      width: fit-content;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .portal-card:hover .portal-cta {
+      background-color: var(--gold-cta);
+      border-color: var(--gold-cta);
+      color: var(--ink-espresso);
+    }
+    .portal-card .portal-arrow {
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+    .portal-card:hover .portal-arrow {
+      transform: translateX(4px);
+    }
+
     .btn-gold { background: var(--gold-cta); color: var(--ink-espresso); font-weight: 700; border-radius: 10px; transition: background-color 0.18s ease, transform 0.15s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .btn-gold:hover:not(:disabled) { background: var(--gold-hover); transform: translateY(-1px); }
     .btn-outline { border: 1px solid var(--ink-espresso); color: var(--ink-espresso); background: transparent; border-radius: 10px; font-weight: 600; transition: all 0.18s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -212,8 +285,8 @@
           <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#events">Events</a>
+          <a href="#portals">Portals</a>
           <a href="#bod">BOD</a>
-          <a href="#tracks">Tracks</a>
           <a href="#gallery">Gallery</a>
           <a href="#contact">Contact</a>
         </div>
@@ -227,23 +300,18 @@
 
   <!-- 1. FULL-SCREEN 100VH HERO BANNER (EDGE-TO-EDGE ON LOAD) -->
   <section id="home" class="hero-fullscreen">
-    <!-- Dual Stacked Image Layers for Zero-Flash Crossfades -->
     <img id="hero-img-a" src="media/IMG_3390.jpg" alt="Uniglobe IT Club" class="hero-slide-img is-active">
     <img id="hero-img-b" src="media/IMG_3393.jpg" alt="Uniglobe IT Club" class="hero-slide-img">
 
-    <!-- Multi-Layer High-Contrast Dark Espresso Scrim -->
     <div class="hero-scrim"></div>
 
-    <!-- Subtle Top-Right Slideshow Controls -->
+    <!-- Subtle Prev/Next Controls (No Counter) -->
     <div class="absolute top-5 right-6 z-20 flex items-center gap-2">
-      <span id="hero-photo-counter" class="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] font-semibold tracking-wider text-white/85">
-        01 / 53
-      </span>
-      <button type="button" id="btn-hero-prev" aria-label="Previous photo" class="w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white text-xs flex items-center justify-center cursor-pointer transition">‹</button>
-      <button type="button" id="btn-hero-next" aria-label="Next photo" class="w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white text-xs flex items-center justify-center cursor-pointer transition">›</button>
+      <button type="button" id="btn-hero-prev" aria-label="Previous photo" class="w-9 h-9 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white text-sm flex items-center justify-center cursor-pointer transition">‹</button>
+      <button type="button" id="btn-hero-next" aria-label="Next photo" class="w-9 h-9 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white text-sm flex items-center justify-center cursor-pointer transition">›</button>
     </div>
 
-    <!-- Bottom Overlay Container: High-Contrast Text Shield + CTAs -->
+    <!-- Bottom Overlay Container -->
     <div class="relative z-10 h-full max-w-7xl mx-auto px-6 pb-14 pt-20 flex flex-col justify-end">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div id="hero-text-shield" class="hero-text-shield max-w-2xl space-y-3 text-white">
@@ -275,7 +343,6 @@
         </div>
       </div>
 
-      <!-- Subtle Scroll Cue -->
       <div class="mt-7 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75">
         <a href="#about" class="no-underline text-white/80 hover:text-[#f6be2c] transition">Scroll to Explore ↓</a>
         <span class="hidden sm:inline text-white/60">Move cursor or scroll slightly for navigation</span>
@@ -340,7 +407,75 @@
       </div>
     </section>
 
-    <!-- 4. BOARD OF DIRECTORS (100% LIVE FROM CMS bod_members) -->
+    <!-- 4. SIGNATURE EVENT PORTALS (EXPANDED CARDS IN PLACE OF TRACKS WITH HOVER EFFECT) -->
+    <section id="portals" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Flagship Programs</span>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-medium mt-0.5">Signature Event Portals</h2>
+        </div>
+        <a href="events.html" class="btn-outline px-5 py-2.5 text-xs uppercase tracking-widest">Explore Schedule →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="hackathon/index.html" class="portal-card">
+          <div class="space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">01 · Build</span>
+            <h3 class="font-editorial text-3xl font-medium">Hackathon</h3>
+            <p class="text-sm text-[#5c534b] leading-relaxed">
+              Rapid prototyping, team sprints, mentorship rounds, and live product demos engineered under real-world deadlines.
+            </p>
+          </div>
+          <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
+        </a>
+
+        <a href="workshops/index.html" class="portal-card">
+          <div class="space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">02 · Learn</span>
+            <h3 class="font-editorial text-3xl font-medium">Workshops</h3>
+            <p class="text-sm text-[#5c534b] leading-relaxed">
+              Hands-on sessions in full-stack web development, applied AI, Git workflows, cybersecurity, and modern UI/UX design.
+            </p>
+          </div>
+          <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
+        </a>
+
+        <a href="bit-quiz/index.html" class="portal-card">
+          <div class="space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">03 · Compete</span>
+            <h3 class="font-editorial text-3xl font-medium">BIT Quiz</h3>
+            <p class="text-sm text-[#5c534b] leading-relaxed">
+              Fast-paced inter-house and inter-college battles testing computer science fundamentals, algorithms, and tech history.
+            </p>
+          </div>
+          <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
+        </a>
+
+        <a href="esports/index.html" class="portal-card">
+          <div class="space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">04 · Arena</span>
+            <h3 class="font-editorial text-3xl font-medium">Esports</h3>
+            <p class="text-sm text-[#5c534b] leading-relaxed">
+              Organized campus gaming leagues, bracketed squad tournaments, live shoutcasting, and championship finals.
+            </p>
+          </div>
+          <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
+        </a>
+
+        <a href="reel-making/index.html" class="portal-card md:col-span-2 lg:col-span-2">
+          <div class="space-y-2.5 max-w-xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">05 · Create</span>
+            <h3 class="font-editorial text-3xl font-medium">Reel Making</h3>
+            <p class="text-sm text-[#5c534b] leading-relaxed">
+              Visual tech storytelling, cinematography, motion graphics, and short-form digital media showcases capturing campus innovation.
+            </p>
+          </div>
+          <span class="portal-cta">Open Portal <span class="portal-arrow">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. BOARD OF DIRECTORS (100% LIVE FROM CMS bod_members) -->
     <section id="bod" class="space-y-8 scroll-mt-24">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -351,58 +486,6 @@
       </div>
       <div id="bod-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
         <div class="editorial-card p-6 text-sm text-[#5c534b] sm:col-span-2 md:col-span-3 lg:col-span-4">Loading Board of Directors...</div>
-      </div>
-    </section>
-
-    <!-- 5. CORE DIVISION CARDS & EVENT PORTALS -->
-    <section id="tracks" class="space-y-8 scroll-mt-24">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Core Divisions</span>
-        <h2 class="font-editorial text-3xl sm:text-4xl font-medium mt-0.5">What We Build &amp; Lead</h2>
-      </div>
-
-      <div id="core-tracks-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="editorial-card p-6 space-y-2">
-          <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">Track 01</span>
-          <h3 class="font-editorial text-2xl font-medium">Full-Stack &amp; App Systems</h3>
-          <p class="text-xs text-[#5c534b] leading-relaxed">Production web architecture, modern JavaScript frameworks, Git workflows, and shipping real campus software.</p>
-        </div>
-        <div class="editorial-card p-6 space-y-2">
-          <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">Track 02</span>
-          <h3 class="font-editorial text-2xl font-medium">Applied AI &amp; Cybersecurity</h3>
-          <p class="text-xs text-[#5c534b] leading-relaxed">Practical Python automation, LLM integrations, capture-the-flag security drills, and network defense labs.</p>
-        </div>
-        <div class="editorial-card p-6 space-y-2">
-          <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">Track 03</span>
-          <h3 class="font-editorial text-2xl font-medium">Hackathons &amp; Product Design</h3>
-          <p class="text-xs text-[#5c534b] leading-relaxed">UI/UX prototyping, inter-college tech competitions, live broadcast production, and rapid team sprints.</p>
-        </div>
-      </div>
-
-      <div class="pt-2 space-y-3">
-        <div class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Signature Event Portals</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <a href="hackathon/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-3">
-            <div><span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">01 · Build</span><h3 class="font-editorial text-xl font-medium mt-0.5">Hackathon</h3></div>
-            <span class="text-[11px] font-bold uppercase tracking-wider">Open Portal →</span>
-          </a>
-          <a href="workshops/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-3">
-            <div><span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">02 · Learn</span><h3 class="font-editorial text-xl font-medium mt-0.5">Workshops</h3></div>
-            <span class="text-[11px] font-bold uppercase tracking-wider">Open Portal →</span>
-          </a>
-          <a href="bit-quiz/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-3">
-            <div><span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">03 · Compete</span><h3 class="font-editorial text-xl font-medium mt-0.5">BIT Quiz</h3></div>
-            <span class="text-[11px] font-bold uppercase tracking-wider">Open Portal →</span>
-          </a>
-          <a href="esports/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-3">
-            <div><span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">04 · Arena</span><h3 class="font-editorial text-xl font-medium mt-0.5">Esports</h3></div>
-            <span class="text-[11px] font-bold uppercase tracking-wider">Open Portal →</span>
-          </a>
-          <a href="reel-making/index.html" class="editorial-card p-5 no-underline text-[#1f1a17] flex flex-col justify-between gap-3">
-            <div><span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">05 · Create</span><h3 class="font-editorial text-xl font-medium mt-0.5">Reel Making</h3></div>
-            <span class="text-[11px] font-bold uppercase tracking-wider">Open Portal →</span>
-          </a>
-        </div>
       </div>
     </section>
 
@@ -477,6 +560,7 @@
           <ul class="space-y-2 text-[#5c534b] list-none p-0 m-0">
             <li><a href="#about" class="hover:text-[#1f1a17] no-underline text-inherit">About Us</a></li>
             <li><a href="#events" class="hover:text-[#1f1a17] no-underline text-inherit">Events</a></li>
+            <li><a href="#portals" class="hover:text-[#1f1a17] no-underline text-inherit">Event Portals</a></li>
             <li><a href="#bod" class="hover:text-[#1f1a17] no-underline text-inherit">Board of Directors</a></li>
             <li><a href="login.html" class="hover:text-[#1f1a17] no-underline text-inherit">Member Sign In</a></li>
           </ul>
@@ -653,7 +737,6 @@
         "media/IMG_3491.jpg"
       ];
 
-      // Shuffle photos on every page load so visitors see fresh moments immediately
       const shuffledPhotos = [...ALL_MEDIA_PHOTOS];
       for (let i = shuffledPhotos.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -701,11 +784,8 @@
       const imgA = document.getElementById("hero-img-a");
       const imgB = document.getElementById("hero-img-b");
       const textShield = document.getElementById("hero-text-shield");
-      const photoCounter = document.getElementById("hero-photo-counter");
 
-      // Paint initial random photo immediately
       imgA.src = shuffledPhotos[0];
-      photoCounter.textContent = `01 / ${String(shuffledPhotos.length).padStart(2, "0")}`;
 
       function showHeroSlide(nextPhotoIdx, nextQuoteIdx) {
         if (isTransitioning) return;
@@ -731,7 +811,6 @@
             document.getElementById("hero-quote-tag").textContent = q.tag;
             document.getElementById("hero-title").innerHTML = q.titleHtml;
             document.getElementById("hero-subtitle").textContent = q.subtitle;
-            photoCounter.textContent = `${String(photoIdx + 1).padStart(2, "0")} / ${String(shuffledPhotos.length).padStart(2, "0")}`;
             textShield.classList.remove("text-fading");
             isTransitioning = false;
           }, 320);
@@ -969,14 +1048,6 @@
         }
         if (s.footer_location) {
           document.getElementById("footer-location").textContent = s.footer_location;
-        }
-        if (Array.isArray(s.tracks) && s.tracks.length > 0) {
-          document.getElementById("core-tracks-grid").innerHTML = s.tracks.map((t, i) => `
-            <div class="editorial-card p-6 space-y-2">
-              <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">Track 0${i + 1}</span>
-              <h3 class="font-editorial text-2xl font-medium">${esc(t.title || "")}</h3>
-              <p class="text-xs text-[#5c534b] leading-relaxed">${esc(t.desc || "")}</p>
-            </div>`).join("");
         }
 
         grievance.email = s.grievance_email || s.club_email || grievance.email;
