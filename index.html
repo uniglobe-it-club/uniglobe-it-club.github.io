@@ -32,6 +32,7 @@
       color: var(--ink-espresso);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; }
 
@@ -50,14 +51,43 @@
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes fillBar { to { width: 100%; } }
 
-    /* NATIVE TOP NAVBAR */
-    .top-header { position: sticky; top: 12px; z-index: 50; padding: 0 1.5rem; }
+    /* WINDOWS-STYLE AUTO-HIDE TOP NAVBAR */
+    #nav-hover-zone {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      z-index: 55;
+    }
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 12px 1.5rem 0;
+      transform: translateY(-118%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .top-header.nav-visible {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
     .top-navbar {
-      max-width: 80rem; margin: 0 auto;
-      background: rgba(250, 244, 235, 0.96); backdrop-filter: blur(12px);
-      border: 1px solid var(--border-hairline); border-radius: 16px;
-      padding: 0.65rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
-      box-shadow: 0 4px 16px -6px rgba(31, 26, 23, 0.1);
+      max-width: 80rem;
+      margin: 0 auto;
+      background: rgba(250, 244, 235, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      box-shadow: 0 12px 30px -10px rgba(31, 26, 23, 0.25);
     }
     .top-brand-group { display: flex; align-items: center; gap: 2rem; min-width: 0; }
     .top-brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ink-espresso); flex-shrink: 0; }
@@ -65,9 +95,60 @@
     .top-nav-links { display: flex; align-items: center; gap: 1.35rem; flex-wrap: wrap; }
     .top-nav-links a {
       font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
-      color: rgba(31, 26, 23, 0.82); text-decoration: none; white-space: nowrap; transition: color 0.15s ease;
+      color: rgba(31, 26, 23, 0.85); text-decoration: none; white-space: nowrap; transition: color 0.15s ease;
     }
     .top-nav-links a:hover { color: var(--ink-espresso); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* FULL-SCREEN HERO + DUAL CROSSFADE + HIGH-CONTRAST SCRIM */
+    .hero-fullscreen {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 580px;
+      overflow: hidden;
+      background-color: #16120f;
+    }
+    .hero-slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 1.15s ease-in-out, transform 7.5s ease-out;
+      will-change: opacity, transform;
+    }
+    .hero-slide-img.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(20, 16, 13, 0.34) 0%, rgba(16, 13, 10, 0.78) 100%),
+        linear-gradient(to top, rgba(16, 13, 10, 0.96) 0%, rgba(18, 14, 11, 0.74) 42%, rgba(18, 14, 11, 0.25) 75%, rgba(16, 13, 10, 0.48) 100%);
+      pointer-events: none;
+    }
+    .hero-text-shield {
+      background: rgba(20, 16, 13, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .hero-text-shield.text-fading {
+      opacity: 0.15;
+      transform: translateY(6px);
+    }
+    .hero-shadow {
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.78);
+    }
 
     .editorial-card { background: var(--card-cream); border: 1px solid var(--border-hairline); border-radius: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .editorial-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(31, 26, 23, 0.14); }
@@ -117,8 +198,9 @@
     })();
   </script>
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="top-header">
+  <!-- TOP EDGE SENSOR + WINDOWS-STYLE AUTO-HIDE NAVBAR -->
+  <div id="nav-hover-zone" aria-hidden="true"></div>
+  <header id="top-header" class="top-header">
     <nav class="top-navbar" aria-label="Primary Navigation">
       <div class="top-brand-group">
         <a href="#home" class="top-brand">
@@ -143,39 +225,66 @@
     </nav>
   </header>
 
-  <main id="home" class="max-w-7xl mx-auto px-6 pt-6 pb-20 space-y-24">
+  <!-- 1. FULL-SCREEN 100VH HERO BANNER (EDGE-TO-EDGE ON LOAD) -->
+  <section id="home" class="hero-fullscreen">
+    <!-- Dual Stacked Image Layers for Zero-Flash Crossfades -->
+    <img id="hero-img-a" src="media/IMG_3390.jpg" alt="Uniglobe IT Club" class="hero-slide-img is-active">
+    <img id="hero-img-b" src="media/IMG_3393.jpg" alt="Uniglobe IT Club" class="hero-slide-img">
 
-    <!-- 1. HERO BANNER (SYNCED WITH site_settings id=1) -->
-    <section class="relative h-[520px] sm:h-[580px] rounded-3xl overflow-hidden border border-[#1f1a17]/15 shadow-sm">
-      <img id="hero-bg-img" src="media/IMG_3390.jpg" alt="Uniglobe IT Club" class="w-full h-full object-cover transition-all duration-700">
-      <div class="absolute inset-0 bg-gradient-to-t from-[#1f1a17]/90 via-[#1f1a17]/35 to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 p-8 sm:p-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div class="max-w-2xl space-y-3 text-white">
-          <span id="hero-badge" class="inline-block px-3 py-1 rounded-full bg-[#faf4eb]/15 backdrop-blur-sm border border-white/20 text-[11px] font-semibold uppercase tracking-widest text-[#f6be2c]">
-            Uniglobe Secondary School / College · Kathmandu
-          </span>
-          <h1 id="hero-title" class="font-editorial text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.06] font-medium text-white">
+    <!-- Multi-Layer High-Contrast Dark Espresso Scrim -->
+    <div class="hero-scrim"></div>
+
+    <!-- Subtle Top-Right Slideshow Controls -->
+    <div class="absolute top-5 right-6 z-20 flex items-center gap-2">
+      <span id="hero-photo-counter" class="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] font-semibold tracking-wider text-white/85">
+        01 / 53
+      </span>
+      <button type="button" id="btn-hero-prev" aria-label="Previous photo" class="w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white text-xs flex items-center justify-center cursor-pointer transition">‹</button>
+      <button type="button" id="btn-hero-next" aria-label="Next photo" class="w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/20 text-white text-xs flex items-center justify-center cursor-pointer transition">›</button>
+    </div>
+
+    <!-- Bottom Overlay Container: High-Contrast Text Shield + CTAs -->
+    <div class="relative z-10 h-full max-w-7xl mx-auto px-6 pb-14 pt-20 flex flex-col justify-end">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div id="hero-text-shield" class="hero-text-shield max-w-2xl space-y-3 text-white">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="hero-badge" class="inline-block px-3 py-1 rounded-full bg-[#f6be2c]/20 border border-[#f6be2c]/45 text-[11px] font-bold uppercase tracking-widest text-[#f6be2c]">
+              Uniglobe Secondary School / College · Kathmandu
+            </span>
+            <span id="hero-quote-tag" class="inline-block px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-semibold uppercase tracking-widest text-white/85">
+              Student Engineering
+            </span>
+          </div>
+
+          <h1 id="hero-title" class="font-editorial hero-shadow text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.06] font-medium text-white">
             Engineering the next wave of <span class="italic text-[#f6be2c]">student builders.</span>
           </h1>
-          <p id="hero-subtitle" class="text-sm sm:text-base text-white/85 max-w-xl leading-relaxed">
+
+          <p id="hero-subtitle" class="hero-shadow text-sm sm:text-base text-white/95 max-w-xl leading-relaxed">
             The official technology collective of Uniglobe College. Hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a id="hero-sso-btn" href="login.html" class="btn-gold px-6 py-3.5 text-xs uppercase tracking-widest shadow-md">
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0 pb-1">
+          <a id="hero-sso-btn" href="login.html" class="btn-gold px-6 py-3.5 text-xs uppercase tracking-widest shadow-xl">
             Join with College SSO →
           </a>
-          <a href="#events" class="px-6 py-3.5 rounded-[10px] border border-white/40 bg-white/10 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-[#1f1a17] transition no-underline">
+          <a href="#events" class="px-6 py-3.5 rounded-[10px] border border-white/45 bg-black/45 backdrop-blur-md text-white text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-[#1f1a17] transition no-underline shadow-lg">
             Upcoming Events
           </a>
         </div>
       </div>
-      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2">
-        <button type="button" data-slide="0" class="hero-dot w-2.5 h-2.5 rounded-full bg-white cursor-pointer" aria-label="Slide 1"></button>
-        <button type="button" data-slide="1" class="hero-dot w-2 h-2 rounded-full bg-white/45 cursor-pointer" aria-label="Slide 2"></button>
-        <button type="button" data-slide="2" class="hero-dot w-2 h-2 rounded-full bg-white/45 cursor-pointer" aria-label="Slide 3"></button>
+
+      <!-- Subtle Scroll Cue -->
+      <div class="mt-7 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75">
+        <a href="#about" class="no-underline text-white/80 hover:text-[#f6be2c] transition">Scroll to Explore ↓</a>
+        <span class="hidden sm:inline text-white/60">Move cursor or scroll slightly for navigation</span>
       </div>
-    </section>
+    </div>
+  </section>
+
+  <!-- NORMAL EDITORIAL BODY BELOW THE FOLD -->
+  <main class="max-w-7xl mx-auto px-6 pt-20 pb-20 space-y-24">
 
     <!-- 2. ABOUT US -->
     <section id="about" class="space-y-10 scroll-mt-24">
@@ -245,14 +354,13 @@
       </div>
     </section>
 
-    <!-- 5. CORE DIVISION CARDS (SYNCED WITH site_settings.tracks) & EVENT PORTALS -->
+    <!-- 5. CORE DIVISION CARDS & EVENT PORTALS -->
     <section id="tracks" class="space-y-8 scroll-mt-24">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Core Divisions</span>
         <h2 class="font-editorial text-3xl sm:text-4xl font-medium mt-0.5">What We Build &amp; Lead</h2>
       </div>
 
-      <!-- Editable Track 01 - Track 03 Cards from CMS -->
       <div id="core-tracks-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="editorial-card p-6 space-y-2">
           <span class="text-[11px] font-bold uppercase tracking-widest text-[#5c534b]">Track 01</span>
@@ -271,7 +379,6 @@
         </div>
       </div>
 
-      <!-- Signature Event Sub-Portals -->
       <div class="pt-2 space-y-3">
         <div class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Signature Event Portals</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -327,7 +434,7 @@
       </div>
     </section>
 
-    <!-- 7. BOTTOM CTA & DIRECT INQUIRY DESK (SYNCED WITH cta_title & cta_subtitle) -->
+    <!-- 7. BOTTOM CTA & DIRECT INQUIRY DESK -->
     <section id="contact" class="relative rounded-3xl overflow-hidden border border-[#1f1a17]/15 scroll-mt-24">
       <img src="media/IMG_3432.jpg" alt="Contact Uniglobe IT Club" class="w-full h-[390px] object-cover">
       <div class="absolute inset-0 bg-[#1f1a17]/82 flex flex-col items-center justify-center text-center px-5">
@@ -348,7 +455,7 @@
 
   </main>
 
-  <!-- 8. FOOTER (SYNCED WITH footer_location & GRIEVANCE OFFICE) -->
+  <!-- 8. FOOTER -->
   <footer class="border-t border-[#1f1a17]/15 bg-[#faf4eb] pt-14 pb-10 px-6">
     <div class="max-w-7xl mx-auto space-y-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
@@ -480,7 +587,177 @@
     window.addEventListener("DOMContentLoaded", function () {
       "use strict";
 
-      // Cookie Consent
+      // =========================================================
+      // 1. WINDOWS-STYLE AUTO-HIDE TOP NAVBAR
+      // =========================================================
+      const topHeader = document.getElementById("top-header");
+      const navHoverZone = document.getElementById("nav-hover-zone");
+      let navHideTimer = null;
+      let hoveringNavbar = false;
+
+      function revealNavbar() {
+        topHeader.classList.add("nav-visible");
+        clearTimeout(navHideTimer);
+        if (window.scrollY <= 16 && !hoveringNavbar) {
+          navHideTimer = setTimeout(() => {
+            if (window.scrollY <= 16 && !hoveringNavbar) {
+              topHeader.classList.remove("nav-visible");
+            }
+          }, 2400);
+        }
+      }
+
+      topHeader.addEventListener("mouseenter", () => {
+        hoveringNavbar = true;
+        clearTimeout(navHideTimer);
+        topHeader.classList.add("nav-visible");
+      });
+      topHeader.addEventListener("mouseleave", () => {
+        hoveringNavbar = false;
+        if (window.scrollY <= 16) revealNavbar();
+      });
+      navHoverZone.addEventListener("mouseenter", revealNavbar);
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 12) {
+          clearTimeout(navHideTimer);
+          topHeader.classList.add("nav-visible");
+        } else if (!hoveringNavbar) {
+          revealNavbar();
+        }
+      }, { passive: true });
+
+      window.addEventListener("wheel", revealNavbar, { passive: true });
+      window.addEventListener("touchstart", revealNavbar, { passive: true });
+      window.addEventListener("mousemove", (e) => {
+        if (e.clientY <= 60) revealNavbar();
+      }, { passive: true });
+
+      // =========================================================
+      // 2. ALL 53 MEDIA PHOTOS + ROTATING BUILDER QUOTES
+      // =========================================================
+      const ALL_MEDIA_PHOTOS = [
+        "media/IMG_3390.jpg", "media/IMG_3391.jpg", "media/IMG_3393.jpg", "media/IMG_3394.jpg",
+        "media/IMG_3395.jpg", "media/IMG_3396.jpg", "media/IMG_3401.jpg", "media/IMG_3403.jpg",
+        "media/IMG_3406.jpg", "media/IMG_3409.jpg", "media/IMG_3410.jpg", "media/IMG_3418.jpg",
+        "media/IMG_3419.jpg", "media/IMG_3420.jpg", "media/IMG_3421.jpg", "media/IMG_3422.jpg",
+        "media/IMG_3426.jpg", "media/IMG_3427.jpg", "media/IMG_3430.jpg", "media/IMG_3432.jpg",
+        "media/IMG_3438.jpg", "media/IMG_3440.jpg", "media/IMG_3442.jpg", "media/IMG_3443.jpg",
+        "media/IMG_3444.jpg", "media/IMG_3445.jpg", "media/IMG_3446.jpg", "media/IMG_3448.jpg",
+        "media/IMG_3449.jpg", "media/IMG_3450.jpg", "media/IMG_3451.jpg", "media/IMG_3452.jpg",
+        "media/IMG_3454.jpg", "media/IMG_3455.jpg", "media/IMG_3458.jpg", "media/IMG_3459.jpg",
+        "media/IMG_3460.jpg", "media/IMG_3461.jpg", "media/IMG_3462.jpg", "media/IMG_3463.jpg",
+        "media/IMG_3464.jpg", "media/IMG_3465.jpg", "media/IMG_3466.jpg", "media/IMG_3467.jpg",
+        "media/IMG_3468.jpg", "media/IMG_3469.jpg", "media/IMG_3483.jpg", "media/IMG_3486.jpg",
+        "media/IMG_3487.jpg", "media/IMG_3488.jpg", "media/IMG_3489.jpg", "media/IMG_3490.jpg",
+        "media/IMG_3491.jpg"
+      ];
+
+      // Shuffle photos on every page load so visitors see fresh moments immediately
+      const shuffledPhotos = [...ALL_MEDIA_PHOTOS];
+      for (let i = shuffledPhotos.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledPhotos[i], shuffledPhotos[j]] = [shuffledPhotos[j], shuffledPhotos[i]];
+      }
+
+      const HERO_QUOTES = [
+        {
+          tag: "Student Engineering",
+          titleHtml: 'Engineering the next wave of <span class="italic text-[#f6be2c]">student builders.</span>',
+          subtitle: "The official technology collective of Uniglobe College. Hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons."
+        },
+        {
+          tag: "Hands-On Workshops",
+          titleHtml: 'Code is not memorized—it is <span class="italic text-[#f6be2c]">shipped.</span>',
+          subtitle: "From your first Git commit to full-stack web apps and Python automation, our peer-led workshops turn classroom theory into working software."
+        },
+        {
+          tag: "Hackathon Culture",
+          titleHtml: '24 hours, one problem, and <span class="italic text-[#f6be2c]">relentless curiosity.</span>',
+          subtitle: "Gather your squad, prototype under pressure, and pitch real campus and civic solutions at Uniglobe's flagship hackathons."
+        },
+        {
+          tag: "Builder Mindset",
+          titleHtml: 'Every great engineer started with a <span class="italic text-[#f6be2c]">blank terminal.</span>',
+          subtitle: "Debug together, ask bold questions, and build systems that outlive a single semester."
+        },
+        {
+          tag: "Applied AI & Security",
+          titleHtml: 'Exploring intelligence, systems, and <span class="italic text-[#f6be2c]">digital craft.</span>',
+          subtitle: "Dive into machine learning experiments, capture-the-flag security challenges, and modern engineering workflows."
+        },
+        {
+          tag: "Campus Community",
+          titleHtml: 'Where curious minds become <span class="italic text-[#f6be2c]">collaborators.</span>',
+          subtitle: "Uniting developers, designers, quiz champions, and creators across Uniglobe Secondary School / College, Kamaladi."
+        }
+      ];
+
+      let photoIdx = 0;
+      let quoteIdx = 0;
+      let activeLayer = "a";
+      let isTransitioning = false;
+
+      const imgA = document.getElementById("hero-img-a");
+      const imgB = document.getElementById("hero-img-b");
+      const textShield = document.getElementById("hero-text-shield");
+      const photoCounter = document.getElementById("hero-photo-counter");
+
+      // Paint initial random photo immediately
+      imgA.src = shuffledPhotos[0];
+      photoCounter.textContent = `01 / ${String(shuffledPhotos.length).padStart(2, "0")}`;
+
+      function showHeroSlide(nextPhotoIdx, nextQuoteIdx) {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        photoIdx = (nextPhotoIdx + shuffledPhotos.length) % shuffledPhotos.length;
+        quoteIdx = (nextQuoteIdx + HERO_QUOTES.length) % HERO_QUOTES.length;
+
+        const nextSrc = shuffledPhotos[photoIdx];
+        const q = HERO_QUOTES[quoteIdx];
+        const incoming = activeLayer === "a" ? imgB : imgA;
+        const outgoing = activeLayer === "a" ? imgA : imgB;
+
+        const preloader = new Image();
+        preloader.onload = () => {
+          incoming.src = nextSrc;
+          incoming.classList.add("is-active");
+          outgoing.classList.remove("is-active");
+          activeLayer = activeLayer === "a" ? "b" : "a";
+
+          textShield.classList.add("text-fading");
+          setTimeout(() => {
+            document.getElementById("hero-quote-tag").textContent = q.tag;
+            document.getElementById("hero-title").innerHTML = q.titleHtml;
+            document.getElementById("hero-subtitle").textContent = q.subtitle;
+            photoCounter.textContent = `${String(photoIdx + 1).padStart(2, "0")} / ${String(shuffledPhotos.length).padStart(2, "0")}`;
+            textShield.classList.remove("text-fading");
+            isTransitioning = false;
+          }, 320);
+        };
+        preloader.onerror = () => { isTransitioning = false; };
+        preloader.src = nextSrc;
+      }
+
+      let slideTimer = setInterval(() => showHeroSlide(photoIdx + 1, quoteIdx + 1), 5500);
+      function resetSlideTimer() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(() => showHeroSlide(photoIdx + 1, quoteIdx + 1), 5500);
+      }
+
+      document.getElementById("btn-hero-next").onclick = () => {
+        showHeroSlide(photoIdx + 1, quoteIdx + 1);
+        resetSlideTimer();
+      };
+      document.getElementById("btn-hero-prev").onclick = () => {
+        showHeroSlide(photoIdx - 1, quoteIdx - 1);
+        resetSlideTimer();
+      };
+
+      // =========================================================
+      // 3. COOKIE CONSENT
+      // =========================================================
       const banner = document.getElementById("cookie-banner");
       if (banner && !localStorage.getItem("uitc_cookie_consent")) {
         setTimeout(() => banner.classList.remove("hidden"), 1100);
@@ -490,6 +767,9 @@
       document.getElementById("btn-cookie-essential").onclick = () => saveConsent("essential");
       document.getElementById("btn-reopen-cookie").onclick = () => banner?.classList.remove("hidden");
 
+      // =========================================================
+      // 4. SUPABASE HYDRATION (CMS SYNC)
+      // =========================================================
       const WEB3FORMS_ACCESS_KEY = "f412e8ab-37d0-4f7a-be62-716c1616daae";
       const sbClient = window.sb || window.supabaseClient
         || (window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY
@@ -503,41 +783,9 @@
       };
       let cachedBodMembers = [];
 
-      const HERO_SLIDES = [
-        {
-          img: "media/IMG_3390.jpg",
-          titleHtml: 'Engineering the next wave of <span class="italic text-[#f6be2c]">student builders.</span>',
-          subtitle: "The official technology collective of Uniglobe College. Hands-on software engineering, applied AI labs, cybersecurity bootcamps, and inter-college hackathons."
-        },
-        {
-          img: "media/IMG_3393.jpg",
-          titleHtml: 'Hands-On Workshops, Hackathons &amp; <span class="italic text-[#f6be2c]">Real Code.</span>',
-          subtitle: "Turn classroom theory into working projects through peer mentorship, technical workshops, and inter-college competitions."
-        },
-        {
-          img: "media/IMG_3396.jpg",
-          titleHtml: 'A Student Community Driven by <span class="italic text-[#f6be2c]">Curiosity.</span>',
-          subtitle: "Collaborate with student builders at Uniglobe Secondary School / College, Kamaladi, Kathmandu."
-        }
-      ];
-      let activeSlide = 0;
-
       function esc(s) {
         return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       }
-
-      function setSlide(i) {
-        activeSlide = i % HERO_SLIDES.length;
-        const s = HERO_SLIDES[activeSlide];
-        document.getElementById("hero-bg-img").src = s.img;
-        document.getElementById("hero-title").innerHTML = s.titleHtml;
-        document.getElementById("hero-subtitle").textContent = s.subtitle;
-        document.querySelectorAll(".hero-dot").forEach((d, idx) => {
-          d.className = idx === activeSlide ? "hero-dot w-2.5 h-2.5 rounded-full bg-white cursor-pointer" : "hero-dot w-2 h-2 rounded-full bg-white/45 cursor-pointer";
-        });
-      }
-      document.querySelectorAll(".hero-dot").forEach(d => d.onclick = () => setSlide(Number(d.dataset.slide)));
-      setInterval(() => setSlide(activeSlide + 1), 6500);
 
       // Legal & Grievance Modal
       function openLegal(type) {
@@ -697,7 +945,6 @@
         });
       }
 
-      // FULL SYNC WITH site_settings id = 1 FROM cms.html
       function applySiteSettings(rows) {
         if (!rows || rows.length === 0) return;
         const s = rows[0];
@@ -707,12 +954,12 @@
         }
         if (s.hero_title_1 || s.hero_title_highlight) {
           const titleHtml = `${esc(s.hero_title_1 || "")} <span class="italic text-[#f6be2c]">${esc(s.hero_title_highlight || "")}</span>`;
-          document.getElementById("hero-title").innerHTML = titleHtml;
-          HERO_SLIDES[0].titleHtml = titleHtml;
+          HERO_QUOTES[0].titleHtml = titleHtml;
+          if (quoteIdx === 0) document.getElementById("hero-title").innerHTML = titleHtml;
         }
         if (s.hero_subtitle) {
-          document.getElementById("hero-subtitle").textContent = s.hero_subtitle;
-          HERO_SLIDES[0].subtitle = s.hero_subtitle;
+          HERO_QUOTES[0].subtitle = s.hero_subtitle;
+          if (quoteIdx === 0) document.getElementById("hero-subtitle").textContent = s.hero_subtitle;
         }
         if (s.cta_title) {
           document.getElementById("cta-title").textContent = s.cta_title;
