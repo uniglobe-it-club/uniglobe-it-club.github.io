@@ -1,394 +1,673 @@
-<!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Complete Registration — Uniglobe IT Club</title>
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Member Hub — Uniglobe IT Club</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <style>
+    :root {
+      --bg-cream: #f4eadc;
+      --card-cream: #faf4eb;
+      --ink-espresso: #1f1a17;
+      --ink-muted: #5c534b;
+      --gold-cta: #f6be2c;
+      --gold-hover: #e5ad1b;
+      --border-hairline: rgba(31, 26, 23, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #050507 !important;
-      color: #f5f5f7 !important;
+      margin: 0;
+      background-color: var(--bg-cream);
+      color: var(--ink-espresso);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
-
-    .ambient-canvas {
-      background:
-        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(255, 255, 255, 0.08), transparent 70%),
-        radial-gradient(circle at 85% 22%, rgba(118, 185, 0, 0.05), transparent 45%),
-        radial-gradient(circle at 15% 65%, rgba(255, 255, 255, 0.03), transparent 50%);
+    .font-editorial {
+      font-family: 'Playfair Display', 'Instrument Serif', Georgia, serif;
+      letter-spacing: -0.02em;
     }
-
-    .micro-grid {
-      background-size: 48px 48px;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, black 30%, transparent 100%);
+    .editorial-card {
+      background-color: var(--card-cream);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .glass-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(20px);
+    .editorial-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -12px rgba(31, 26, 23, 0.12);
     }
-
-    .obsidian-input {
-      background: rgba(10, 10, 13, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #f5f5f7;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    .btn-gold {
+      background-color: var(--gold-cta);
+      color: var(--ink-espresso);
+      font-weight: 700;
+      border-radius: 10px;
+      transition: background-color 0.18s ease, transform 0.15s ease;
     }
-
-    .obsidian-input:focus {
-      outline: none;
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
-      background: #0f0f14;
+    .btn-gold:hover:not(:disabled) {
+      background-color: var(--gold-hover);
+      transform: translateY(-1px);
     }
-
-    select.obsidian-input {
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2386868b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.9rem center;
-      padding-right: 2.5rem;
+    .btn-outline {
+      border: 1px solid var(--ink-espresso);
+      color: var(--ink-espresso);
+      background: transparent;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--ink-espresso);
+      color: var(--bg-cream);
     }
-
-    .reveal-now {
-      animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .btn-outline:disabled, .btn-gold:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
-
-    /* Welcome Modal Spring Physics */
-    #welcome-modal {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    .vertical-month {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      line-height: 1;
     }
-
-    #welcome-modal.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    #welcome-card {
-      opacity: 0;
-      transform: translateY(22px) scale(0.94);
-      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
-    }
-
-    #welcome-modal.is-open #welcome-card {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-stagger {
-      opacity: 0;
-      transform: translateY(10px);
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
-    }
-
-    #welcome-modal.is-open .stagger-1 { opacity: 1; transform: translateY(0); transition-delay: 0.12s; }
-    #welcome-modal.is-open .stagger-2 { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
-    #welcome-modal.is-open .stagger-3 { opacity: 1; transform: translateY(0); transition-delay: 0.28s; }
-    #welcome-modal.is-open .stagger-4 { opacity: 1; transform: translateY(0); transition-delay: 0.36s; }
-
-    @keyframes pulseRing {
-      0% { transform: scale(0.88); opacity: 0.55; }
-      100% { transform: scale(1.65); opacity: 0; }
-    }
-
-    #welcome-modal.is-open .logo-pulse-ring {
-      animation: pulseRing 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-    }
-
-    .check-path {
-      stroke-dasharray: 24;
-      stroke-dashoffset: 24;
-      transition: stroke-dashoffset 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.25s;
-    }
-
-    #welcome-modal.is-open .check-path {
-      stroke-dashoffset: 0;
-    }
-
-    @keyframes floatParticle {
-      0% { transform: translate(0, 0) scale(0); opacity: 0; }
-      25% { opacity: 0.85; transform: translate(var(--tx1), var(--ty1)) scale(1); }
-      100% { opacity: 0; transform: translate(var(--tx2), var(--ty2)) scale(0.4); }
-    }
-
-    .spark {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 9999px;
+    .editorial-input {
+      width: 100%;
       background: #ffffff;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
-      pointer-events: none;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.875rem;
+      color: var(--ink-espresso);
+      outline: none;
     }
+    .editorial-input:focus {
+      border-color: var(--ink-espresso);
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="bg-[#050507] text-[#f5f5f7] ambient-canvas min-h-screen flex flex-col selection:bg-white selection:text-black">
+<body>
 
-  <div class="micro-grid pointer-events-none fixed inset-0 z-0"></div>
+  <!-- FLOATING CREAM PILL NAVBAR -->
+  <header class="sticky top-4 z-50 px-4 sm:px-8">
+    <nav class="max-w-7xl mx-auto bg-[#faf4eb]/95 backdrop-blur-md border border-[#1f1a17]/15 rounded-2xl px-5 sm:px-7 h-16 flex items-center justify-between gap-4 shadow-sm">
+      <a href="index.html" class="flex items-center gap-3 no-underline text-[#1f1a17]">
+        <img src="logo.png" alt="Uniglobe IT Club" class="h-9 w-9 rounded-full object-cover border border-[#1f1a17]/15 bg-white p-0.5">
+        <span class="font-editorial text-xl font-semibold tracking-tight">Uniglobe IT Club</span>
+      </a>
 
-  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/80 backdrop-blur-xl">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3.5">
-        <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm">
-          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
-        </div>
-        <div>
-          <span class="font-semibold text-sm tracking-tight text-white block leading-none">Uniglobe IT Club</span>
-          <span id="user-email-display" class="text-[11px] text-[#86868b] mt-1 block">Verifying session...</span>
-        </div>
+      <div class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-widest text-[#1f1a17]/80">
+        <a href="#overview" class="hover:text-[#1f1a17] transition">Overview</a>
+        <a href="#events" class="hover:text-[#1f1a17] transition">Events</a>
+        <a href="#passes" class="hover:text-[#1f1a17] transition">My Passes</a>
+        <a href="#leadership" class="hover:text-[#1f1a17] transition">Leadership</a>
       </div>
 
-      <div class="flex items-center gap-3">
-        <a href="events.html" class="text-xs font-medium text-[#86868b] transition hover:text-white">Events Hub ↗</a>
-        <button id="logout-btn" class="px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-200 transition cursor-pointer">
+      <div class="flex items-center gap-2.5">
+        <a id="nav-cms-btn" href="cms.html" class="hidden btn-gold px-3.5 py-2 text-xs uppercase tracking-wider no-underline">
+          Exec CMS →
+        </a>
+        <button id="btn-logout" type="button" class="btn-outline px-3.5 py-2 text-xs uppercase tracking-wider cursor-pointer">
           Sign Out
         </button>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <main class="relative z-10 max-w-3xl mx-auto w-full px-6 py-16 flex-1 flex flex-col justify-center">
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-20 space-y-14">
 
-    <div id="status-toast" class="hidden mb-6 p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md"></div>
+    <!-- STATUS BANNER -->
+    <div id="toast-banner" class="hidden bg-[#1f1a17] text-[#f4eadc] px-5 py-3.5 rounded-xl text-sm font-medium flex items-center justify-between gap-4">
+      <span id="toast-text"></span>
+      <button type="button" onclick="document.getElementById('toast-banner').classList.add('hidden')" class="text-xs uppercase tracking-wider text-[#f6be2c] font-bold cursor-pointer">Dismiss</button>
+    </div>
 
-    <!-- First-Time Member Registration Card -->
-    <section id="profile" class="glass-card rounded-3xl p-7 md:p-10 reveal-now">
-      <div class="max-w-xl mb-8">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-zinc-300 mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#76b900]"></span>
-          One-Time Onboarding
+    <!-- 1. HERO MEMBER WORKSPACE & DIGITAL CAMPUS PASS -->
+    <section id="overview" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- Left Editorial Welcome & KPIs -->
+      <div class="lg:col-span-7 flex flex-col justify-between space-y-6 py-2">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#faf4eb] border border-[#1f1a17]/15 text-xs font-semibold uppercase tracking-wider text-[#5c534b] mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span id="campus-domain-pill">Verified Campus Workspace · @uniglobecollege.edu.np</span>
+          </div>
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.08] font-medium text-[#1f1a17]">
+            Welcome back, <span id="hero-first-name" class="italic">Member</span>.
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-[#5c534b] max-w-xl leading-relaxed">
+            Explore upcoming workshops, hackathons, and tech sessions at Uniglobe School &amp; +2, manage your event RSVPs, and connect with club leadership.
+          </p>
         </div>
-        <h1 class="text-2xl md:text-3xl font-semibold tracking-tight text-white">Complete Your Club Profile</h1>
-        <p class="text-xs sm:text-sm text-[#86868b] mt-2 leading-relaxed">
-          Confirm your Grade (11 or 12) and primary focus track once to unlock your Member Hub.
-        </p>
+
+        <!-- 3 Minimal Editorial Stat Cards -->
+        <div class="grid grid-cols-3 gap-3.5 pt-2">
+          <div class="editorial-card p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#5c534b]">My RSVPs</div>
+            <div id="stat-my-rsvps" class="font-editorial text-3xl font-semibold mt-1">0</div>
+          </div>
+          <div class="editorial-card p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#5c534b]">Open Events</div>
+            <div id="stat-open-events" class="font-editorial text-3xl font-semibold mt-1">0</div>
+          </div>
+          <div class="editorial-card p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#5c534b]">Member Role</div>
+            <div id="stat-role-label" class="font-editorial text-2xl sm:text-3xl font-semibold mt-1 capitalize">Member</div>
+          </div>
+        </div>
       </div>
 
-      <form id="profile-form" class="grid md:grid-cols-2 gap-6">
-        <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-2">Full Name</label>
-          <input type="text" id="full_name" required
-            class="obsidian-input w-full px-4 py-3 rounded-xl text-sm" />
-        </div>
+      <!-- Right Campus Member Pass Card -->
+      <div class="lg:col-span-5">
+        <div class="h-full bg-[#1f1a17] text-[#f4eadc] rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden border border-[#1f1a17]">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <img src="logo.png" alt="Uniglobe IT Club" class="h-11 w-11 rounded-full bg-white p-1 object-cover">
+              <div>
+                <div class="text-[11px] uppercase tracking-widest text-[#f6be2c] font-bold">Uniglobe IT Club</div>
+                <div class="text-xs text-[#f4eadc]/70">Kamaladi, Kathmandu</div>
+              </div>
+            </div>
+            <span id="pass-role-badge" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#f6be2c] text-[#1f1a17]">
+              Member
+            </span>
+          </div>
 
-        <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-2">College Email</label>
-          <input type="email" id="email" disabled
-            class="obsidian-input w-full px-4 py-3 rounded-xl text-sm opacity-50 cursor-not-allowed" />
-        </div>
+          <div class="my-7 space-y-1">
+            <div class="text-[11px] uppercase tracking-widest text-[#f4eadc]/60">Verified Student Identity</div>
+            <div id="pass-full-name" class="font-editorial text-2xl sm:text-3xl text-white">Loading profile...</div>
+            <div id="pass-email" class="text-xs text-[#f4eadc]/75 font-mono">...</div>
+          </div>
 
+          <div class="pt-4 border-t border-[#f4eadc]/15 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <span class="text-[#f4eadc]/55 block text-[10px] uppercase tracking-wider">Cohort &amp; Track</span>
+              <span id="pass-cohort-track" class="font-semibold text-[#f4eadc]">Not configured yet</span>
+            </div>
+            <button type="button" id="btn-toggle-profile-edit" class="px-3 py-1.5 rounded-lg border border-[#f4eadc]/30 text-[#f4eadc] hover:bg-[#f4eadc] hover:text-[#1f1a17] transition font-semibold cursor-pointer">
+              Edit Profile
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COHORT & TRACK ONBOARDING / PROFILE EDITOR -->
+    <section id="profile-setup-card" class="editorial-card p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
         <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-2">Grade / Role</label>
-          <select id="department" required class="obsidian-input w-full px-4 py-3 rounded-xl text-sm cursor-pointer">
-            <option value="Grade 11" selected>Grade 11</option>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#5c534b]">Campus Member Profile</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-medium mt-0.5">Select Your Cohort &amp; Technical Track</h2>
+        </div>
+        <span class="text-xs text-[#5c534b]">Used to tailor workshops, hackathon teams, and event certificates.</span>
+      </div>
+
+      <form id="profile-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c534b] mb-1.5">Display Name</label>
+          <input id="inp-full-name" name="full_name" required class="editorial-input" placeholder="Your full name">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c534b] mb-1.5">Cohort / Grade</label>
+          <select id="inp-cohort" name="cohort" class="editorial-input">
+            <option value="Grade 11">Grade 11</option>
             <option value="Grade 12">Grade 12</option>
-            <option value="Staff / Faculty">Staff / Faculty</option>
+            <option value="Faculty / Advisor">Faculty / Advisor</option>
           </select>
         </div>
-
         <div>
-          <label class="block text-xs font-medium text-zinc-400 mb-2">Primary Focus Track</label>
-          <select id="interest" class="obsidian-input w-full px-4 py-3 rounded-xl text-sm cursor-pointer">
-            <option value="Web & App Development">Web &amp; App Development</option>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-[#5c534b] mb-1.5">Primary Focus Track</label>
+          <select id="inp-track" name="track" class="editorial-input">
+            <option value="Software Development">Software Development</option>
             <option value="AI & Data Science">AI &amp; Data Science</option>
-            <option value="Cybersecurity & Networking">Cybersecurity &amp; Networking</option>
-            <option value="UI/UX & Graphic Design">UI/UX &amp; Graphic Design</option>
-            <option value="Event Management & Media">Event Management &amp; Media</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="UI/UX & Product Design">UI/UX &amp; Product Design</option>
+            <option value="Media, Robotics & Hardware">Media, Robotics &amp; Hardware</option>
           </select>
         </div>
-
-        <div class="md:col-span-2 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/[0.06]">
-          <span class="text-xs text-[#86868b]">Verified via <span class="text-zinc-300">@uniglobecollege.edu.np</span></span>
-          <button type="submit" id="save-profile-btn"
-            class="w-full sm:w-auto px-7 py-2.5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black transition-all shadow-[0_0_25px_rgba(255,255,255,0.14)] cursor-pointer">
-            Save &amp; Register
+        <div>
+          <button type="submit" class="btn-gold w-full py-2.5 px-5 text-sm cursor-pointer">
+            Save Member Details
           </button>
         </div>
       </form>
     </section>
 
-  </main>
-
-  <!-- Choreographed Welcome Popup Modal -->
-  <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl p-4">
-    <div id="welcome-card" class="relative w-full max-w-md rounded-3xl bg-[#0b0b0f] border border-white/[0.12] p-8 text-center shadow-[0_32px_90px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.1)] overflow-hidden">
-
-      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-48 rounded-full bg-white/[0.07] blur-3xl"></div>
-      <div id="spark-container" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
-
-      <div class="relative mx-auto mb-6 w-20 h-20 flex items-center justify-center modal-stagger stagger-1">
-        <div class="logo-pulse-ring absolute inset-0 rounded-2xl border border-white/25"></div>
-        <div class="relative w-16 h-16 rounded-2xl bg-white flex items-center justify-center p-2 shadow-lg">
-          <img src="logo.png" alt="Uniglobe IT Club" class="w-full h-full object-contain" />
+    <!-- 3. UPCOMING EVENTS (MATCHING REFERENCE 3-COLUMN EDITORIAL CARDS) -->
+    <section id="events" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-medium">Upcoming Events</h2>
+          <p class="text-sm text-[#5c534b] mt-1">Reserve your seat with one click using your verified Uniglobe student identity.</p>
         </div>
-        <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#76b900] text-black flex items-center justify-center shadow-lg ring-4 ring-[#0b0b0f]">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path class="check-path" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-      </div>
-
-      <div class="modal-stagger stagger-2">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#76b900] mb-2">
-          Membership Active
-        </p>
-        <h3 class="text-2xl font-semibold tracking-tight text-white">
-          Welcome to Uniglobe IT Club
-        </h3>
-        <p class="mt-2 text-xs text-[#86868b] leading-relaxed max-w-xs mx-auto">
-          Registration complete. Continue into your Member Hub to access events, workshops, and club tools.
-        </p>
-      </div>
-
-      <div class="modal-stagger stagger-3 mt-6 rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 text-left text-xs space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-[#86868b]">Member</span>
-          <span id="modal-member-name" class="font-medium text-white">—</span>
-        </div>
-        <div class="h-px bg-white/[0.06]"></div>
-        <div class="flex items-center justify-between">
-          <span class="text-[#86868b]">Cohort</span>
-          <span id="modal-member-grade" class="font-medium text-zinc-200">—</span>
-        </div>
-        <div class="h-px bg-white/[0.06]"></div>
-        <div class="flex items-center justify-between">
-          <span class="text-[#86868b]">Focus Track</span>
-          <span id="modal-member-interest" class="font-medium text-zinc-200">—</span>
-        </div>
-      </div>
-
-      <div class="modal-stagger stagger-4 mt-7">
-        <a href="dashboard.html"
-          class="w-full py-3 px-5 rounded-full bg-white hover:bg-zinc-200 active:scale-[0.98] font-medium text-sm text-black flex items-center justify-center gap-2 transition-all shadow-[0_0_25px_rgba(255,255,255,0.14)]">
-          <span>Continue to Dashboard</span>
-          <span>→</span>
+        <a href="events.html" class="btn-outline px-4 py-2 text-xs uppercase tracking-wider no-underline">
+          All Club Events →
         </a>
       </div>
+
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="editorial-card p-6 text-sm text-[#5c534b]">Loading upcoming events...</div>
+      </div>
+    </section>
+
+    <!-- 4. MY REGISTERED EVENT PASSES -->
+    <section id="passes" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-medium">My Event Passes</h2>
+          <p class="text-sm text-[#5c534b] mt-1">Confirmed registrations linked to your campus email.</p>
+        </div>
+      </div>
+
+      <div id="my-passes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="editorial-card p-5 text-sm text-[#5c534b]">Checking your registrations...</div>
+      </div>
+    </section>
+
+    <!-- 5. CLUB LEADERSHIP DIRECTORY (BOD_MEMBERS) -->
+    <section id="leadership" class="space-y-6 pt-4 border-t border-[#1f1a17]/15">
+      <div>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-medium">Board of Directors</h2>
+        <p class="text-sm text-[#5c534b] mt-1">Student executives and coordinators leading Uniglobe IT Club.</p>
+      </div>
+
+      <div id="bod-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="editorial-card p-5 text-sm text-[#5c534b]">Loading leadership directory...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EDITORIAL CREAM FOOTER -->
+  <footer class="border-t border-[#1f1a17]/15 bg-[#faf4eb] py-12 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <img src="logo.png" alt="Uniglobe IT Club" class="h-10 w-10 rounded-full border border-[#1f1a17]/15 bg-white p-0.5">
+          <span class="font-editorial text-2xl font-semibold">Uniglobe IT Club</span>
+        </div>
+        <p class="text-xs text-[#5c534b] max-w-sm leading-relaxed">
+          Empowering student builders, designers, and problem-solvers at Uniglobe School and +2, Kamaladi, Kathmandu.
+        </p>
+      </div>
+
+      <div class="md:col-span-2 space-y-2 text-xs">
+        <div class="font-bold uppercase tracking-wider text-[#1f1a17]">Club</div>
+        <ul class="space-y-1.5 text-[#5c534b] list-none p-0 m-0">
+          <li><a href="index.html#about" class="hover:text-[#1f1a17] no-underline text-inherit">Our Mission</a></li>
+          <li><a href="#leadership" class="hover:text-[#1f1a17] no-underline text-inherit">Leadership</a></li>
+          <li><a href="index.html#gallery" class="hover:text-[#1f1a17] no-underline text-inherit">Gallery</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2 space-y-2 text-xs">
+        <div class="font-bold uppercase tracking-wider text-[#1f1a17]">Programs</div>
+        <ul class="space-y-1.5 text-[#5c534b] list-none p-0 m-0">
+          <li><a href="hackathon/index.html" class="hover:text-[#1f1a17] no-underline text-inherit">Hackathons</a></li>
+          <li><a href="workshops/index.html" class="hover:text-[#1f1a17] no-underline text-inherit">Workshops</a></li>
+          <li><a href="bit-quiz/index.html" class="hover:text-[#1f1a17] no-underline text-inherit">BIT Quiz</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-2 text-xs">
+        <div class="font-bold uppercase tracking-wider text-[#1f1a17]">Campus Portal</div>
+        <p class="text-[#5c534b] leading-relaxed">
+          Protected by domain-locked Supabase authentication for verified <strong>@uniglobecollege.edu.np</strong> accounts.
+        </p>
+      </div>
     </div>
-  </div>
+  </footer>
 
-  <script src="supabase-config.js"></script>
   <script>
-    let currentAuth = null;
+    "use strict";
 
-    function showToast(msg, isError = false) {
-      const toast = document.getElementById("status-toast");
-      toast.textContent = msg;
-      toast.className = `mb-6 p-3.5 rounded-xl text-xs font-medium border backdrop-blur-md ${
-        isError
-          ? "bg-red-500/10 border-red-500/25 text-red-300"
-          : "bg-white/[0.05] border-white/15 text-zinc-200"
-      }`;
-      toast.classList.remove("hidden");
+    // Resolve Supabase client from supabase-config.js regardless of variable naming
+    const sbClient = window.supabaseClient
+      || window.sb
+      || (window.SUPABASE_URL && window.SUPABASE_ANON_KEY
+        ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
+        : null);
+
+    const ADMIN_ROLES = new Set(["executive", "bod", "president", "admin"]);
+    const FALLBACK_IMAGES = [
+      "media/IMG_3390.jpg",
+      "media/IMG_3393.jpg",
+      "media/IMG_3396.jpg",
+      "media/IMG_3403.jpg"
+    ];
+
+    let currentUser = null;
+    let currentProfile = null;
+    let allEvents = [];
+    let myRegistrations = [];
+    let bodMembers = [];
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
     }
 
-    function triggerSparks() {
-      const container = document.getElementById("spark-container");
-      container.innerHTML = "";
-      const count = 14;
-      for (let i = 0; i < count; i++) {
-        const spark = document.createElement("span");
-        spark.className = "spark";
-        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.3);
-        const dist1 = 38 + Math.random() * 20;
-        const dist2 = 95 + Math.random() * 45;
-        spark.style.left = "50%";
-        spark.style.top = "72px";
-        spark.style.setProperty("--tx1", `${Math.cos(angle) * dist1}px`);
-        spark.style.setProperty("--ty1", `${Math.sin(angle) * dist1}px`);
-        spark.style.setProperty("--tx2", `${Math.cos(angle) * dist2}px`);
-        spark.style.setProperty("--ty2", `${Math.sin(angle) * dist2}px`);
-        spark.style.animation = `floatParticle ${0.9 + Math.random() * 0.5}s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + Math.random() * 0.15}s forwards`;
-        container.appendChild(spark);
-      }
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-text").textContent = msg;
+      banner.classList.remove("hidden");
     }
 
-    function openWelcomeModal(name, grade, interest) {
-      document.getElementById("modal-member-name").textContent = name;
-      document.getElementById("modal-member-grade").textContent = grade;
-      document.getElementById("modal-member-interest").textContent = interest;
-
-      const modal = document.getElementById("welcome-modal");
-      modal.classList.remove("is-open");
-      void modal.offsetWidth;
-      modal.classList.add("is-open");
-      triggerSparks();
+    function formatEventDateParts(dateStr) {
+      if (!dateStr) return { day: "TBA", month: "SOON" };
+      const d = new Date(dateStr);
+      if (Number.isNaN(d.getTime())) return { day: "TBA", month: "SOON" };
+      return {
+        day: String(d.getDate()).padStart(2, "0"),
+        month: d.toLocaleString("en-US", { month: "short" })
+      };
     }
 
     async function initPortal() {
-      currentAuth = await getVerifiedProfile(true);
-      if (!currentAuth) return;
-
-      const { user, profile } = currentAuth;
-
-      // Anyone already registered (including BOD, President, Admin) skips straight to dashboard.html
-      if (profile.department) {
-        window.location.href = "dashboard.html";
+      if (!sbClient) {
+        showToast("Supabase configuration missing. Check supabase-config.js.");
         return;
       }
 
-      document.getElementById("user-email-display").textContent = user.email;
-      document.getElementById("full_name").value = profile.full_name || "";
-      document.getElementById("email").value = user.email;
-    }
+      const { data: { session } } = await sbClient.auth.getSession();
+      if (!session || !session.user) {
+        window.location.href = "login.html";
+        return;
+      }
 
-    document.getElementById("profile-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentAuth) return;
+      currentUser = session.user;
+      const email = (currentUser.email || "").toLowerCase();
 
-      const saveBtn = document.getElementById("save-profile-btn");
-      saveBtn.disabled = true;
-      saveBtn.textContent = "Saving...";
+      // Enforce @uniglobecollege.edu.np campus domain lock
+      if (!email.endsWith("@uniglobecollege.edu.np")) {
+        await sbClient.auth.signOut();
+        window.location.href = "login.html";
+        return;
+      }
 
-      const selectedName = document.getElementById("full_name").value.trim();
-      const selectedDept = document.getElementById("department").value;
-      const selectedInterest = document.getElementById("interest").value;
+      // Fetch or initialize profile (respects INSERT policy requiring role = 'member')
+      let { data: prof } = await sbClient
+        .from("profiles")
+        .select("*")
+        .eq("id", currentUser.id)
+        .maybeSingle();
 
-      const updates = {
-        id: currentAuth.user.id,
-        email: currentAuth.user.email,
-        full_name: selectedName,
-        department: selectedDept,
-        interest: selectedInterest,
-        user_type: selectedDept === "Staff / Faculty" ? "staff" : "student",
-        updated_at: new Date().toISOString()
+      if (!prof) {
+        const meta = currentUser.user_metadata || {};
+        const fallbackName = meta.full_name || meta.name || email.split("@")[0].replace(/[._]/g, " ");
+        const { data: inserted, error: insErr } = await sbClient
+          .from("profiles")
+          .insert({
+            id: currentUser.id,
+            email: email,
+            full_name: fallbackName,
+            role: "member"
+          })
+          .select()
+          .single();
+
+        if (insErr) {
+          showToast("Profile initialization warning: " + insErr.message);
+        } else {
+          prof = inserted;
+        }
+      }
+
+      currentProfile = prof || {
+        id: currentUser.id,
+        email: email,
+        full_name: email.split("@")[0],
+        role: "member"
       };
 
-      const { error } = await sb.from("profiles").upsert(updates);
-      saveBtn.disabled = false;
-      saveBtn.textContent = "Save & Register";
+      renderIdentityHeader();
+      await loadPortalData();
+    }
+
+    function renderIdentityHeader() {
+      const fullName = currentProfile.full_name || currentUser.email.split("@")[0];
+      const firstName = fullName.trim().split(/\s+/)[0];
+      const role = (currentProfile.role || "member").toLowerCase();
+      const isAdmin = ADMIN_ROLES.has(role);
+
+      document.getElementById("hero-first-name").textContent = firstName;
+      document.getElementById("pass-full-name").textContent = fullName;
+      document.getElementById("pass-email").textContent = currentProfile.email || currentUser.email;
+      document.getElementById("pass-role-badge").textContent = role.toUpperCase();
+      document.getElementById("stat-role-label").textContent = role;
+
+      document.getElementById("inp-full-name").value = fullName;
+
+      // Support cohort/track stored in profile columns or user_metadata
+      const meta = currentUser.user_metadata || {};
+      const cohort = currentProfile.cohort || meta.cohort || "";
+      const track = currentProfile.track || meta.track || "";
+
+      if (cohort) document.getElementById("inp-cohort").value = cohort;
+      if (track) document.getElementById("inp-track").value = track;
+
+      if (cohort || track) {
+        document.getElementById("pass-cohort-track").textContent = [cohort, track].filter(Boolean).join(" · ");
+        document.getElementById("profile-setup-card").classList.add("hidden");
+      }
+
+      if (isAdmin) {
+        document.getElementById("nav-cms-btn").classList.remove("hidden");
+      }
+    }
+
+    async function loadPortalData() {
+      const email = (currentProfile.email || currentUser.email).toLowerCase();
+
+      const [eventsRes, regsRes, bodRes] = await Promise.all([
+        sbClient.from("club_events").select("*").order("event_date", { ascending: true }),
+        sbClient.from("event_registrations").select("*").ilike("email", email).order("created_at", { ascending: false }),
+        sbClient.from("bod_members").select("*").order("display_order", { ascending: true })
+      ]);
+
+      allEvents = eventsRes.data || [];
+      myRegistrations = regsRes.data || [];
+      bodMembers = bodRes.data || [];
+
+      const openCount = allEvents.filter(e => e.is_open !== false).length;
+      document.getElementById("stat-my-rsvps").textContent = String(myRegistrations.length);
+      document.getElementById("stat-open-events").textContent = String(openCount);
+
+      renderEventsGrid();
+      renderMyPasses();
+      renderBodGrid();
+    }
+
+    function renderEventsGrid() {
+      const grid = document.getElementById("events-grid");
+      if (allEvents.length === 0) {
+        grid.innerHTML = `<div class="editorial-card p-6 text-sm text-[#5c534b] col-span-full">No club events scheduled right now. Check back soon!</div>`;
+        return;
+      }
+
+      const registeredEventIds = new Set(myRegistrations.map(r => r.event_id));
+
+      grid.innerHTML = allEvents.map((ev, idx) => {
+        const { day, month } = formatEventDateParts(ev.event_date || ev.date);
+        const imgUrl = ev.cover_image || ev.image_url || FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
+        const isRegistered = registeredEventIds.has(ev.id);
+        const isOpen = ev.is_open !== false;
+        const venue = ev.venue || ev.location || "Uniglobe Auditorium, Kamaladi";
+        const timeText = ev.time_slot || ev.event_time || "11:00 AM – 2:00 PM";
+
+        let actionHtml = "";
+        if (isRegistered) {
+          actionHtml = `<button type="button" disabled class="btn-gold w-full py-3 text-xs uppercase tracking-widest">Registered ✓</button>`;
+        } else if (!isOpen) {
+          actionHtml = `<button type="button" disabled class="btn-outline w-full py-3 text-xs uppercase tracking-widest">Registration Closed</button>`;
+        } else {
+          actionHtml = `<button type="button" data-rsvp-id="${esc(ev.id)}" class="btn-outline w-full py-3 text-xs uppercase tracking-widest cursor-pointer">RSVP</button>`;
+        }
+
+        return `
+          <article class="editorial-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="h-52 w-full overflow-hidden bg-[#1f1a17]/10">
+                <img src="${esc(imgUrl)}" alt="${esc(ev.title)}" class="w-full h-full object-cover">
+              </div>
+              <div class="p-6 pb-4">
+                <h3 class="text-lg font-bold text-[#1f1a17] leading-snug">${esc(ev.title)}</h3>
+                <p class="text-xs text-[#5c534b] mt-2 line-clamp-3 leading-relaxed">
+                  ${esc(ev.description || "Join Uniglobe IT Club members for hands-on sessions, live demos, and collaborative building.")}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 space-y-5">
+              <div class="flex items-center gap-4 pt-3 border-t border-[#1f1a17]/10">
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="font-editorial text-4xl font-semibold leading-none">${esc(day)}</span>
+                  <span class="vertical-month text-[10px] font-bold uppercase tracking-wider text-[#5c534b]">${esc(month)}</span>
+                </div>
+                <div class="space-y-1 text-xs text-[#5c534b] min-w-0">
+                  <div class="flex items-center gap-1.5 truncate">
+                    <span class="inline-block w-2 h-2 rounded-full bg-[#1f1a17] shrink-0"></span>
+                    <span class="truncate">${esc(venue)}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 truncate">
+                    <span class="inline-block w-2 h-2 rounded-full bg-[#f6be2c] border border-[#1f1a17] shrink-0"></span>
+                    <span class="truncate">${esc(timeText)}</span>
+                  </div>
+                </div>
+              </div>
+
+              ${actionHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-rsvp-id]").forEach(btn => {
+        btn.onclick = () => handleOneClickRsvp(btn.dataset.rsvpId, btn);
+      });
+    }
+
+    async function handleOneClickRsvp(eventId, btn) {
+      btn.disabled = true;
+      btn.textContent = "Confirming...";
+
+      const fullName = (currentProfile.full_name || currentUser.email.split("@")[0]).trim();
+      const email = (currentProfile.email || currentUser.email).toLowerCase();
+      const cohort = document.getElementById("inp-cohort").value || "Grade 11";
+      const track = document.getElementById("inp-track").value || "Software Development";
+
+      const { error } = await sbClient.from("event_registrations").insert({
+        event_id: eventId,
+        full_name: fullName,
+        email: email,
+        grade: cohort,
+        notes: `Track: ${track}`
+      });
 
       if (error) {
-        showToast("Could not save profile: " + error.message, true);
-      } else {
-        openWelcomeModal(selectedName, selectedDept, selectedInterest);
+        showToast("Could not complete RSVP: " + error.message);
+        btn.disabled = false;
+        btn.textContent = "RSVP";
+        return;
       }
-    });
 
-    document.getElementById("logout-btn").addEventListener("click", async () => {
-      await sb.auth.signOut();
+      showToast("Seat reserved! Your pass has been added below.");
+      await loadPortalData();
+    }
+
+    function renderMyPasses() {
+      const grid = document.getElementById("my-passes-grid");
+      if (myRegistrations.length === 0) {
+        grid.innerHTML = `<div class="editorial-card p-6 text-sm text-[#5c534b] col-span-full">You haven't reserved a seat for any upcoming events yet. Click <strong>RSVP</strong> on any event above!</div>`;
+        return;
+      }
+
+      grid.innerHTML = myRegistrations.map(reg => {
+        const ev = allEvents.find(e => e.id === reg.event_id) || {};
+        const { day, month } = formatEventDateParts(ev.event_date || ev.date);
+        return `
+          <div class="editorial-card p-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="w-14 h-14 rounded-xl bg-[#1f1a17] text-[#f6be2c] flex flex-col items-center justify-center shrink-0">
+                <span class="font-editorial text-xl font-bold leading-none">${esc(day)}</span>
+                <span class="text-[10px] uppercase tracking-wider mt-0.5">${esc(month)}</span>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">Confirmed Seat</span>
+                <h4 class="font-bold text-base text-[#1f1a17] truncate">${esc(ev.title || "Uniglobe IT Club Event")}</h4>
+                <p class="text-xs text-[#5c534b] truncate">${esc(ev.venue || ev.location || "Kamaladi Campus")}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#f6be2c]/30 border border-[#1f1a17]/20 text-[11px] font-bold uppercase shrink-0">
+              Pass Active
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBodGrid() {
+      const grid = document.getElementById("bod-grid");
+      if (bodMembers.length === 0) {
+        grid.innerHTML = `<div class="editorial-card p-5 text-sm text-[#5c534b] col-span-full">Leadership directory will appear here once published by club admins.</div>`;
+        return;
+      }
+
+      grid.innerHTML = bodMembers.map((m, idx) => {
+        const photo = m.photo_url || m.avatar_url || FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
+        return `
+          <div class="editorial-card p-4 flex items-center gap-3.5">
+            <img src="${esc(photo)}" alt="${esc(m.full_name || m.name)}" class="w-14 h-14 rounded-xl object-cover border border-[#1f1a17]/15 shrink-0">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#5c534b] truncate">${esc(m.position || m.role || "Executive")}</div>
+              <div class="font-bold text-sm text-[#1f1a17] truncate mt-0.5">${esc(m.full_name || m.name)}</div>
+              ${m.grade ? `<div class="text-xs text-[#5c534b] truncate">${esc(m.grade)}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("btn-toggle-profile-edit").onclick = () => {
+      document.getElementById("profile-setup-card").classList.toggle("hidden");
+    };
+
+    document.getElementById("profile-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById("inp-full-name").value.trim();
+      const cohort = document.getElementById("inp-cohort").value;
+      const track = document.getElementById("inp-track").value;
+
+      // Update auth metadata + allowed profile columns (role/email remain protected by RLS trigger)
+      await sbClient.auth.updateUser({ data: { full_name: fullName, cohort, track } });
+      const { error } = await sbClient
+        .from("profiles")
+        .update({ full_name: fullName })
+        .eq("id", currentUser.id);
+
+      if (error) {
+        showToast("Could not update profile: " + error.message);
+        return;
+      }
+
+      currentProfile.full_name = fullName;
+      currentProfile.cohort = cohort;
+      currentProfile.track = track;
+      renderIdentityHeader();
+      showToast("Member profile updated!");
+    };
+
+    document.getElementById("btn-logout").onclick = async () => {
+      await sbClient.auth.signOut();
       window.location.href = "index.html";
-    });
+    };
 
     initPortal();
   </script>
