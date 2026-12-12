@@ -307,326 +307,232 @@
     </div>
   </div>
 
-  <script>
-    "use strict";
+ <script>
+  "use strict";
 
-    // 1. LEGAL MODALS FIRST (Event delegation so Terms & Privacy ALWAYS work even if Supabase keys are missing)
-    document.addEventListener("click", (e) => {
-      const openTrigger = e.target.closest("[data-open-legal]");
-      if (openTrigger) {
-        e.preventDefault();
-        const modal = document.getElementById(openTrigger.getAttribute("data-open-legal"));
-        if (modal) modal.classList.remove("hidden");
-        return;
-      }
-
-      const closeTrigger = e.target.closest("[data-close-legal]");
-      if (closeTrigger) {
-        e.preventDefault();
-        const modal = document.getElementById(closeTrigger.getAttribute("data-close-legal"));
-        if (modal) modal.classList.add("hidden");
-        return;
-      }
-
-      if (e.target.id === "terms-modal" || e.target.id === "privacy-modal") {
-        e.target.classList.add("hidden");
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        document.getElementById("terms-modal")?.classList.add("hidden");
-        document.getElementById("privacy-modal")?.classList.add("hidden");
-      }
-    });
-
-    // 2. SUPABASE CLIENT & API KEY VALIDATION
-    const ALLOWED_DOMAIN = "uniglobecollege.edu.np";
-    const DASHBOARD_URL = new URL("dashboard.html", window.location.href).href;
-    const OAUTH_REDIRECT_URL = window.location.origin + window.location.pathname;
-
-    const alertBox = document.getElementById("auth-alert");
-    const stepVerifying = document.getElementById("step-verifying");
-    const stepSso = document.getElementById("step-sso");
-    const stepOnboarding = document.getElementById("step-onboarding");
-    const googleBtn = document.getElementById("btn-google-sso");
-    const selectedInterests = new Set();
-
-    function showAlert(message, type = "error") {
-      alertBox.classList.remove("hidden", "bg-red-50", "border-red-300", "text-red-900", "bg-emerald-50", "border-emerald-300", "text-emerald-900");
-      if (type === "success") {
-        alertBox.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
-      } else {
-        alertBox.classList.add("bg-red-50", "border-red-300", "text-red-900");
-      }
-      alertBox.textContent = message;
-    }
-
-    function initSupabaseSafe() {
-      // Check if an already-initialized client was exported by supabase-config.js
-      const existingCandidates = [
-        window.supabaseClient,
-        typeof supabaseClient !== "undefined" ? supabaseClient : null,
-        window.sb,
-        typeof sb !== "undefined" ? sb : null,
-        window.supabase?.auth ? window.supabase : null,
-        typeof supabase !== "undefined" && supabase?.auth ? supabase : null
-      ];
-      for (const candidate of existingCandidates) {
-        if (candidate && typeof candidate.auth?.signInWithOAuth === "function") {
-          return { client: candidate, error: null };
-        }
-      }
-
-      // Otherwise extract URL and Anon Key from supabase-config.js
-      const cfg = window.SUPABASE_CONFIG || window.supabaseConfig || {};
-      const rawUrl = String(
-        cfg.url || cfg.SUPABASE_URL
-        || window.SUPABASE_URL || (typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : "")
-        || window.supabaseUrl || (typeof supabaseUrl !== "undefined" ? supabaseUrl : "")
-      ).trim();
-
-      const rawKey = String(
-        cfg.anonKey || cfg.SUPABASE_ANON_KEY
-        || window.SUPABASE_ANON_KEY || (typeof SUPABASE_ANON_KEY !== "undefined" ? SUPABASE_ANON_KEY : "")
-        || window.supabaseAnonKey || (typeof supabaseAnonKey !== "undefined" ? supabaseAnonKey : "")
-      ).trim();
-
-      if (!rawUrl || !/^https?:\/\/.+\..+/.test(rawUrl) || rawUrl.includes("YOUR_")) {
-        return {
-          client: null,
-          error: "Missing or invalid SUPABASE_URL in supabase-config.js. Set window.SUPABASE_URL = 'https://<your-project>.supabase.co'."
-        };
-      }
-
-      if (!rawKey || rawKey.length < 20 || rawKey.includes("YOUR_")) {
-        return {
-          client: null,
-          error: "Missing or invalid SUPABASE_ANON_KEY in supabase-config.js. Paste your Supabase anon public key."
-        };
-      }
-
-      const createFn = window.supabase?.createClient || (typeof supabase !== "undefined" ? supabase?.createClient : null);
-      if (typeof createFn !== "function") {
-        return {
-          client: null,
-          error: "Supabase JS SDK failed to load from CDN. Check your internet connection."
-        };
-      }
-
-      try {
-        const client = createFn(rawUrl, rawKey, {
-          auth: {
-            detectSessionInUrl: true,
-            persistSession: true,
-            autoRefreshToken: true
-          }
-        });
-        return { client, error: null };
-      } catch (err) {
-        return { client: null, error: "Supabase init error: " + err.message };
-      }
-    }
-
-    const { client: sbClient, error: sbInitError } = initSupabaseSafe();
-    if (sbInitError) {
-      showAlert(sbInitError, "error");
-    }
-
-    function isCampusEmail(email) {
-      return typeof email === "string" && email.toLowerCase().trim().endsWith("@" + ALLOWED_DOMAIN);
-    }
-
-    // Wire up selectable Interest Chips
-    document.querySelectorAll(".interest-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const val = chip.getAttribute("data-interest");
-        if (selectedInterests.has(val)) {
-          selectedInterests.delete(val);
-          chip.classList.remove("is-selected");
-        } else {
-          selectedInterests.add(val);
-          chip.classList.add("is-selected");
-        }
-        const label = document.getElementById("interest-count-label");
-        if (label) {
-          label.textContent = selectedInterests.size > 0
-            ? `${selectedInterests.size} selected`
-            : "Pick 1 or more";
-        }
-      });
-    });
-
-    // Check URL for OAuth errors or incoming OAuth callback code/token
-    const urlParams = new URLSearchParams(window.location.search);
-    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-    const incomingErr = urlParams.get("error_description") || hashParams.get("error_description");
-    const hasOAuthCallback = urlParams.has("code") || hashParams.has("access_token");
-
-    if (incomingErr) {
-      showAlert(decodeURIComponent(incomingErr.replace(/\+/g, " ")), "error");
-    } else if (hasOAuthCallback && sbClient) {
-      stepSso.classList.add("hidden");
-      stepVerifying.classList.remove("hidden");
-    }
-
-    let sessionHandled = false;
-    async function handleActiveSession(session) {
-      if (sessionHandled || !session || !session.user) return;
-      sessionHandled = true;
-
-      stepVerifying.classList.add("hidden");
-      const user = session.user;
-      const email = (user.email || "").toLowerCase().trim();
-
-      // 1. Enforce @uniglobecollege.edu.np domain lock
-      if (!isCampusEmail(email)) {
-        sessionHandled = false;
-        await sbClient.auth.signOut();
-        stepOnboarding.classList.add("hidden");
-        stepSso.classList.remove("hidden");
-        googleBtn.disabled = false;
-        googleBtn.querySelector("span").textContent = "Continue with College Google";
-        showAlert(`Access blocked: "${email}" is not a @${ALLOWED_DOMAIN} account. Please sign in with your official Uniglobe college email.`, "error");
-        return;
-      }
-
-      // 2. If student already completed Grade & Interests onboarding, go straight to dashboard.html
-      const meta = user.user_metadata || {};
-      const hasCompletedMetadata = Boolean(meta.onboarded && meta.grade && Array.isArray(meta.interests) && meta.interests.length > 0);
-
-      if (hasCompletedMetadata) {
-        showAlert("Signed in as " + email + ". Opening Member Hub...", "success");
-        window.location.replace(DASHBOARD_URL);
-        return;
-      }
-
-      // 3. Show Grade, Section & Interests Selection Step
-      document.getElementById("auth-kicker").textContent = "Step 2 of 2 · Student Profile";
-      document.getElementById("auth-heading").textContent = "Grade & Interests";
-      document.getElementById("auth-subtext").textContent = "Verified as " + email + ". Select your grade, section, and tech interests to enter the Member Hub.";
-      document.getElementById("onboard-name").value = meta.full_name || meta.name || "";
-      if (meta.grade) document.getElementById("onboard-grade").value = meta.grade;
-      if (meta.section) document.getElementById("onboard-section").value = meta.section;
-
-      stepSso.classList.add("hidden");
-      stepOnboarding.classList.remove("hidden");
-    }
-
-    // Trigger Google Workspace OAuth
-    googleBtn.addEventListener("click", async () => {
-      if (!sbClient) {
-        showAlert(sbInitError || "Supabase client is not configured. Check supabase-config.js.", "error");
-        return;
-      }
-
-      googleBtn.disabled = true;
-      googleBtn.querySelector("span").textContent = "Opening Google Sign-In...";
-
-      try {
-        const { data, error } = await sbClient.auth.signInWithOAuth({
-          provider: "google",
-          options: {
-            redirectTo: OAUTH_REDIRECT_URL,
-            queryParams: {
-              hd: ALLOWED_DOMAIN,
-              prompt: "select_account"
-            }
-          }
-        });
-
-        if (error) throw error;
-
-        if (data?.url) {
-          window.location.assign(data.url);
-        } else {
-          throw new Error("Supabase did not return a Google OAuth URL. Ensure Google provider is enabled in Supabase Authentication → Providers.");
-        }
-      } catch (err) {
-        googleBtn.disabled = false;
-        googleBtn.querySelector("span").textContent = "Continue with College Google";
-        showAlert(`Google Sign-In Error: ${err.message}`, "error");
-      }
-    });
-
-    // Save Grade, Section & Interests -> Redirect to dashboard.html
-    stepOnboarding.addEventListener("submit", async (e) => {
+  // 1. Terms & Privacy Modals
+  document.addEventListener("click", (e) => {
+    const openBtn = e.target.closest("[data-open-legal]");
+    if (openBtn) {
       e.preventDefault();
-      if (!sbClient) return;
-
-      if (selectedInterests.size === 0) {
-        showAlert("Please select at least 1 interest chip before continuing.", "error");
-        return;
-      }
-
-      const saveBtn = document.getElementById("btn-save-profile");
-      saveBtn.disabled = true;
-      saveBtn.textContent = "Saving & Opening Dashboard...";
-
-      const fullName = document.getElementById("onboard-name").value.trim();
-      const grade = document.getElementById("onboard-grade").value.trim();
-      const section = document.getElementById("onboard-section").value.trim();
-      const interests = Array.from(selectedInterests);
-
-      const { data: { session } } = await sbClient.auth.getSession();
-      if (!session?.user) {
-        showAlert("Session expired. Please click 'Continue with College Google' again.", "error");
-        saveBtn.disabled = false;
-        saveBtn.textContent = "Continue to Member Hub →";
-        return;
-      }
-
-      const { error: metaError } = await sbClient.auth.updateUser({
-        data: {
-          full_name: fullName,
-          grade: grade,
-          section: section,
-          interests: interests,
-          onboarded: true
-        }
-      });
-
-      if (metaError) {
-        saveBtn.disabled = false;
-        saveBtn.textContent = "Continue to Member Hub →";
-        showAlert("Could not save student details: " + metaError.message, "error");
-        return;
-      }
-
-      try {
-        await sbClient.from("profiles").upsert({
-          id: session.user.id,
-          email: session.user.email.toLowerCase().trim(),
-          full_name: fullName,
-          grade: `${grade} (${section})`,
-          role: "member"
-        });
-      } catch (_ignore) {}
-
-      window.location.replace(DASHBOARD_URL);
-    });
-
-    document.getElementById("btn-signout-switch").addEventListener("click", async () => {
-      if (sbClient) await sbClient.auth.signOut();
-      window.location.replace(OAUTH_REDIRECT_URL);
-    });
-
-    // Initialize session & OAuth state listener
-    if (sbClient) {
-      sbClient.auth.getSession().then(({ data: { session } }) => {
-        if (session) {
-          handleActiveSession(session);
-        } else if (!hasOAuthCallback) {
-          stepVerifying.classList.add("hidden");
-          stepSso.classList.remove("hidden");
-        }
-      });
-
-      sbClient.auth.onAuthStateChange((_event, session) => {
-        if (session) handleActiveSession(session);
-      });
+      document.getElementById(openBtn.getAttribute("data-open-legal"))?.classList.remove("hidden");
+      return;
     }
-  </script>
+    const closeBtn = e.target.closest("[data-close-legal]");
+    if (closeBtn) {
+      e.preventDefault();
+      document.getElementById(closeBtn.getAttribute("data-close-legal"))?.classList.add("hidden");
+      return;
+    }
+    if (e.target.id === "terms-modal" || e.target.id === "privacy-modal") {
+      e.target.classList.add("hidden");
+    }
+  });
+
+  // 2. Auth Setup & Live On-Screen Diagnostics
+  const ALLOWED_DOMAIN = "uniglobecollege.edu.np";
+  const DASHBOARD_URL = new URL("dashboard.html", window.location.href).href;
+  const OAUTH_REDIRECT_URL = window.location.origin + window.location.pathname;
+
+  const alertBox = document.getElementById("auth-alert");
+  const stepVerifying = document.getElementById("step-verifying");
+  const stepSso = document.getElementById("step-sso");
+  const stepOnboarding = document.getElementById("step-onboarding");
+  const googleBtn = document.getElementById("btn-google-sso");
+  const selectedInterests = new Set();
+
+  // Inject a live status line directly beneath the Google button
+  const liveStatus = document.createElement("p");
+  liveStatus.className = "text-center text-[11px] font-semibold text-[#5c534b] pt-1";
+  googleBtn?.parentNode?.insertBefore(liveStatus, googleBtn.nextSibling);
+
+  function showAlert(message, type = "error") {
+    alertBox.classList.remove("hidden", "bg-red-50", "border-red-300", "text-red-900", "bg-emerald-50", "border-emerald-300", "text-emerald-900");
+    alertBox.classList.add(
+      ...(type === "success"
+        ? ["bg-emerald-50", "border-emerald-300", "text-emerald-900"]
+        : ["bg-red-50", "border-red-300", "text-red-900"])
+    );
+    alertBox.textContent = message;
+  }
+
+  if (window.location.protocol === "file:") {
+    showAlert("You opened login.html via file://. Google Auth requires http://localhost (VS Code Live Server) or https://.", "error");
+  }
+
+  function getSupabaseClient() {
+    if (window.supabaseClient?.auth) return window.supabaseClient;
+    if (window.sb?.auth) return window.sb;
+    if (window.supabase?.auth) return window.supabase;
+
+    const url = String(window.SUPABASE_URL || (typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : "")).trim();
+    const key = String(window.SUPABASE_ANON_KEY || (typeof SUPABASE_ANON_KEY !== "undefined" ? SUPABASE_ANON_KEY : "")).trim();
+
+    if (!url || !url.startsWith("http")) {
+      showAlert("Missing SUPABASE_URL in supabase-config.js.", "error");
+      return null;
+    }
+    if (!key || key.length < 20) {
+      showAlert("Missing SUPABASE_ANON_KEY in supabase-config.js.", "error");
+      return null;
+    }
+    if (!window.supabase?.createClient) {
+      showAlert("Supabase CDN script did not load. Check your network connection.", "error");
+      return null;
+    }
+
+    return window.supabase.createClient(url, key, {
+      auth: {
+        flowType: "implicit",
+        detectSessionInUrl: true,
+        persistSession: true,
+        autoRefreshToken: true
+      }
+    });
+  }
+
+  const sbClient = getSupabaseClient();
+
+  // Interest chips toggle
+  document.querySelectorAll(".interest-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const val = chip.getAttribute("data-interest");
+      if (selectedInterests.has(val)) {
+        selectedInterests.delete(val);
+        chip.classList.remove("is-selected");
+      } else {
+        selectedInterests.add(val);
+        chip.classList.add("is-selected");
+      }
+      const label = document.getElementById("interest-count-label");
+      if (label) label.textContent = selectedInterests.size ? `${selectedInterests.size} selected` : "Pick 1 or more";
+    });
+  });
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const incomingErr = urlParams.get("error_description") || hashParams.get("error_description");
+  if (incomingErr) {
+    showAlert(decodeURIComponent(incomingErr.replace(/\+/g, " ")), "error");
+  }
+
+  let handled = false;
+  async function handleSession(session) {
+    if (handled || !session?.user) return;
+    handled = true;
+
+    stepVerifying?.classList.add("hidden");
+    const email = (session.user.email || "").toLowerCase().trim();
+
+    if (!email.endsWith("@" + ALLOWED_DOMAIN)) {
+      handled = false;
+      await sbClient.auth.signOut();
+      stepOnboarding.classList.add("hidden");
+      stepSso.classList.remove("hidden");
+      googleBtn.disabled = false;
+      googleBtn.querySelector("span").textContent = "Continue with College Google";
+      liveStatus.textContent = "";
+      showAlert(`Blocked "${email}". Only @${ALLOWED_DOMAIN} accounts are allowed.`, "error");
+      return;
+    }
+
+    const meta = session.user.user_metadata || {};
+    if (meta.onboarded && meta.grade && Array.isArray(meta.interests) && meta.interests.length > 0) {
+      liveStatus.textContent = "Verified! Redirecting to dashboard.html...";
+      window.location.replace(DASHBOARD_URL);
+      return;
+    }
+
+    document.getElementById("auth-kicker").textContent = "Step 2 of 2 · Student Profile";
+    document.getElementById("auth-heading").textContent = "Grade & Interests";
+    document.getElementById("auth-subtext").textContent = `Signed in as ${email}. Select your grade and interests to continue.`;
+    document.getElementById("onboard-name").value = meta.full_name || meta.name || "";
+    stepSso.classList.add("hidden");
+    stepOnboarding.classList.remove("hidden");
+  }
+
+  googleBtn?.addEventListener("click", async () => {
+    liveStatus.textContent = "Button clicked — initializing Google Workspace OAuth...";
+    if (!sbClient) {
+      liveStatus.textContent = "Stopped: Supabase config error shown above.";
+      return;
+    }
+
+    googleBtn.disabled = true;
+    googleBtn.querySelector("span").textContent = "Redirecting to Google...";
+
+    try {
+      const { data, error } = await sbClient.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: OAUTH_REDIRECT_URL,
+          skipBrowserRedirect: true,
+          queryParams: {
+            hd: ALLOWED_DOMAIN,
+            prompt: "select_account"
+          }
+        }
+      });
+
+      if (error) throw error;
+      if (!data?.url) throw new Error("No OAuth URL returned from Supabase.");
+
+      liveStatus.textContent = "Opening Google Sign-In...";
+      // Break out of any iframe preview so Google doesn't block the login screen
+      (window.top || window).location.href = data.url;
+    } catch (err) {
+      googleBtn.disabled = false;
+      googleBtn.querySelector("span").textContent = "Continue with College Google";
+      liveStatus.textContent = "";
+      showAlert(`Google Auth Error: ${err.message}`, "error");
+    }
+  });
+
+  stepOnboarding?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (selectedInterests.size === 0) {
+      showAlert("Please select at least 1 interest before continuing.", "error");
+      return;
+    }
+
+    const saveBtn = document.getElementById("btn-save-profile");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving & Opening Dashboard...";
+
+    const { error } = await sbClient.auth.updateUser({
+      data: {
+        full_name: document.getElementById("onboard-name").value.trim(),
+        grade: document.getElementById("onboard-grade").value.trim(),
+        section: document.getElementById("onboard-section").value.trim(),
+        interests: Array.from(selectedInterests),
+        onboarded: true
+      }
+    });
+
+    if (error) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Continue to Member Hub →";
+      showAlert(error.message, "error");
+      return;
+    }
+
+    window.location.replace(DASHBOARD_URL);
+  });
+
+  document.getElementById("btn-signout-switch")?.addEventListener("click", async () => {
+    if (sbClient) await sbClient.auth.signOut();
+    window.location.replace(OAUTH_REDIRECT_URL);
+  });
+
+  if (sbClient) {
+    sbClient.auth.getSession().then(({ data: { session } }) => {
+      if (session) handleSession(session);
+    });
+    sbClient.auth.onAuthStateChange((_event, session) => {
+      if (session) handleSession(session);
+    });
+  }
+</script>
 </body>
 </html>
 
