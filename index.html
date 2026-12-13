@@ -1326,9 +1326,11 @@
       // 6. SUPABASE HYDRATION (SETTINGS + STACKING EVENTS + BOD)
       // =========================================================
       const WEB3FORMS_ACCESS_KEY = "f412e8ab-37d0-4f7a-be62-716c1616daae";
-      const sbClient = window.sb || window.supabaseClient
-        || (window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY
-          ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
+     const sbClient = (typeof sb !== "undefined" ? sb : null)
+        || window.sb
+        || window.supabaseClient
+        || (window.supabase && typeof SUPABASE_URL !== "undefined" && typeof SUPABASE_KEY !== "undefined"
+          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
           : null);
 
       function renderUpcomingEventsStack(events) {

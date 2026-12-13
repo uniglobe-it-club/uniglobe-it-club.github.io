@@ -1163,7 +1163,7 @@
       showToast("Photo uploaded! Click Save Member.");
     };
 
-    window.saveBod = async (id) => {
+   window.saveBod = async (id) => {
       const payload = {
         name: document.getElementById(`name-${id}`).value,
         role: document.getElementById(`role-${id}`).value,
@@ -1176,8 +1176,10 @@
         experience: document.getElementById(`exp-${id}`).value,
         updated_at: new Date().toISOString()
       };
-      const { error } = await sb.from("bod_members").update(payload).eq("id", id);
-      showToast(error ? "Error: " + error.message : "Executive saved live!");
+      const { data, error } = await sb.from("bod_members").update(payload).eq("id", id).select();
+      if (error) return showToast("Error: " + error.message);
+      if (!data || !data.length) return showToast("Blocked by Supabase RLS policy (0 rows updated).");
+      showToast("Executive saved live!");
     };
 
     window.deleteBod = async (id) => {
