@@ -27,6 +27,45 @@
     window.setTimeout(() => toast.classList.add("hidden"), 4500);
   }
 
+  function ensureConsentFields() {
+    const form = document.getElementById("registration-form");
+    if (!form) return;
+    if (document.getElementById("consent-privacy")) {
+      document.getElementById("consent-privacy").checked = false;
+      const mediaBox = document.getElementById("consent-media");
+      if (mediaBox) mediaBox.checked = false;
+      return;
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "sm:col-span-2 space-y-2.5 rounded-2xl border border-[#1f1a17]/15 bg-[#f4eadc]/75 p-3.5 text-xs text-[#1f1a17]";
+    wrapper.innerHTML = `
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">
+        Data Privacy &amp; Consent (Nepal Individual Privacy Act, 2075)
+      </p>
+      <label class="flex items-start gap-2.5 cursor-pointer leading-relaxed">
+        <input id="consent-privacy" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 rounded border-[#1f1a17]/30 accent-[#1f1a17]" />
+        <span>
+          I consent to Uniglobe IT Club collecting and storing my name, college email, phone number, academic details, and payment verification info strictly for event coordination, attendance, and certificates. <strong>If I am under 18, I confirm my parent/guardian is aware of and consents to my participation.</strong>
+        </span>
+      </label>
+      <label class="flex items-start gap-2.5 cursor-pointer leading-relaxed text-[#5c534b]">
+        <input id="consent-media" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded border-[#1f1a17]/30 accent-[#1f1a17]" />
+        <span>
+          (Optional) I consent to my event photos/videos being featured in the Uniglobe IT Club Event Photo Dump and official campus highlights.
+        </span>
+      </label>
+    `;
+
+    const submitBtn = document.getElementById("submit-registration");
+    const actionRow = submitBtn?.parentElement;
+    if (actionRow && actionRow.parentElement === form) {
+      form.insertBefore(wrapper, actionRow);
+    } else {
+      form.appendChild(wrapper);
+    }
+  }
+
   function cleanImageUrl(value) {
     try {
       const url = new URL(value);
@@ -244,7 +283,7 @@
       if (remaining === 0) register.textContent = "Event Full";
       actions.appendChild(register);
     } else {
-      actions.appendChild(node("span", "rounded-xl border border-[#1f1a17]/16 bg-[#f4eadc] px-5 py-3 text-xs font-bold uppercase tracking-widest text-[#5c534b]", "COMING SOON"));
+      actions.append(node("span", "rounded-xl border border-[#1f1a17]/16 bg-[#f4eadc] px-5 py-3 text-xs font-bold uppercase tracking-widest text-[#5c534b]", "COMING SOON"));
     }
     actions.append(node("span", "text-xs font-medium text-[#5c534b]", eventRow.is_team_event ? "Team event" : "Individual registration"));
     heroContent.appendChild(actions);
@@ -297,6 +336,7 @@
       window.location.href = `../login.html?next=${encodeURIComponent(next)}`;
       return;
     }
+    ensureConsentFields();
     document.getElementById("registration-event-id").value = eventRow.id;
     document.getElementById("registration-title").textContent = eventRow.title;
     document.getElementById("registration-name").value = currentUser.profile?.full_name || currentUser.user.email.split("@")[0];
@@ -314,6 +354,16 @@
 
   async function submitRegistration(formEvent) {
     formEvent.preventDefault();
+    const privacyCheckbox = document.getElementById("consent-privacy");
+    if (privacyCheckbox && !privacyCheckbox.checked) {
+      showToast("Please accept the Data Privacy & Guardian Consent checkbox.", true);
+      return;
+    }
+    const mediaAccepted = document.getElementById("consent-media")?.checked ? "Yes" : "No";
+    const rawNotes = document.getElementById("registration-notes").value.trim();
+    const consentAudit = `[Consent: Privacy & Minor/Guardian Policy Accepted (${new Date().toISOString()}) | Media Consent: ${mediaAccepted}]`;
+    const finalNotes = rawNotes ? `${rawNotes}\n${consentAudit}` : consentAudit;
+
     const button = document.getElementById("submit-registration");
     button.disabled = true;
     button.textContent = "Submitting...";
@@ -326,7 +376,7 @@
       p_class_timing: document.getElementById("registration-class-timing").value.trim(),
       p_section: document.getElementById("registration-section").value.trim(),
       p_team_name: document.getElementById("registration-team").value.trim(),
-      p_extra_notes: document.getElementById("registration-notes").value.trim()
+      p_extra_notes: finalNotes
     });
     button.disabled = false;
     button.textContent = "Confirm Registration";
@@ -394,5 +444,6 @@
     if (event.key === "Escape" && !modal.classList.contains("hidden")) closeRegistration();
   });
 
+  ensureConsentFields();
   loadEvent();
 })();

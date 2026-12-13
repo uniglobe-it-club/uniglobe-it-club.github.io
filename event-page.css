@@ -71,7 +71,6 @@ body.event-page,
   -webkit-backdrop-filter: blur(14px);
 }
 
-/* Registration Modal & Inputs inside Subpages */
 .event-page #event-registration-modal {
   background-color: rgba(31, 26, 23, 0.72) !important;
 }
