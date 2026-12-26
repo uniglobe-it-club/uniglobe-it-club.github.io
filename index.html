@@ -32,14 +32,14 @@
       --border-hairline: rgba(31, 26, 23, 0.16);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background-color: var(--bg-cream);
       color: var(--ink-espresso);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     .font-editorial { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; }
 
@@ -359,10 +359,10 @@
       <div class="top-brand-group">
         <a href="#home" class="top-brand">
           <img src="./logo.png" alt="Uniglobe IT Club Logo">
-          <span class="font-editorial whitespace-nowrap text-sm sm:text-base">Uniglobe IT Club</span>
+          <span class="font-editorial text-xl font-semibold tracking-tight">Uniglobe IT Club</span>
         </a>
 
-        <div class="top-nav-links hidden md:flex items-center gap-6">
+        <div class="top-nav-links">
           <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#events">Events</a>
@@ -376,45 +376,9 @@
         Member Sign In →
       </a>
     </nav>
-      <!-- Hamburger toggle for mobile -->
-      <button id="nav-toggle" class="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center" aria-expanded="false" aria-label="Menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-      </button>
-      <!-- Mobile menu drawer -->
-      <div id="mobile-menu" class="md:hidden hidden border-t border-[#1f1a17]/15 bg-[#faf4eb] px-4 py-4 space-y-2">
-        <a href="#home" class="block w-full py-3 px-3 rounded-xl text-base font-medium">Home</a>
-        <a href="#about" class="block w-full py-3 px-3 rounded-xl text-base font-medium">About</a>
-        <a href="#events" class="block w-full py-3 px-3 rounded-xl text-base font-medium">Events</a>
-        <a href="#portals" class="block w-full py-3 px-3 rounded-xl text-base font-medium">Portals</a>
-        <a href="#bod" class="block w-full py-3 px-3 rounded-xl text-base font-medium">BOD</a>
-        <a href="#contact" class="block w-full py-3 px-3 rounded-xl text-base font-medium">Contact</a>
-        <a id="nav-auth-btn-mobile" href="login.html" class="block w-full py-3 px-3 rounded-xl text-base font-medium btn-gold">Member Sign In →</a>
-      </div>
-    </nav>
-    <script>
-      const toggle = document.getElementById('nav-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const authBtnMobile = document.getElementById('nav-auth-btn-mobile');
-      toggle.addEventListener('click', () => {
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!expanded));
-        mobileMenu.classList.toggle('hidden');
-      });
-      // Close drawer on link click
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-      // Close on resize >768px
-      window.addEventListener('resize', () => {
-        if (window.innerWidth >= 768) {
-          mobileMenu.classList.add('hidden');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    </script>
+  </header>
+
+  <!-- 1. FULL-SCREEN 100VH HERO BANNER -->
   <section id="home" class="hero-fullscreen">
     <img id="hero-img-a" src="media/IMG_3390.jpg" alt="Uniglobe IT Club" class="hero-slide-img is-active">
     <img id="hero-img-b" src="media/IMG_3393.jpg" alt="Uniglobe IT Club" class="hero-slide-img">

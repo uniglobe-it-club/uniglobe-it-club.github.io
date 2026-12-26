@@ -131,65 +131,23 @@
 <body class="pb-16">
 
   <!-- TOP NAVIGATION BAR -->
-  <header id="top-header" class="sticky top-0 z-50 bg-[#faf4eb]/95 backdrop-blur border-b border-[#1f1a17]/15">
-    <nav class="top-navbar" aria-label="Primary Navigation">
-      <div class="top-brand-group">
-        <a href="index.html" class="top-brand">
-          <img src="./logo.png" alt="Uniglobe IT Club Logo">
-          <span class="font-editorial whitespace-nowrap text-sm sm:text-base">Uniglobe IT Club</span>
-        </a>
-        <div class="top-nav-links hidden md:flex items-center gap-6">
-          <a href="index.html">Home</a>
-          <a href="events.html">Events</a>
-          <a href="about.html">About</a>
-          <a href="portal.html">Portals</a>
-          <a href="dashboard.html">Member Hub</a>
-          <a href="#contact">Contact</a>
+  <header class="top-header">
+    <nav class="top-navbar">
+      <a href="index.html" class="top-brand">
+        <img src="./logo.png" alt="Uniglobe IT Club" />
+        <div>
+          <span class="font-editorial text-lg sm:text-xl font-semibold tracking-tight block leading-none">Uniglobe IT Club</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#5c534b]">Executive CMS</span>
         </div>
-      </div>
+      </a>
 
-      <a id="nav-auth-btn" href="login.html" class="btn-gold px-4 py-2 text-[11px] uppercase tracking-wider shrink-0">Member Sign In →</a>
-
-      <!-- Hamburger toggle for mobile -->
-      <button id="nav-toggle" class="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center" aria-expanded="false" aria-label="Menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-      </button>
-      <!-- Mobile menu drawer -->
-      <div id="mobile-menu" class="md:hidden hidden border-t border-[#1f1a17]/15 bg-[#faf4eb] px-4 py-4 space-y-2">
-        <a href="index.html" class="block w-full py-3 px-3 rounded-xl text-base font-medium">Home</a>
-        <a href="events.html" class="block w-full py-3 px-3 rounded-xl text-base font-medium">Events</a>
-        <a href="about.html" class="block w-full py-3 px-3 rounded-xl text-base font-medium">About</a>
-        <a href="portal.html" class="block w-full py-3 px-3 rounded-xl text-base font-medium">Portals</a>
-        <a href="dashboard.html" class="block w-full py-3 px-3 rounded-xl text-base font-medium">Member Hub</a>
-        <a href="#contact" class="block w-full py-3 px-3 rounded-xl text-base font-medium">Contact</a>
-        <a id="nav-auth-btn-mobile" href="login.html" class="block w-full py-3 px-3 rounded-xl text-base font-medium btn-gold">Member Sign In →</a>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span id="user-badge" class="hidden sm:inline text-xs font-medium text-[#5c534b]">Checking session...</span>
+        <a href="portal.html" class="btn-outline px-3.5 py-2 text-[11px] uppercase tracking-wider">← Member Hub</a>
+        <a href="index.html" target="_blank" class="btn-gold px-3.5 py-2 text-[11px] uppercase tracking-wider">View Live Site ↗</a>
       </div>
     </nav>
   </header>
-  <script>
-    const toggle = document.getElementById('nav-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      mobileMenu.classList.toggle('hidden');
-    });
-    // Close drawer on link click
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-    // Close on resize >768px
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 768) {
-        mobileMenu.classList.add('hidden');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  </script>
-  <!-- HEADER & TABS -->
 
   <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-[#1f1a17] text-[#f4eadc] border border-[#f6be2c]/40 font-semibold text-xs shadow-2xl"></div>
 
