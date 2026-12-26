@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /cms.html
+Disallow: /portal.html
+Disallow: /dashboard.html
+
+Sitemap: https://uniglobe-it-club.github.io/sitemap.xml
